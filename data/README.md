@@ -21,6 +21,10 @@
 | `resource` | Optional additional repository, model or project page. |
 | CSV extras | `field` and `topic` expand to names. `papers` gives the frozen topic count when available. `reading` and `before_reading` are formatted values. Source fields are flattened. |
 
+## Film chapters
+
+[film.json](film.json) maps the [film](../docs/film.md) to project IDs in the December 2026 edition. Each `at` value is a cut time in **seconds** from the start of the video. `outro` starts the closing charts. Chapter links use `#film=PROJECT_ID` and read the result and evidence from the project record.
+
 ## Topic activity
 
 [edition.json](edition.json) stores review dates and snapshot metadata. [matches.csv](matches.csv) has one row per matched arXiv ID with space-separated topic keys. Topics can overlap. A new topic may provide independent `evidence` and a short `signal` instead of a historical paper count. See [methodology](../docs/method.md#interest).

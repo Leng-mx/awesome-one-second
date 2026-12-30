@@ -3,9 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <meta name="description" content="Explore papers, repositories and benchmarks that bring compute-intensive tasks down to milliseconds or a few seconds.">
 <meta name="theme-color" content="#f5f3ec">
+<meta property="og:title" content="Awesome One Second">
+<meta property="og:description" content="How fast can it run? Explore the results, setups and trade-offs behind [[COUNT]] projects.">
+<meta property="og:image" content="[[SITE]]assets/film-cover.jpg">
+<meta property="og:url" content="[[SITE]]">
+<script>
+  try {
+    const theme = localStorage.getItem('one-second:theme');
+    if (theme === 'night' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.dataset.theme = 'night';
+    }
+  } catch {}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23234cda'/%3E%3Cpath d='M24 8V24L36 16' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
 <title>Awesome One Second · Benchmark Explorer</title>
 <style>
@@ -21,20 +33,38 @@
     <a href="[[REPO]]/blob/main/docs/lab.md" target="_blank" rel="noopener">Reproduction</a>
     <a href="[[REPO]]/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute</a>
     <a class="out" href="[[REPO]]" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+    <button id="theme" aria-label="Night mode" aria-pressed="false" title="Switch color theme">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+        <path class="moon" d="M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/>
+        <g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.1 2.1m11.8 11.8L20 20M4 20l2.1-2.1M17.9 6.1 20 4"/></g>
+      </svg>
+    </button>
   </nav>
 </header>
 <main>
   <section class="shell mast" aria-labelledby="title">
     <div class="mast-text">
       <div class="issue"><b>PROJECT INDEX</b><span>UPDATED [[AS_OF]]</span></div>
-      <h1 id="title">Latency benchmarks<span></span></h1>
-      <p>Papers and projects that cut waiting time to milliseconds or a few seconds.</p>
+      <h1 id="title">What fits in <em>one second?</em></h1>
+      <p>Explore [[COUNT]] papers and projects that cut waiting time to milliseconds or a few seconds.</p>
+      <div class="quick">
+        <button class="primary" id="watch"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 1.5 15 8 3 14.5Z"/></svg>Watch film <small>0:54</small></button>
+        <button id="show-map" class="outline"><svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true"><circle cx="3" cy="12" r="2"/><circle cx="8" cy="5" r="2"/><circle cx="11" cy="15" r="2.5"/><circle cx="16" cy="8" r="2.5"/></svg>Latency map</button>
+        <button id="show-demo" class="plain">Compare 3D <span>↗</span></button>
+      </div>
       <div class="starts"><span>Featured</span>
         <button data-jump="29510">InstantGS</button><button data-jump="spansfm">SpanSfM</button><button data-jump="weng">Pen spinning</button>
       </div>
     </div>
-    <div class="dial" aria-hidden="true">
-      <svg viewBox="-198 -198 396 396">[[DIAL]]</svg>
+    <div class="instrument">
+      <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Maximum latency" aria-describedby="dial-hint" aria-valuemin="0.01" aria-valuemax="10000" aria-valuenow="10000" aria-valuetext="All times">
+        <canvas id="face" width="680" height="680" aria-hidden="true"></canvas>
+        <div class="dial-core" aria-hidden="true"><small>TIME LIMIT</small><strong id="reading">All</strong><span id="inside"></span></div>
+        <span class="dial-hint" id="dial-hint">↶ Drag to filter ↷</span>
+      </div>
+      <div class="presets" role="group" aria-label="Time limits">
+        <button data-ms="10">10 ms</button><button data-ms="100">100 ms</button><button data-ms="1000">1 s</button><button data-ms="">All</button>
+      </div>
     </div>
   </section>
   <div class="shell ribbon">
@@ -46,7 +76,7 @@
     <aside>
       <div class="nav-label">Categories <span>[[FIELD_COUNT]]</span></div>
       <div id="fields" aria-label="Filter by category" role="group"></div>
-      <p class="note">Stars are saved in this browser.<br><kbd>/</kbd> Search &nbsp; <kbd>Esc</kbd> Close details</p>
+      <p class="note">Stars are saved in this browser.<br>Use ⇄ to compare up to three projects.<br><kbd>/</kbd> Search &nbsp; <kbd>Esc</kbd> Close details</p>
     </aside>
     <section class="catalogue" aria-label="Benchmark explorer">
       <div class="topbar">
@@ -70,6 +100,7 @@
           <option value="fast">≤ 1 s</option>
           <option value="mid">1 to 3 s</option>
           <option value="long">Over 3 s</option>
+          <option value="dial" hidden disabled>Dial</option>
         </select></label>
         <label class="check"><input type="checkbox" id="base">Baseline</label>
         <label class="check" title="Repository, model or project page available"><input type="checkbox" id="resource">Resources</label>
@@ -82,8 +113,27 @@
         </select></label>
       </div>
       <div class="resultbar"><div><strong id="total" role="status" aria-live="polite"></strong><button id="export" title="Export all results" aria-label="Export filtered results as CSV">↓ CSV</button><button id="clear" hidden>Clear ×</button></div>
-        <span>Baseline <i>→</i> Result</span>
+        <div class="switch" role="group" aria-label="Display">
+          <button id="as-list" aria-pressed="true">List</button><button id="as-map" aria-pressed="false">Map</button>
+        </div>
       </div>
+      <section id="map" hidden aria-label="Latency map">
+        <div class="plot-head">
+          <b>Baseline vs. result</b><button id="reset-region" hidden>Clear area ×</button>
+          <div class="sweep-bar">
+            <span id="sweep-count"></span>
+            <button id="sweep" title="Light up each result at its reported time">▶ Play 1 s</button>
+          </div>
+        </div>
+        <div class="legend"><span>Full task</span><span>Other scopes</span><span>1 second</span></div>
+        <div class="graph">
+          <canvas id="plot" tabindex="0" aria-label="Latency map, result horizontally and baseline vertically, logarithmic axes" aria-describedby="plot-help"></canvas>
+          <div id="plot-tip" hidden></div>
+        </div>
+        <p id="plot-help">Pick a dot or drag over a group to filter. Arrow keys browse points. Enter opens details.</p>
+        <div id="point"></div>
+      </section>
+      <div class="column-labels" id="columns"><span>Project</span><span>Baseline → Result</span><span>Compare</span></div>
       <div id="items"></div>
       <div class="empty" id="empty" hidden><b id="empty-title">No matching projects</b>
         <p id="empty-note">Try another keyword or clear a filter.</p><button id="restart">Show all projects</button>
@@ -103,6 +153,51 @@
   <a href="[[REPO]]/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute</a>
   <button id="back">Top ↑</button></div>
 </footer>
+<template id="compare-glyph">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 8h17m-5-5 5 5-5 5M21 16H4m5 5-5-5 5-5"/>
+  </svg>
+</template>
+<aside id="tray" hidden aria-label="Comparison selection">
+  <span id="tray-count"></span>
+  <div id="tray-items"></div>
+  <button id="empty-tray" aria-label="Clear comparison">Clear</button>
+  <button id="open-compare" class="primary">Compare</button>
+</aside>
+<dialog id="comparison" aria-labelledby="compare-heading">
+  <header class="dialog-head"><h2 id="compare-heading">Compare projects</h2>
+    <button id="copy-compare">Copy link</button>
+    <button class="close" aria-label="Close comparison" autofocus>×</button>
+  </header>
+  <section class="timeline" aria-label="Reported latency playback">
+    <div class="clockbar"><output id="clock"></output><span>Reported results · simulated playback</span></div>
+    <div id="tracks"></div>
+    <div class="transport">
+      <button class="primary" id="run">Play</button>
+      <input id="scrub" type="range" min="0" max="10000" value="0" aria-label="Scrub through reported times">
+      <button id="rate" aria-pressed="false" title="Switch between scaled and real time">Fit to 3 s</button>
+    </div>
+  </section>
+  <p class="compare-note">Each time belongs to its own workload and hardware. Check what each clock includes.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Project details"><table id="paired"></table></div>
+</dialog>
+<dialog id="cinema" aria-labelledby="film-heading">
+  <header class="dialog-head">
+    <h2 id="film-heading">One <em>Second</em></h2>
+    <span>[[FILM_DATE]] · 00:54</span>
+    <button class="close" aria-label="Close film" autofocus>×</button>
+  </header>
+  <video controls playsinline preload="none" id="movie" aria-label="Awesome One Second, a tour of the collection"></video>
+  <div id="sequence" role="group" aria-label="Film chapters"></div>
+  <div class="film-bar">
+    <select id="chapter" aria-label="Jump to a chapter"></select>
+    <button id="see-record">Open project ↗</button>
+    <a id="film-source" target="_blank" rel="noopener noreferrer">Source ↗</a>
+    <button id="copy-scene">Copy link</button>
+    <a id="film-download" download="One-Second.mp4">MP4 ↓</a>
+  </div>
+  <p id="film-note" role="status" hidden></p>
+</dialog>
 <div id="toast" role="status" hidden></div>
 <script type="application/json" id="data">[[DATA]]</script>
 <script>

@@ -2,7 +2,7 @@
 
 # Subsecond tasks
 
-**39 complete tasks** with a baseline above one second and a reported result at or below one second. Inputs, devices and preprocessing can differ. Each project links to the exact conditions.
+**41 complete tasks** with a baseline above one second and a reported result at or below one second. Inputs, devices and preprocessing can differ. Each project links to the exact conditions.
 
 [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#scope=Task&time=cross) · [Timing definitions](method.md#clock)
 
@@ -88,6 +88,8 @@
 |:---|:---|---:|:---|
 | [Moodist](fields/systems.md#p-45769) | Reshard 671B model weights across racks | 16.08 s → [**496 ms**](https://arxiv.org/html/2612.45769v1#S4.T3) | [Paper](https://arxiv.org/abs/2612.45769v1) · [Repo](https://github.com/facebookresearch/moodist) |
 | [AgentENV](fields/systems.md#p-35218) | Start an executable sandbox for a coding agent | 3.22 s → [**590 ms**](https://arxiv.org/html/2612.35218v1#S8.SS2.SSS0.Px4.p1.1) | [Paper](https://arxiv.org/abs/2612.35218v1) |
+| [Picobox](fields/systems.md#p-16603) | Clone a Python agent environment with 2 GB of live memory | 1.065 s → [**3.4 ms**](https://arxiv.org/html/2612.16603v1#S5.T3) | [Paper](https://arxiv.org/abs/2612.16603v1) · [Repo](https://github.com/picovm/picobox) |
+| [MirrorDesk (Eidolon)](fields/systems.md#p-21689) | Fork a running desktop for a speculative GUI action | 2.8794 s → [**51.8 ms**](https://arxiv.org/html/2612.21689v1#S6.T2) | [Paper](https://arxiv.org/abs/2612.21689v1) |
 
 ## Electronic Design
 

@@ -6,9 +6,9 @@
 
 Model serving, distributed workloads, agent sandboxes and databases.
 
-**6 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=systems) · [Timing definitions](../method.md#clock)
+**8 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=systems) · [Timing definitions](../method.md#clock)
 
-[Moodist](#p-45769) · [RSInfer](#p-05815) · [AgentENV](#p-35218) · [ESP (O₃)](#p-27524) · [Anydev-Auto](#p-10445) · [Yucca](#p-14394)
+[Moodist](#p-45769) · [RSInfer](#p-05815) · [AgentENV](#p-35218) · [ESP (O₃)](#p-27524) · [Anydev-Auto](#p-10445) · [Yucca](#p-14394) · [Picobox](#p-16603) · [MirrorDesk (Eidolon)](#p-21689)
 
 <a id="p-45769"></a>
 
@@ -112,6 +112,40 @@ Model serving, distributed workloads, agent sandboxes and databases.
 | Trade-offs | Forks take 40–90 ms. Including model inference, the geometric mean speedup over E2B across eight workloads is 2.46×. |
 
 [Paper](https://arxiv.org/abs/2612.14394v1) · [§1, Figure 12](https://arxiv.org/html/2612.14394v1#S1.p11.1) · [Agent systems](../topics.md#t-agents) · [↑ Index](#overview)
+
+<a id="p-16603"></a>
+
+## Picobox
+
+[PicoVMs: Agent Environments as Deterministic State Machines](https://arxiv.org/abs/2612.16603v1) · 2026-12-10
+
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Clone a Python agent environment with 2 GB of live memory |
+| Time | 1.065 s → [**3.4 ms**](https://arxiv.org/html/2612.16603v1#S5.T3) |
+| Baseline | Kata Containers on Firecracker |
+| Setup | Dual Xeon Silver 4314, 256 GB RAM, Linux 7.0. The Python process has touched 2 GB of RAM. |
+| Method | Keep mutable state in guest memory and let branches share unchanged pages. |
+| Trade-offs | The clock stops when the branch is ready. Copy-on-write shifts work to later writes. |
+
+[Paper](https://arxiv.org/abs/2612.16603v1) · [Repo](https://github.com/picovm/picobox) · [Table 3, 2 GB row](https://arxiv.org/html/2612.16603v1#S5.T3) · [Agent systems](../topics.md#t-agents) · [↑ Index](#overview)
+
+<a id="p-21689"></a>
+
+## MirrorDesk (Eidolon)
+
+[Eidolon: Accelerating OS Agent Serving with Speculative Action Execution](https://arxiv.org/abs/2612.21689v1) · 2026-12-14
+
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Fork a running desktop for a speculative GUI action |
+| Time | 2.8794 s → [**51.8 ms**](https://arxiv.org/html/2612.21689v1#S6.T2) |
+| Baseline | Whole-sandbox disk checkpoint and restore |
+| Setup | Five GUI applications on 1920 × 1080 OSWorld desktops. Ubuntu 22.04, Xeon Gold 6442Y workers, 251 GiB RAM. |
+| Method | Fork the desktop inside the sandbox kernel, share memory pages and bound garbage collection. |
+| Trade-offs | The 55.5× gain applies to desktop cloning. The largest reported speedup for an entire agent step is 1.44×. |
+
+[Paper](https://arxiv.org/abs/2612.21689v1) · [Table 2, MirrorDesk ablation](https://arxiv.org/html/2612.21689v1#S6.T2) · [GUI agents and interaction](../topics.md#t-gui) · [↑ Index](#overview)
 
 ## Reclassified projects
 

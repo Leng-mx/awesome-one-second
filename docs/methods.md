@@ -8,7 +8,7 @@
 
 ## Caching and precomputation
 
-[15 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Caching%20and%20precomputation)
+[19 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Caching%20and%20precomputation)
 
 | Project | Technique | Scope | Result |
 |:---|:---|:---|---:|
@@ -27,12 +27,16 @@
 | [ReCALL](fields/compute.md#p-08659) | A small set of offline solves produces half-space certificates. Screening checks whether a new load vector falls inside these regions. | Stage | 19.7 µs |
 | [Aqua](fields/networks.md#p-16756) | Satellite phase information gives a precomputed routing cost table. Stored predecessors reconstruct the recovery path. | Task | 1.695 ms |
 | [HighwayRAG](fields/retrieval.md#p-36907) | A precompiled passage graph incorporates entity-mediated walks offline. The passage-only configuration uses one propagation step at query time. | Task | 2.242 ms |
+| [Picobox](fields/systems.md#p-16603) | Keep mutable state in guest memory and let branches share unchanged pages. | Task | 3.4 ms |
+| [MirrorDesk (Eidolon)](fields/systems.md#p-21689) | Fork the desktop inside the sandbox kernel, share memory pages and bound garbage collection. | Task | 51.8 ms |
+| [SPX](fields/eda.md#p-29878) | Precompute a shared set of poles for a power grid and reuse the operator across current traces. | Stage | 339 ms |
+| [Glancer](fields/robot.md#p-24607) | Cache overlapping video context and answer completion and failure questions with one model pass. | Step | 29 ms |
 
 <a id="m2"></a>
 
 ## Search and pruning
 
-[25 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Search%20and%20pruning)
+[28 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Search%20and%20pruning)
 
 | Project | Technique | Scope | Result |
 |:---|:---|:---|---:|
@@ -61,12 +65,15 @@
 | [Superlog Photon](fields/dev.md#p-04258) | A small encoder runs only on new templates. Investigation feedback updates online window scores. | Task | 84 µs |
 | [ESP (O₃)](fields/systems.md#p-27524) | A join tree orders semijoins without repeatedly scanning a growing set of relations during planning. | Stage | 13.3 ms |
 | [FrugalCube](fields/compute.md#p-07292) | Parallel searches explore the cube and its inverse, switching to exact lookup within eight moves of the goal. | Task | 890 ms |
+| [RT-Glance](fields/planning.md#p-35707) | Use the previous driving plan to select views, refresh tokens and decide when to run reasoning. | Step | 81 ms |
+| [GeoPrometheus](fields/geo.md#p-44949) | Index the latest visible positions so a selective query reads about 40 records out of 40,000. | Task | 9 ms |
+| [LeShell](fields/planning.md#p-27309) | Learn progress from frozen state embeddings and use it to rank a small beam of action proposals. | Step | 7 ms |
 
 <a id="m3"></a>
 
 ## Compact representations
 
-[15 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Compact%20representations)
+[16 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Compact%20representations)
 
 | Project | Technique | Scope | Result |
 |:---|:---|:---|---:|
@@ -85,12 +92,13 @@
 | [NG-RC](fields/science.md#p-07658) | Lagged observations form features for a linear readout trained with ridge regression, avoiding iterative fitting. | Task | 720 ms |
 | [Multiport PCB Extraction](fields/eda.md#p-32981) | One excitation per port and a reduced basis shared across the frequency sweep avoid resolving the full system for each input. | Task | 537 ms |
 | [svlang-sdk](fields/eda.md#p-03431) | The Arrow C Data Interface exposes typed entity columns to PyArrow without serializing and parsing a 6.16 MiB JSON payload. | Stage | 0.899 ms |
+| [Constella Zero](fields/retrieval.md#p-32363) | Replace the query encoder with a lookup table while keeping the passage index frozen. | Task | 1.113 ms |
 
 <a id="m4"></a>
 
 ## Distillation and fewer steps
 
-[22 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Distillation%20and%20fewer%20steps)
+[23 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Distillation%20and%20fewer%20steps)
 
 | Project | Technique | Scope | Result |
 |:---|:---|:---|---:|
@@ -116,12 +124,13 @@
 | [S-GRS](fields/imaging.md#p-12525) | A model trained offline transforms new projection geometries into target sinograms in one pass. | Stage | 69 ms |
 | [DRF](fields/imaging.md#p-43352) | A deterministic residual flow predicts missing detail in one network call, replacing iterative diffusion. | Task | 71 ms |
 | [Lensless Live](fields/imaging.md#p-38406) | After mask calibration, Wiener deconvolution feeds a diffusion restoration model distilled to one forward pass. | Task | 738.52 ms |
+| [StreamFlowTSE](fields/speech.md#p-42954) | Refine the buffered mixture directly and track which speaker appeared in earlier outputs. | First output | 79.3 ms |
 
 <a id="m5"></a>
 
 ## Direct prediction
 
-[25 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Direct%20prediction)
+[26 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Direct%20prediction)
 
 | Project | Technique | Scope | Result |
 |:---|:---|:---|---:|
@@ -150,12 +159,13 @@
 | [Hurricane Flood Emulator](fields/science.md#p-23256) | The model encodes water levels, predicts recurrently and decodes neighborhood maps over an 18-hour horizon. | Amortized | 170 ms |
 | [RF Field Surrogate](fields/science.md#p-14447) | A conditional 3D U-Net learns from simulated coil parameters and spatial coordinates to predict fields for new configurations. | Task | 3.17 s |
 | [Fit2Mix](fields/science.md#p-04974) | After fitting local seasonality and residuals, a readout with 2,430 shared parameters combines predictions by reliability. | Task | 66.8 ms |
+| [L3Voice](fields/speech.md#p-14970) | Fit a ridge regression directly to a middle layer of the language model. | Stage | 2.42 s |
 
 <a id="m6"></a>
 
 ## Kernels and parallelism
 
-[18 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Kernels%20and%20parallelism)
+[19 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Kernels%20and%20parallelism)
 
 | Project | Technique | Scope | Result |
 |:---|:---|:---|---:|
@@ -177,12 +187,13 @@
 | [DABS](fields/science.md#p-22657) | A differentiable JAX simulator batches state updates for firms, households and banks while enforcing accounting constraints. | Task | 228 ms |
 | [cuDSS × Chrono](fields/science.md#p-13770) | GPU analysis, factorization and back substitution solve a sparse system of dimension 485,817. Later steps can reuse the structural analysis. | Stage | 972.9 ms |
 | [deblais](fields/compute.md#p-10976) | A network simplex solver generates improving edges on demand and avoids storing every pairwise cost. | Task | 662 ms |
+| [YiMu v1](fields/video.md#p-45409) | Use FP8 projections and communication, BF16 attention and parallel frame decoding. | First output | 900 ms |
 
 <a id="m7"></a>
 
 ## Scheduling and pipelining
 
-[12 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Scheduling%20and%20pipelining)
+[13 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Scheduling%20and%20pipelining)
 
 | Project | Technique | Scope | Result |
 |:---|:---|:---|---:|
@@ -198,3 +209,4 @@
 | [AgentENV](fields/systems.md#p-35218) | Layered filesystem and memory snapshots load on demand so startup avoids downloading the entire image. | Task | 590 ms |
 | [B-LEgato](fields/networks.md#p-13668) | Synchronized stations announce neighboring channels. The receiver evaluates candidates early and changes channels at a slot boundary. | Task | 10 ms |
 | [Yucca](fields/systems.md#p-14394) | A shared memory pool exposes pages to remote children on demand with copy-on-write semantics, reducing snapshot transfers. | Task | 40–90 ms |
+| [Listen, Then Resynthesize](fields/speech.md#p-05293) | Recognize the enrolled speaker in short chunks and condition a streaming speech codec on that transcript and its features. | First output | 208 ms |

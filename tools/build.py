@@ -127,8 +127,10 @@ def readme():
         '<img align="right" width="64" height="64" src="assets/mark.svg" alt="">',
         f'# {BOOK["name"]}',
         "A curated list of papers and projects that cut latency to milliseconds or a few seconds.",
-        f'**[Search the list]({SITE})** · [Latest additions](docs/recent.md) · '
-        f'[Subsecond tasks](docs/crossing.md) · [CSV](data/projects.csv) · [Contribute](CONTRIBUTING.md)',
+        f'**[Explore the list]({SITE})** · [Watch the film · 54s]({SITE}#film=1) · '
+        f'[Latency map]({SITE}#view=map) · [Compare 3D]({SITE}#compare=45186,29510,spansfm)',
+        '[Latest additions](docs/recent.md) · [Subsecond tasks](docs/crossing.md) · '
+        '[CSV](data/projects.csv) · [Contribute](CONTRIBUTING.md)',
         f'**{len(RECORDS)}** projects · **{len(FIELDS)}** categories · {BOOK["through"]}',
         '<a id="fields"></a>', "## Contents", "\n".join(contents),
         "Project names link to setup details. Results link to original measurements. [Timing guide](docs/method.md#clock)",
@@ -138,8 +140,9 @@ def readme():
                   table(entries(RECORDS, key)), '[↑ Contents](#fields)']
     parts += [
         "## Resources",
+        "- [Film chapters and sources](docs/film.md) · [Compare 3D workloads](docs/origins.md)\n"
         "- [Acceleration techniques](docs/methods.md) · [Topic activity](docs/topics.md) · [Selection criteria](docs/method.md)\n"
-        "- [3D reconstruction benchmarks](docs/origins.md) · [Reproduction data](docs/lab.md) · [Open problems](docs/ideas.md)\n"
+        "- [Reproduction data](docs/lab.md) · [Open problems](docs/ideas.md)\n"
         "- [JSON](data/projects.json) · [Data dictionary](data/README.md) · [Offline explorer](index.html)",
         "## Contributing",
         f'[Suggest a project]({REPO}/issues/new?template=project.yml) or '
@@ -282,8 +285,56 @@ def export_csv():
     return "\ufeff" + f.getvalue()
 
 
+def film_cases(film):
+    """The published film is a dated selection. Later fields can join the live list."""
+    cutoff = day(film["edition"])
+    require(cutoff <= day(BOOK["through"]), "Film date is after the catalog date")
+    by_id = {r["id"]: r for r in RECORDS}
+    rows, seen, start = [], set(), 0
+    for cue in film["chapters"]:
+        require(start < cue["at"] < film["outro"] < film["duration"], "Invalid film times")
+        start = cue["at"]
+        r = by_id.get(cue["id"])
+        require(r and day(r["date"]) <= cutoff, "Unknown film project")
+        require(r["field"] not in seen, "Duplicate film chapter")
+        require(r["before_ms"] and r["timing"] == "Reported", "Missing film comparison")
+        seen.add(r["field"])
+        rows.append((start, r))
+    require(rows, "Missing film chapters")
+    return rows
+
+
+def film_doc():
+    film = load("film")
+    rows = film_cases(film)
+    lines = [
+        "[Awesome One Second](../README.md#fields) / [Timing guide](method.md#clock)", "",
+        "# What fits in one second?", "",
+        f'[Watch the film]({SITE}#film=1) · {film["duration"]} seconds · {pretty(film["edition"])}', "",
+        f"[![Watch the project film](../assets/film-cover.jpg)]({SITE}#film=1)", "",
+        f"Each of the {len(rows)} chapters follows one project. The orange line marks one second "
+        "on a logarithmic scale. The comparisons use the authors’ workloads and hardware. "
+        "The drawings illustrate the tasks.", "",
+        "Timecodes open the player at a chapter. Project names link to the setup and trade-offs. "
+        "Result times link to the original measurements.", "",
+        "| Start | Field | Project | Scope | Baseline → Result |", "|:---|:---|:---|:---|---:|",
+    ]
+    for seconds, r in rows:
+        stamp = f"{int(seconds)//60}:{seconds%60:06.3f}"
+        lines.append(f'| [{stamp}]({SITE}#film={r["id"]}) | {FIELDS[r["field"]]["label"]} | '
+                     f'[{r["name"]}]({ref(r)}) | {SCOPES[r["scope"]]} | {clock_md(r)} |')
+    lines += ["", "## Downloads", "",
+              f"[Landscape MP4]({SITE}assets/one-second.mp4) · "
+              f"[Portrait MP4]({SITE}assets/one-second-vertical.mp4) · "
+              "[English captions](../assets/one-second.en.vtt)", "",
+              "Original instrumental score created with Sound. Visuals and captions use the December 2026 edition. "
+              "The closing count includes full tasks, steps, first outputs, stages and amortized timings."]
+    return "\n".join(lines) + "\n"
+
+
 def index_page():
-    payload = {"edition": BOOK, "fields": FIELDS, "scopes": SCOPES, "routes": list(ROUTES),
+    film = load("film")
+    payload = {"film": film, "edition": BOOK, "fields": FIELDS, "scopes": SCOPES, "routes": list(ROUTES),
                "items": [item(r) for r in RECORDS], "columns": CSV_KEYS}
     web = ROOT / "web"
     def get(name):
@@ -291,7 +342,9 @@ def index_page():
     # Escape HTML-sensitive characters in inline JSON even if a future source title
     # includes literal markup. Website text is inserted with textContent.
     blob = json.dumps(payload,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
-    parts={"STYLES":get("style.css"),"DIAL":art.dial(),"CODE":get("app.js"),"DATA":blob,
+    code = "\n\n".join(get(filename) for filename in ("dial.js","map.js","compare.js","film.js","app.js"))
+    styles = get("style.css")+"\n"+get("studio.css")
+    parts={"STYLES":styles, "CODE":code, "DATA":blob, "SITE":SITE, "FILM_DATE":pretty(film["edition"]),
            "REPO":REPO,"COUNT":str(len(RECORDS)), "FIELD_COUNT":str(len(FIELDS)),
            "AS_OF":pretty(BOOK["through"]), "SNAPSHOT":pretty(SNAPSHOT), "CROSSING":str(len(crossing()))}
     result = get("template.html")
@@ -325,7 +378,7 @@ def main():
     matched = verify(BOOK, FIELDS, TOPICS, RECORDS)
     print(f"{len(RECORDS)} projects · {len(FIELDS)} categories · {len(TOPICS)} topics · {matched} matching papers")
     outputs = {"README.md":readme(),"docs/crossing.md":crossing_doc(),
-               "docs/recent.md":recent_doc(),"docs/methods.md":methods_doc(),"docs/topics.md":topics_doc(),
+               "docs/film.md":film_doc(),"docs/recent.md":recent_doc(),"docs/methods.md":methods_doc(),"docs/topics.md":topics_doc(),
                "data/projects.csv":export_csv(),"index.html":index_page(),
                "assets/mark.svg":art.logo(), "assets/cover.svg":art.cover(RECORDS,FIELDS),"assets/span.svg":art.sceneplot(),
                "assets/pen.svg":art.penplot()}

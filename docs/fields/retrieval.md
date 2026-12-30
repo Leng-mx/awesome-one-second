@@ -6,9 +6,9 @@
 
 Document retrieval, vector search and question answering.
 
-**7 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=retrieval) · [Timing definitions](../method.md#clock)
+**8 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=retrieval) · [Timing definitions](../method.md#clock)
 
-[RelScan](#p-22760) · [SFR](#p-02064) · [MARS](#p-04573) · [MAGNET](#p-16618) · [EdgeVDB](#p-07423) · [MusicMind](#p-16518) · [HighwayRAG](#p-36907)
+[RelScan](#p-22760) · [SFR](#p-02064) · [MARS](#p-04573) · [MAGNET](#p-16618) · [EdgeVDB](#p-07423) · [MusicMind](#p-16518) · [HighwayRAG](#p-36907) · [Constella Zero](#p-32363)
 
 <a id="p-22760"></a>
 
@@ -131,3 +131,20 @@ Document retrieval, vector search and question answering.
 | Trade-offs | Recall@20 moved from 76.53% to 76.35%. Single-query p95 fell from 6.969 to 2.570 ms. The lower 1.483 ms batch average is a different measurement. |
 
 [Paper](https://arxiv.org/abs/2612.36907v1) · [Tables 12 and 5](https://arxiv.org/html/2612.36907v1#A2.T12) · [Retrieval and multi-hop QA](../topics.md#t-rag) · [↑ Index](#overview)
+
+<a id="p-32363"></a>
+
+## Constella Zero
+
+[Constella: Reducing the Cost of Dense Retrieval on a Frozen Index](https://arxiv.org/abs/2612.32363v1) · 2026-12-19
+
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Encode a query and search one million passages |
+| Time | 21.335 ms → [**1.113 ms**](https://arxiv.org/html/2612.32363v1#S0.T2) |
+| Baseline | Stella on the same binary index |
+| Setup | Apple M5 Pro, Qdrant 1.19.1, MS MARCO. Median of per-query sums from separate encoding and search runs. |
+| Method | Replace the query encoder with a lookup table while keeping the passage index frozen. |
+| Trade-offs | The two searches use different candidate budgets. nDCG@10 falls from 0.7226 to 0.6116. Table 3 separately times a full request at 1.11 ms. |
+
+[Paper](https://arxiv.org/abs/2612.32363v1) · [Repo](https://github.com/Dylancouzon/asymmetric-dual-encoders) · [Table 2, binary index](https://arxiv.org/html/2612.32363v1#S0.T2) · [Vector search](../topics.md#t-vector) · [↑ Index](#overview)

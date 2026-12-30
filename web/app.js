@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   const $ = id => document.getElementById(id);
-  const {edition, items, fields, scopes, routes, columns} = JSON.parse($('data').textContent);
+  const {edition, items, fields, scopes, routes, columns, film} = JSON.parse($('data').textContent);
   const repo = edition.repository + '/blob/main/docs/';
   const byId = new Map(items.map(r => [r.id, r]));
   const index = new Map();
@@ -20,7 +20,7 @@
       r.setup, r.method, r.caveat, r.baseline, r.date, r.after, r.prior, r.source.title, r.source.url, r.id === 'weng' ? 'Jiayi Weng WengJiayi Trinkle23897' : '',
       r.resource || '', r.note || '', r.source.type, r.timing, scopes[r.scope]].join('\u0000')));
   }
-  const initial = {q:'',field:'',route:'',scope:'',time:'',sort:'',base:false,resource:false,saved:false,picks:false,id:''};
+  const initial = {q:'',field:'',route:'',scope:'',time:'',sort:'',base:false,resource:false,saved:false,picks:false,id:'',view:'',budget:'',area:''};
   let state = {...initial}, limit = PAGE, timer;
   const el = (tag, cls = '', content = '') => {
     const n = document.createElement(tag);
@@ -59,12 +59,23 @@
     });
     $(container).append(btn);
   }
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  function format(ms) {
+    if (ms===0) return '0 ms';
+    const scalar=ms>=1000?ms/1000:ms<1?ms*1000:ms;
+    return +scalar.toPrecision(4)+(ms>=1000?' s':ms<1?' µs':' ms');
+  }
+  let saving;
   function saveURL() {
+    clearTimeout(saving);
     const params = new URLSearchParams();
     for (const k of Object.keys(initial)) {
       if (state[k]) params.set(k, state[k] === true ? '1' : state[k]);
     }
+    desk.save(params);
+    player.save(params);
     const hash = params.toString();
+    if (hash===location.hash.slice(1)) return;
     try {
       const url = new URL(location.href);
       url.hash = hash;
@@ -79,13 +90,24 @@
       if ([...$(k).options].some(o => o.value === v)) state[k] = v;
     }
     for (const k of ['base','resource','saved','picks']) state[k] = params.get(k) === '1';
+    if (state.time==='dial') state.time='';
+    if (params.get('view')==='map') state.view='map';
+    const limitMs=Number(params.get('budget'));
+    if (limitMs>=.01 && limitMs<10000) {state.budget=String(limitMs);state.time='';}
+    if (chart.parse(params.get('area'))) {
+      state.area=params.get('area');
+      state.view='map';
+    }
     state.q = params.get('q') || '';
     const scope = params.get('scope');
     if (Object.hasOwn(scopes, scope || '')) state.scope = scope;
     const id = params.get('id');
     if (byId.has(id)) state.id = id;
     limit = PAGE;
+    desk.restore(params);
+    player.restore(params);
     render(true);
+    if ($('comparison').open || $('cinema').open) return;
     if (state.id) jumpToEntry();
     else if (Object.keys(initial).some(k => state[k])) $('catalog').scrollIntoView();
   }
@@ -94,10 +116,27 @@
     if (n) n.scrollIntoView({block:'start'});
   }
   function change(k, value) {
+    if (k==='time') state.budget='';
+    if (k==='budget') {
+      if (!state.time && state.budget===value) return;
+      state.time='';
+    }
+    if (k==='view' && !value) state.area='';
     state[k] = value;
     state.id = '';
     limit = PAGE;
     render();
+    if (k==='budget' && $('dial').classList.contains('turning')) {
+      clearTimeout(saving);
+      saving=setTimeout(saveURL,90);
+    } else saveURL();
+  }
+  function openProject(id,keep=false) {
+    if (!byId.has(id)) return;
+    state={...(keep?state:initial),id};
+    limit=PAGE;
+    render();
+    jumpToEntry();
     saveURL();
   }
   function reset(jump) {
@@ -119,11 +158,21 @@
     for (const key of ['base','resource']) $(key).checked = state[key];
     if ($('search').value !== state.q) $('search').value = state.q;
     $('saven').textContent = bookmarks.size;
-    $('clear').hidden = !Object.keys(initial).some(k => k !== 'id' && !!state[k]);
+    $('clear').hidden = !Object.keys(initial).some(k => !['id','view'].includes(k) && !!state[k]);
+    press($('as-list'),!state.view);
+    press($('as-map'),state.view==='map');
+    if (state.budget) {
+      $('time').querySelector('[value=dial]').textContent='≤ '+format(+state.budget);
+      $('time').value='dial';
+      $('time').classList.add('has');
+    }
   }
-  function results() {
+  function results(ignoreArea=false,ignoreLimit=false) {
+    const area=ignoreArea?null:chart.parse(state.area);
     const keywords = state.q.trim().split(/\s+/).map(clean).filter(Boolean);
     return items.filter(r => {
+      if (!chart.inBox(r,area)) return false;
+      if (!ignoreLimit && state.budget && r.ms>Number(state.budget)) return false;
       if (state.field && r.field !== state.field) return false;
       if (state.scope && r.scope !== state.scope) return false;
       if (state.route && r.route !== state.route) return false;
@@ -131,7 +180,7 @@
       if (state.resource && !r.resource && r.source.type !== 'Repository') return false;
       if (state.saved && !bookmarks.has(r.id)) return false;
       if (state.picks && !pickOrder.has(r.id)) return false;
-      if (state.time === 'fast' && r.ms > 1000) return false;
+      if (!ignoreLimit && state.time === 'fast' && r.ms > 1000) return false;
       if (state.time === 'cross' && !(r.before_ms > 1000 && r.ms <= 1000 && r.baseline_timing !== 'Budget' && !['Budget','Estimate'].includes(r.timing))) return false;
       if (state.time === 'mid' && !(r.ms > 1000 && r.ms <= 3000)) return false;
       if (state.time === 'long' && r.ms <= 3000) return false;
@@ -235,7 +284,9 @@
       saveURL();
       if (row.getBoundingClientRect().top < 0) row.scrollIntoView({block:'start'});
     });
-    main.append(toggle,favorite);
+    const tools=el('div','entry-tools');
+    tools.append(favorite,desk.addCompare(r));
+    main.append(toggle,tools);
     row.append(main);
     setExpanded(row,r,state.id === r.id);
     return row;
@@ -248,6 +299,11 @@
     sync();
     $('total').closest('.resultbar').classList.toggle('with-field', !!state.field);
     $('total').textContent = match.length + (match.length === 1 ? ' project' : ' projects') + (state.field ? ' · ' + fields[state.field].label : '');
+    const timed=state.budget || (state.time==='fast'?'1000':'');
+    const edge={cross:1000,mid:3000}[state.time]||timed;
+    dial.render(edge,match.length,timed?results(false,true).length:match.length,state.time);
+    chart.display(state.view==='map',state.area?results(true):match,state.area,$('map').hidden);
+    $('columns').hidden=!match.length;
     $('items').replaceChildren(...match.slice(0,limit).map(rowFor));
     $('empty').hidden = match.length > 0;
     $('export').hidden = !match.length;
@@ -258,6 +314,29 @@
     $('more').hidden = remaining <= 0;
     if (remaining > 0) $('more').textContent = 'Load ' + Math.min(PAGE,remaining) + ' more ↓  ·  ' + remaining + ' remaining';
   }
+  const desk=comparisonDesk({$, el, byId, scopes, edition, link, press, toast, saveURL, motion, format});
+  const player=filmPlayer({$, byId, film, edition, openProject, saveURL});
+  const dial=timeDial({$, items, change, press, format, motion});
+  const chart=latencyMap({$, el, items, addCompare:desk.addCompare, openProject, change, motion});
+  const night=()=>document.documentElement.dataset.theme==='night';
+  function theme() {
+    press($('theme'),night());
+    document.querySelector('meta[name=theme-color]').content=night()?'#10131a':'#f5f3ec';
+    dial.recolor();chart.recolor();
+  }
+  theme();
+  $('theme').addEventListener('click',()=>{
+    const key=night()?'day':'night';
+    document.documentElement.dataset.theme=key;
+    try {localStorage.setItem('one-second:theme',key);} catch {}
+    theme();
+  });
+  $('show-map').addEventListener('click',()=>{
+    change('view','map');$('catalog').scrollIntoView();
+  });
+  $('as-map').addEventListener('click',()=>change('view','map'));
+  $('as-list').addEventListener('click',()=>change('view',''));
+  $('dial').addEventListener('lostpointercapture',saveURL);
   option('field','','Category');
   makeFilter('fields','field','All categories','',items.length);
   for (const [k,f] of Object.entries(fields)) {
@@ -303,13 +382,9 @@
     setTimeout(() => URL.revokeObjectURL(url),30000);
   });
   $('back').addEventListener('click',()=>window.scrollTo(0,0));
-  $('home').addEventListener('click',e=>{e.preventDefault();reset(false);window.scrollTo(0,0);});
+  $('home').addEventListener('click',e=>{e.preventDefault();desk.clear();reset(false);window.scrollTo(0,0);});
   document.querySelectorAll('[data-jump]').forEach(btn=>btn.addEventListener('click',()=>{
-    state = {...initial,id:btn.dataset.jump};
-    limit = PAGE;
-    render();
-    jumpToEntry();
-    saveURL();
+    openProject(btn.dataset.jump);
   }));
   document.querySelector('.skip').addEventListener('click', e => {
     e.preventDefault();
@@ -318,6 +393,7 @@
   });
   window.addEventListener('hashchange',loadURL);
   document.addEventListener('keydown',e=>{
+    if (document.querySelector('dialog[open]')) return;
     if (e.key === 'Escape' && state.id) {closeActive(); saveURL();}
     if (e.key === '/' && !e.altKey && !e.metaKey && !e.ctrlKey && !['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName)) {
       e.preventDefault();

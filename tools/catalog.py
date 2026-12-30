@@ -8,6 +8,7 @@ import json
 import math
 from pathlib import Path
 import re
+import unicodedata
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,11 +65,41 @@ def day(text):
 
 
 def source_key(url):
-    # A new version of an existing paper does not count as a new project.
-    url = url.split("#")[0].rstrip("/")
-    if url.startswith("https://arxiv.org/abs/"):
-        return re.sub(r"v[0-9]+$", "", url)
-    return url.casefold()
+    """Collapse paper versions, alternate paper views and GitHub repository aliases."""
+    parts = urlsplit(url)
+    path = parts.path.rstrip("/")
+    if parts.hostname in ("arxiv.org", "www.arxiv.org", "export.arxiv.org"):
+        match = re.fullmatch(r"/(?:abs|html|pdf)/(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?", path, re.I)
+        if match:
+            return "https://arxiv.org/abs/" + match[1]
+    if parts.hostname in ("github.com", "www.github.com"):
+        repo = "/".join(path.strip("/").split("/")[:2]).casefold().removesuffix(".git")
+        return "https://github.com/" + repo
+    return url.split("#")[0].rstrip("/").casefold()
+
+
+def project_key(name):
+    """Match spacing and punctuation changes, preserving non-Latin letters and digits."""
+    normalized = unicodedata.normalize("NFKC", name).casefold()
+    return "".join(c for c in normalized if c.isalnum() or c in "+#")
+
+
+def check_identities(projects):
+    sources, names = {}, {}
+    for r in projects:
+        key = source_key(r["source"]["url"])
+        name = project_key(r["name"])
+        require(key not in sources, f'Duplicate source for {r["id"]} and {sources.get(key)}')
+        require(name and name not in names, f'Duplicate name for {r["id"]} and {names.get(name)}')
+        sources[key] = r["id"]
+        names[name] = r["id"]
+    # A standalone GitHub project may already be the implementation of a listed paper.
+    # Two distinct papers can still share a codebase.
+    for r in projects:
+        if r.get("resource"):
+            key = source_key(r["resource"])
+            if key.startswith("https://github.com/") and key in sources:
+                require(sources[key] == r["id"], f'Duplicate repository for {r["id"]} and {sources[key]}')
 
 
 def verify(edition, fields, topics, projects):
@@ -87,8 +118,7 @@ def verify(edition, fields, topics, projects):
         require({r[key] for r in projects} == set(possibilities), f"Unknown or unused {key}")
     index = {r["id"]: r for r in projects}
     require(len(projects) == len(index) >= 100, "Missing projects or duplicate IDs")
-    require(len({r["name"].casefold() for r in projects}) == len(projects), "Duplicate names")
-    require(len({source_key(r["source"]["url"]) for r in projects}) == len(projects), "Duplicate source")
+    check_identities(projects)
     picks = edition["picks"]
     require(set(picks) <= index.keys() and len(set(picks)) == len(picks), "Unknown or duplicate pick")
     for i, r in index.items():

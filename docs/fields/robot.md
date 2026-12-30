@@ -6,9 +6,9 @@
 
 Robot policies, action generation, failure detection and adaptation.
 
-**18 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=robot) · [Timing definitions](../method.md#clock)
+**19 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=robot) · [Timing definitions](../method.md#clock)
 
-[Pen Spinning (Jiayi Weng)](#p-weng) · [Lento 1.0](#p-18627) · [EdgeWAM](#p-08581) · [Spec-WAM](#p-29141) · [PyRUA-Coder 1.0](#p-17172) · [ReFlex](#p-42731) · [LongContextVLA](#p-03534) · [CoRe-WAM](#p-36925) · [FlashRobo](#p-36461) · [WM4VLA](#p-17132) · [SPAR-9B](#p-22941) · [vla-hip](#p-13120) · [PodeRUA-2B](#p-45377) · [LiteVA](#p-07734) · [FAR](#p-07966) · [CUE-VLA](#p-01383) · [FocalRoute](#p-16444) · [Fast-RUA](#p-06021)
+[Pen Spinning (Jiayi Weng)](#p-weng) · [Lento 1.0](#p-18627) · [EdgeWAM](#p-08581) · [Spec-WAM](#p-29141) · [PyRUA-Coder 1.0](#p-17172) · [ReFlex](#p-42731) · [LongContextVLA](#p-03534) · [CoRe-WAM](#p-36925) · [FlashRobo](#p-36461) · [WM4VLA](#p-17132) · [SPAR-9B](#p-22941) · [vla-hip](#p-13120) · [PodeRUA-2B](#p-45377) · [LiteVA](#p-07734) · [FAR](#p-07966) · [CUE-VLA](#p-01383) · [FocalRoute](#p-16444) · [Fast-RUA](#p-06021) · [Glancer](#p-24607)
 
 <a id="p-weng"></a>
 
@@ -321,3 +321,20 @@ Robot policies, action generation, failure detection and adaptation.
 | Trade-offs | Held-out RoboLab success rose from 20.0% with the base model and tools to 50.8%. The upper bound excludes arm execution. |
 
 [Paper](https://arxiv.org/abs/2612.06021v1) · [Repo](https://github.com/roboterax/Fast-RUA) · [§4.2, Figure 5d](https://arxiv.org/html/2612.06021v1#S4.SS2.p2.1) · [Robot agents and manipulation](../topics.md#t-rua) · [↑ Index](#overview)
+
+<a id="p-24607"></a>
+
+## Glancer
+
+[Done or Gone Wrong, at a Glance: An Online Judge for Closed-Loop Embodied Agents](https://arxiv.org/abs/2612.24607v1) · 2026-12-15
+
+| Metric | Benchmark |
+|:---|:---|
+| One step | Check a robot subtask for completion or failure |
+| Time | 210.7 ms → [**29 ms**](https://arxiv.org/html/2612.24607v1#S3.T12) |
+| Baseline | PyTorch judge at the same training resolution |
+| Setup | One A800. Mean after warm-up with two new frames per camera, 256 × 256 budget or 384 × 384 for spatial queries. |
+| Method | Cache overlapping video context and answer completion and failure questions with one model pass. |
+| Trade-offs | A standalone accelerated check takes 52.4 ms. On RoboCerebra the training resolution loses 8.42 points of balanced accuracy against full resolution. |
+
+[Paper](https://arxiv.org/abs/2612.24607v1) · [Repo](https://github.com/Jackie-Li-0228/Glancer) · [Table S12, two new frames](https://arxiv.org/html/2612.24607v1#S3.T12) · [Vision-language-action models](../topics.md#t-vla) · [↑ Index](#overview)

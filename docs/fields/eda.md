@@ -6,9 +6,9 @@
 
 Circuit simulation, parasitic extraction and hardware design tools.
 
-**2 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=eda) · [Timing definitions](../method.md#clock)
+**3 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=eda) · [Timing definitions](../method.md#clock)
 
-[Multiport PCB Extraction](#p-32981) · [svlang-sdk](#p-03431)
+[Multiport PCB Extraction](#p-32981) · [svlang-sdk](#p-03431) · [SPX](#p-29878)
 
 <a id="p-32981"></a>
 
@@ -43,3 +43,20 @@ Circuit simulation, parasitic extraction and hardware design tools.
 | Trade-offs | The clock covers entity export and Python ingestion. Parsing, elaboration and full design verification are outside the measurement. The C-only export took 0.745 ms. |
 
 [Paper](https://arxiv.org/abs/2612.03431v1) · [Table V, §VII-C](https://arxiv.org/html/2612.03431v1#S7.T5) · [Electronic design automation and circuits](../topics.md#t-electronics) · [↑ Index](#overview)
+
+<a id="p-29878"></a>
+
+## SPX
+
+[SPX: Shared-Pole Exponential Operators for GPU-Native Full-Chip Dynamic IR Drop and ECO](https://arxiv.org/abs/2612.29878v1) · 2026-12-18
+
+| Metric | Benchmark |
+|:---|:---|
+| Stage | Simulate transient voltage drop on the CVA6 chip grid |
+| Time | [**339 ms**](https://arxiv.org/html/2612.29878v1#S7.T2) |
+| Baseline | cuDSS trapezoidal solver on the same A100 (27× the SPX time) |
+| Setup | C2 CVA6, one A100-SXM4 80 GB. Median synchronized runtime for propagation, mixing and application. |
+| Method | Precompute a shared set of poles for a power grid and reuse the operator across current traces. |
+| Trade-offs | The C2 operator takes 152 s to build on 16 CPU cores. Host readback is excluded. Peak droop error is 6.39 µV. |
+
+[Paper](https://arxiv.org/abs/2612.29878v1) · [Table II, C2 and §VII-E](https://arxiv.org/html/2612.29878v1#S7.T2) · [Electronic design automation and circuits](../topics.md#t-electronics) · [↑ Index](#overview)

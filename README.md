@@ -4,9 +4,11 @@
 
 A curated list of papers and projects that cut latency to milliseconds or a few seconds.
 
-**[Search the list](https://leng-mx.github.io/awesome-one-second/)** · [Latest additions](docs/recent.md) · [Subsecond tasks](docs/crossing.md) · [CSV](data/projects.csv) · [Contribute](CONTRIBUTING.md)
+**[Explore the list](https://leng-mx.github.io/awesome-one-second/)** · [Watch the film · 54s](https://leng-mx.github.io/awesome-one-second/#film=1) · [Latency map](https://leng-mx.github.io/awesome-one-second/#view=map) · [Compare 3D](https://leng-mx.github.io/awesome-one-second/#compare=45186,29510,spansfm)
 
-**132** projects · **17** categories · 2026-12-30
+[Latest additions](docs/recent.md) · [Subsecond tasks](docs/crossing.md) · [CSV](data/projects.csv) · [Contribute](CONTRIBUTING.md)
+
+**144** projects · **18** categories · 2026-12-30
 
 <a id="fields"></a>
 
@@ -16,7 +18,7 @@ A curated list of papers and projects that cut latency to milliseconds or a few 
 - **Robotics** · [Human Motion](#cat-motion) · [Robot Manipulation](#cat-robot) · [Planning & Navigation](#cat-planning)
 - **Language** · [Speech & Audio](#cat-speech) · [Language Models & Agents](#cat-language) · [Search & Retrieval](#cat-retrieval)
 - **Engineering** · [Developer Tools](#cat-dev) · [Systems & Inference](#cat-systems) · [Electronic Design](#cat-eda) · [Networking](#cat-networks)
-- **Science** · [Computational Imaging](#cat-imaging) · [Scientific Computing](#cat-science) · [Optimization](#cat-compute)
+- **Science** · [Computational Imaging](#cat-imaging) · [Scientific Computing](#cat-science) · [Optimization](#cat-compute) · [Geospatial Analysis](#cat-geo)
 
 Project names link to setup details. Results link to original measurements. [Timing guide](docs/method.md#clock)
 
@@ -79,6 +81,7 @@ Project names link to setup details. Results link to original measurements. [Tim
 | [StreamRender-H3](docs/fields/video.md#p-39090) | Denoise a driving simulation from engine semantics `Stage` | 799.66 ms → [**217.96 ms**](https://arxiv.org/html/2612.39090v1#S6.p1.1) | [Paper](https://arxiv.org/abs/2612.39090v1) · [Repo](https://github.com/NVlabs/Sana/tree/sol-engine/models/streamrender_h3) |
 | [ClipFactor](docs/fields/video.md#p-08177) | Decode low-bitrate 1080p video per frame `Amortized` | 534 ms → [**98 ms**](https://arxiv.org/html/2612.08177v1#S4.T4) | [Paper](https://arxiv.org/abs/2612.08177v1) |
 | [LinearEWM](docs/fields/video.md#p-10559) | Predict 40 video frames from robot actions | [**≈ 1 s**](https://arxiv.org/html/2612.10559v1#S1.p3.1) | [Paper](https://arxiv.org/abs/2612.10559v1) |
+| [YiMu v1](docs/fields/video.md#p-45409) | Start a live avatar stream at 768p `First output` | [**900 ms**](https://arxiv.org/html/2612.45409v1#S5.SS0.SSS0.Px3.p1.1) | [Paper](https://arxiv.org/abs/2612.45409v1) |
 
 [↑ Contents](#fields)
 
@@ -135,6 +138,7 @@ Project names link to setup details. Results link to original measurements. [Tim
 | [CUE-VLA](docs/fields/robot.md#p-01383) | Select the next robot control action `Step` | 35.74 ms → [**11.18 ms**](https://arxiv.org/html/2612.01383v1#S4.T2) | [Paper](https://arxiv.org/abs/2612.01383v1) · [Repo](https://github.com/chelseaalex/CUEVLA) |
 | [FocalRoute](docs/fields/robot.md#p-16444) | Infer manipulation commands from two views `Step` | 27.39 ms → [**16.76 ms**](https://arxiv.org/html/2612.16444v1#S4.T1) | [Paper](https://arxiv.org/abs/2612.16444v1) · [Repo](https://github.com/leoboynju/focalroute) |
 | [Fast-RUA](docs/fields/robot.md#p-06021) | Return a complete tool call from a robot observation `Step` | [**&lt; 1 s**](https://arxiv.org/html/2612.06021v1#S4.SS2.p2.1) | [Paper](https://arxiv.org/abs/2612.06021v1) · [Repo](https://github.com/roboterax/Fast-RUA) |
+| [Glancer](docs/fields/robot.md#p-24607) | Check a robot subtask for completion or failure `Step` | 210.7 ms → [**29 ms**](https://arxiv.org/html/2612.24607v1#S3.T12) | [Paper](https://arxiv.org/abs/2612.24607v1) · [Repo](https://github.com/Jackie-Li-0228/Glancer) |
 
 [↑ Contents](#fields)
 
@@ -155,6 +159,8 @@ Project names link to setup details. Results link to original measurements. [Tim
 | [Fast-CogNav](docs/fields/planning.md#p-38771) | Select a navigation action in an unfamiliar room `Step` | 3.03 s → [**810 ms**](https://arxiv.org/html/2612.38771v1#S4.T5) | [Paper](https://arxiv.org/abs/2612.38771v1) |
 | [GemNav On-Board](docs/fields/planning.md#p-12066) | Run a visual navigation decision on board `Step` | 1.499 s → [**398 ms**](https://arxiv.org/html/2612.12066v1#S8.p1.1) | [Paper](https://arxiv.org/abs/2612.12066v1) |
 | [SpecRender](docs/fields/planning.md#p-13933) | Render a camera observation in a driving simulator `Step` | 364.48 ms → [**138.91 ms**](https://arxiv.org/html/2612.13933v1#A1.SS3.SSS0.Px7.p1.1) | [Paper](https://arxiv.org/abs/2612.13933v1) · [Project](https://qualcomm-ai-research.github.io/speculative-rendering) |
+| [RT-Glance](docs/fields/planning.md#p-35707) | Predict a driving trajectory for one camera window `Step` | 830 ms → [**81 ms**](https://arxiv.org/html/2612.35707v1#S6.SS2.p1.1) | [Paper](https://arxiv.org/abs/2612.35707v1) |
+| [LeShell](docs/fields/planning.md#p-27309) | Plan the next 25 actions with a frozen world model `Step` | 343.7 ms → [**7 ms**](https://arxiv.org/html/2612.27309v1#S3.T1) | [Paper](https://arxiv.org/abs/2612.27309v1) · [Repo](https://github.com/JohnnyBoy1013/LeShell) |
 
 [↑ Contents](#fields)
 
@@ -171,6 +177,9 @@ Project names link to setup details. Results link to original measurements. [Tim
 | [Project Alicization](docs/fields/speech.md#p-28911) | Synthesize the first English audio chunk `Stage` | 2.562 s → [**72.9 ms**](https://arxiv.org/html/2612.28911v1#A5.SS0.SSS0.Px3.p1.1) | [Paper](https://arxiv.org/abs/2612.28911v1) |
 | [Hojo-TTS-Light V2](docs/fields/speech.md#p-20795) | Stream a first playable clip from zero-shot TTS `First output` | 628.2 ms → [**11.9 ms**](https://arxiv.org/html/2612.20795v1#S3.T5) | [Paper](https://arxiv.org/abs/2612.20795v1) · [Repo](https://github.com/HojoAI/Hojo-TTS-Light-V2) |
 | [cohere-metal](docs/fields/speech.md#p-cohere-metal) | Transcribe an English audio clip on a Mac | 92.3 ms → [**16.1 ms**](https://github.com/BradleyFarquharson/cohere-metal/blob/f48edd5f476d1e65d2cb652f2f1a6458dce51aec/README.md#L9-L29) | [Repo](https://github.com/BradleyFarquharson/cohere-metal) |
+| [Listen, Then Resynthesize](docs/fields/speech.md#p-05293) | Return the first playable packet of an isolated voice `First output` | [**208 ms**](https://arxiv.org/html/2612.05293v1#S3.SS6.p2.1) | [Paper](https://arxiv.org/abs/2612.05293v1) · [Repo](https://github.com/AmphionTeam/Listen-Then-Resynthesize) |
+| [StreamFlowTSE](docs/fields/speech.md#p-42954) | Deliver the first audio from a streaming speaker extractor `First output` | 240.6 ms → [**79.3 ms**](https://arxiv.org/html/2612.42954v1#as1_S8.T10) | [Paper](https://arxiv.org/abs/2612.42954v1) |
+| [L3Voice](docs/fields/speech.md#p-14970) | Fit a speech adapter to a frozen language model `Stage` | 13.96 s → [**2.42 s**](https://arxiv.org/html/2612.14970v1#S5.T3) | [Paper](https://arxiv.org/abs/2612.14970v1) · [Repo](https://github.com/aswincsekar/l3-voice) |
 
 [↑ Contents](#fields)
 
@@ -203,6 +212,7 @@ Project names link to setup details. Results link to original measurements. [Tim
 | [EdgeVDB](docs/fields/retrieval.md#p-07423) | Find ten nearest neighbors on a phone | 1.13 ms → [**0.48 ms**](https://arxiv.org/html/2612.07423v1#S6.T3) | [Paper](https://arxiv.org/abs/2612.07423v1) · [Repo](https://github.com/XformAI/EDGEVDB) |
 | [MusicMind](docs/fields/retrieval.md#p-16518) | Serve a natural-language music search | [**≈ 500 ms**](https://arxiv.org/html/2612.16518v1#S4.SS5.p2.1) | [Paper](https://arxiv.org/abs/2612.16518v1) |
 | [HighwayRAG](docs/fields/retrieval.md#p-36907) | Retrieve passages for one multi-hop question | 6.569 ms → [**2.242 ms**](https://arxiv.org/html/2612.36907v1#A2.T12) | [Paper](https://arxiv.org/abs/2612.36907v1) |
+| [Constella Zero](docs/fields/retrieval.md#p-32363) | Encode a query and search one million passages | 21.335 ms → [**1.113 ms**](https://arxiv.org/html/2612.32363v1#S0.T2) | [Paper](https://arxiv.org/abs/2612.32363v1) · [Repo](https://github.com/Dylancouzon/asymmetric-dual-encoders) |
 
 [↑ Contents](#fields)
 
@@ -233,6 +243,8 @@ Project names link to setup details. Results link to original measurements. [Tim
 | [ESP (O₃)](docs/fields/systems.md#p-27524) | Plan semijoins for a 1,000-table query `Stage` | 3.1 s → [**13.3 ms**](https://arxiv.org/html/2612.27524v1#S8.SS2.p2.1) | [Paper](https://arxiv.org/abs/2612.27524v1) · [Repo](https://github.com/ucla-repl/o3) |
 | [Anydev-Auto](docs/fields/systems.md#p-10445) | Run robot model inference on a Jetson `Stage` | 9.3095 s → [**920.9 ms**](https://arxiv.org/html/2612.10445v1#S4.SS1.p1.1) | [Paper](https://arxiv.org/abs/2612.10445v1) |
 | [Yucca](docs/fields/systems.md#p-14394) | Fork a running agent sandbox to another host | [**40–90 ms**](https://arxiv.org/html/2612.14394v1#S1.p11.1) | [Paper](https://arxiv.org/abs/2612.14394v1) |
+| [Picobox](docs/fields/systems.md#p-16603) | Clone a Python agent environment with 2 GB of live memory | 1.065 s → [**3.4 ms**](https://arxiv.org/html/2612.16603v1#S5.T3) | [Paper](https://arxiv.org/abs/2612.16603v1) · [Repo](https://github.com/picovm/picobox) |
+| [MirrorDesk (Eidolon)](docs/fields/systems.md#p-21689) | Fork a running desktop for a speculative GUI action | 2.8794 s → [**51.8 ms**](https://arxiv.org/html/2612.21689v1#S6.T2) | [Paper](https://arxiv.org/abs/2612.21689v1) |
 
 [↑ Contents](#fields)
 
@@ -244,6 +256,7 @@ Project names link to setup details. Results link to original measurements. [Tim
 |:---|:---|---:|:---|
 | [Multiport PCB Extraction](docs/fields/eda.md#p-32981) | Extract PCB parasitics at eight frequencies | 35.985 s → [**537 ms**](https://arxiv.org/html/2612.32981v1#S5.T2) | [Paper](https://arxiv.org/abs/2612.32981v1) |
 | [svlang-sdk](docs/fields/eda.md#p-03431) | Transfer 53,005 chip design entities to Python `Stage` | 33.544 ms → [**0.899 ms**](https://arxiv.org/html/2612.03431v1#S7.T5) | [Paper](https://arxiv.org/abs/2612.03431v1) |
+| [SPX](docs/fields/eda.md#p-29878) | Simulate transient voltage drop on the CVA6 chip grid `Stage` | [**339 ms**](https://arxiv.org/html/2612.29878v1#S7.T2) | [Paper](https://arxiv.org/abs/2612.29878v1) |
 
 [↑ Contents](#fields)
 
@@ -305,10 +318,21 @@ Project names link to setup details. Results link to original measurements. [Tim
 
 [↑ Contents](#fields)
 
+<a id="cat-geo"></a>
+
+## Geospatial Analysis
+
+| Project | Task | Baseline → Result | Links |
+|:---|:---|---:|:---|
+| [GeoPrometheus](docs/fields/geo.md#p-44949) | Query moving points while 40,000 positions refresh each second | 627 ms → [**9 ms**](https://arxiv.org/html/2612.44949v1#S5.SS2.p4.1) | [Paper](https://arxiv.org/abs/2612.44949v1) · [Repo](https://github.com/LiuPacific/prometheus) |
+
+[↑ Contents](#fields)
+
 ## Resources
 
+- [Film chapters and sources](docs/film.md) · [Compare 3D workloads](docs/origins.md)
 - [Acceleration techniques](docs/methods.md) · [Topic activity](docs/topics.md) · [Selection criteria](docs/method.md)
-- [3D reconstruction benchmarks](docs/origins.md) · [Reproduction data](docs/lab.md) · [Open problems](docs/ideas.md)
+- [Reproduction data](docs/lab.md) · [Open problems](docs/ideas.md)
 - [JSON](data/projects.json) · [Data dictionary](data/README.md) · [Offline explorer](index.html)
 
 ## Contributing

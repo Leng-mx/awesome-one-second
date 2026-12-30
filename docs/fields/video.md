@@ -6,9 +6,9 @@
 
 Video generation, streaming, interactive worlds and codecs.
 
-**9 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=video) · [Timing definitions](../method.md#clock)
+**10 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=video) · [Timing definitions](../method.md#clock)
 
-[AXEL](#p-41284) · [TeleServe](#p-08979) · [SABER](#p-44427) · [Loxi-Edit](#p-12697) · [Relay Forcing](#p-43772) · [LynnReal Omni-Flash](#p-11071) · [StreamRender-H3](#p-39090) · [ClipFactor](#p-08177) · [LinearEWM](#p-10559)
+[AXEL](#p-41284) · [TeleServe](#p-08979) · [SABER](#p-44427) · [Loxi-Edit](#p-12697) · [Relay Forcing](#p-43772) · [LynnReal Omni-Flash](#p-11071) · [StreamRender-H3](#p-39090) · [ClipFactor](#p-08177) · [LinearEWM](#p-10559) · [YiMu v1](#p-45409)
 
 <a id="p-41284"></a>
 
@@ -165,3 +165,20 @@ Video generation, streaming, interactive worlds and codecs.
 | Trade-offs | The estimate applies to this short clip. Long robot rollouts still take tens of seconds. |
 
 [Paper](https://arxiv.org/abs/2612.10559v1) · [§1, Figure 3, §4.4](https://arxiv.org/html/2612.10559v1#S1.p3.1) · [World models](../topics.md#t-world) · [↑ Index](#overview)
+
+<a id="p-45409"></a>
+
+## YiMu v1
+
+[YiMu: Direct Your Avatar in Real Time with Versatile Control](https://arxiv.org/abs/2612.45409v1) · 2026-12-28
+
+| Metric | Benchmark |
+|:---|:---|
+| First output | Start a live avatar stream at 768p |
+| Time | [**900 ms**](https://arxiv.org/html/2612.45409v1#S5.SS0.SSS0.Px3.p1.1) |
+| Baseline | Longer denoising schedules without parallel decoding |
+| Setup | 1344 × 768, 24 fps, four denoising steps per chunk and eight-way sequence parallelism. GPU model unspecified in the timing section. |
+| Method | Use FP8 projections and communication, BF16 attention and parallel frame decoding. |
+| Trade-offs | The 900 ms figure is the renderer’s time to first output. Later gestures and edits wait for chunk boundaries about 708 ms apart. |
+
+[Paper](https://arxiv.org/abs/2612.45409v1) · [§5, Parallel inference](https://arxiv.org/html/2612.45409v1#S5.SS0.SSS0.Px3.p1.1) · [Digital humans and avatars](../topics.md#t-avatar) · [↑ Index](#overview)

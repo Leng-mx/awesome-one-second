@@ -6,9 +6,9 @@
 
 Motion planning, navigation and driving simulation.
 
-**11 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=planning) · [Timing definitions](../method.md#clock)
+**13 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=planning) · [Timing definitions](../method.md#clock)
 
-[Frozen Eyes](#p-06637) · [R-HDLO](#p-11634) · [DexReach](#p-17331) · [RAPID](#p-12293) · [TRACE-J](#p-08977) · [AMoMo](#p-29449) · [Vec-DESPOT](#p-19910) · [FLINT](#p-00757) · [Fast-CogNav](#p-38771) · [GemNav On-Board](#p-12066) · [SpecRender](#p-13933)
+[Frozen Eyes](#p-06637) · [R-HDLO](#p-11634) · [DexReach](#p-17331) · [RAPID](#p-12293) · [TRACE-J](#p-08977) · [AMoMo](#p-29449) · [Vec-DESPOT](#p-19910) · [FLINT](#p-00757) · [Fast-CogNav](#p-38771) · [GemNav On-Board](#p-12066) · [SpecRender](#p-13933) · [RT-Glance](#p-35707) · [LeShell](#p-27309)
 
 <a id="p-06637"></a>
 
@@ -198,3 +198,37 @@ Motion planning, navigation and driving simulation.
 | Trade-offs | All speculative frames passed verification in this measurement. Overall sampling cost fell from 840 to 488 H100 GPU-hours and PDMS moved from 72.13 to 71.33. |
 
 [Paper](https://arxiv.org/abs/2612.13933v1) · [Project](https://qualcomm-ai-research.github.io/speculative-rendering) · [Appendix A.3, Table 1](https://arxiv.org/html/2612.13933v1#A1.SS3.SSS0.Px7.p1.1) · [Autonomous driving and simulation](../topics.md#t-drive) · [↑ Index](#overview)
+
+<a id="p-35707"></a>
+
+## RT-Glance
+
+[RT-Glance: Context-Aware Adaptive Reasoning for Driving VLAs](https://arxiv.org/abs/2612.35707v1) · 2026-12-21
+
+| Metric | Benchmark |
+|:---|:---|
+| One step | Predict a driving trajectory for one camera window |
+| Time | 830 ms → [**81 ms**](https://arxiv.org/html/2612.35707v1#S6.SS2.p1.1) |
+| Baseline | Unmodified Alpamayo-R1-10B |
+| Setup | One H100 NVL 96 GB, first 100 PhysicalAI-AV evaluation clips. CUDA timings exclude windows that compile a new graph. |
+| Method | Use the previous driving plan to select views, refresh tokens and decide when to run reasoning. |
+| Trade-offs | 99% of windows met 100 ms. Average displacement error rose from 1.73 m to 1.80 m on Alpamayo-R1. |
+
+[Paper](https://arxiv.org/abs/2612.35707v1) · [§6.2, Figures 10 and 11](https://arxiv.org/html/2612.35707v1#S6.SS2.p1.1) · [Autonomous driving and simulation](../topics.md#t-drive) · [↑ Index](#overview)
+
+<a id="p-27309"></a>
+
+## LeShell
+
+[LeShell: Planning on the Gaussian Shell of LeWorldModel](https://arxiv.org/abs/2612.27309v1) · 2026-12-16
+
+| Metric | Benchmark |
+|:---|:---|
+| One step | Plan the next 25 actions with a frozen world model |
+| Time | 343.7 ms → [**7 ms**](https://arxiv.org/html/2612.27309v1#S3.T1) |
+| Baseline | LeWM with cross-entropy planning |
+| Setup | One RTX 4090. Mean decision time at the 25-step offset across TwoRoom, Push-T, Reacher and OGBench-Cube. |
+| Method | Learn progress from frozen state embeddings and use it to rank a small beam of action proposals. |
+| Trade-offs | Average success rose from 83.8% to 98.4% at this offset. The timing covers one planning window within a longer rollout. |
+
+[Paper](https://arxiv.org/abs/2612.27309v1) · [Repo](https://github.com/JohnnyBoy1013/LeShell) · [Table 1 and Appendix C](https://arxiv.org/html/2612.27309v1#S3.T1) · [World models](../topics.md#t-world) · [↑ Index](#overview)

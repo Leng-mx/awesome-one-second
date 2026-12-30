@@ -83,5 +83,10 @@
     "label": "Optimization",
     "group": "Science",
     "description": "Optimal transport, combinatorial search and feasibility"
+  },
+  "geo": {
+    "label": "Geospatial Analysis",
+    "group": "Science",
+    "description": "Spatial queries, trajectory indexing and location monitoring"
   }
 }

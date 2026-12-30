@@ -6,9 +6,9 @@
 
 Speech recognition, synthesis and voice assistants.
 
-**7 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=speech) · [Timing definitions](../method.md#clock)
+**10 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=speech) · [Timing definitions](../method.md#clock)
 
-[PACT-TTS](#p-43749) · [Sophon-Realtime v2](#p-12517) · [Spero-1](#p-08475) · [VoXtream3](#p-07804) · [Project Alicization](#p-28911) · [Hojo-TTS-Light V2](#p-20795) · [cohere-metal](#p-cohere-metal)
+[PACT-TTS](#p-43749) · [Sophon-Realtime v2](#p-12517) · [Spero-1](#p-08475) · [VoXtream3](#p-07804) · [Project Alicization](#p-28911) · [Hojo-TTS-Light V2](#p-20795) · [cohere-metal](#p-cohere-metal) · [Listen, Then Resynthesize](#p-05293) · [StreamFlowTSE](#p-42954) · [L3Voice](#p-14970)
 
 <a id="p-43749"></a>
 
@@ -129,3 +129,54 @@ Speech recognition, synthesis and voice assistants.
 | Trade-offs | Word error rate moved from 1.78% to 1.77%. The p95 was 34 ms. The two implementations produced different text for 155 clips. |
 
 [Repo](https://github.com/BradleyFarquharson/cohere-metal) · [Results](https://github.com/BradleyFarquharson/cohere-metal/blob/f48edd5f476d1e65d2cb652f2f1a6458dce51aec/README.md#L9-L29) · [Speech recognition](../topics.md#t-asr) · [↑ Index](#overview)
+
+<a id="p-05293"></a>
+
+## Listen, Then Resynthesize
+
+[Listen, Then Resynthesize: Streaming Target Speaker Extraction with Target-Aware Semantic Conditioning](https://arxiv.org/abs/2612.05293v1) · 2026-12-03
+
+| Metric | Benchmark |
+|:---|:---|
+| First output | Return the first playable packet of an isolated voice |
+| Time | [**208 ms**](https://arxiv.org/html/2612.05293v1#S3.SS6.p2.1) |
+| Baseline | LauraTSE streaming with a four-second input buffer |
+| Setup | One A800, batch size one. The mean includes an 80 ms input chunk and 128 ms of processing. |
+| Method | Recognize the enrolled speaker in short chunks and condition a streaming speech codec on that transcript and its features. |
+| Trade-offs | Smaller buffers leave less context for intelligibility. The comparison system uses a different chunk size. |
+
+[Paper](https://arxiv.org/abs/2612.05293v1) · [Repo](https://github.com/AmphionTeam/Listen-Then-Resynthesize) · [§3.6, Figure 2](https://arxiv.org/html/2612.05293v1#S3.SS6.p2.1) · [Real-time voice interaction](../topics.md#t-voice) · [↑ Index](#overview)
+
+<a id="p-42954"></a>
+
+## StreamFlowTSE
+
+[StreamFlowTSE: Flow-Based Streaming Target Speaker Extraction with Role-Aware History Conditioning](https://arxiv.org/abs/2612.42954v1) · 2026-12-26
+
+| Metric | Benchmark |
+|:---|:---|
+| First output | Deliver the first audio from a streaming speaker extractor |
+| Time | 240.6 ms → [**79.3 ms**](https://arxiv.org/html/2612.42954v1#as1_S8.T10) |
+| Baseline | Listen, Then Resynthesize with 160 ms chunks |
+| Setup | RTX 5090, 50-mixture timing protocol. StreamFlowTSE uses two Euler steps on 64 ms chunks. |
+| Method | Refine the buffered mixture directly and track which speaker appeared in earlier outputs. |
+| Trade-offs | The fastest presets use different buffers. On clean Libri2Mix, moving from 512 ms to 64 ms chunks raises word error from 3.95% to 4.92%. |
+
+[Paper](https://arxiv.org/abs/2612.42954v1) · [Table S-X and accompanying text](https://arxiv.org/html/2612.42954v1#as1_S8.T10) · [Real-time voice interaction](../topics.md#t-voice) · [↑ Index](#overview)
+
+<a id="p-14970"></a>
+
+## L3Voice
+
+[Mid-Layer Speech Alignment: From 2.4-Second Closed-Form Ridge to Local Full-Duplex Tool-Using Voice Agents](https://arxiv.org/abs/2612.14970v1) · 2026-12-09
+
+| Metric | Benchmark |
+|:---|:---|
+| Stage | Fit a speech adapter to a frozen language model |
+| Time | 13.96 s → [**2.42 s**](https://arxiv.org/html/2612.14970v1#S5.T3) |
+| Baseline | Linear projector trained for 30 epochs at layer 3 |
+| Setup | 3,480 cached Whisper-turbo examples, Qwen3.5-4B, 3.3M parameters at layer 3. The authors report a laptop for the ridge solve. |
+| Method | Fit a ridge regression directly to a middle layer of the language model. |
+| Trade-offs | Feature extraction and optional distillation sit outside the fit. QA accuracy rose from 73.3% to 76.7%, while word F1 fell from 66.4 to 63.7. |
+
+[Paper](https://arxiv.org/abs/2612.14970v1) · [Repo](https://github.com/aswincsekar/l3-voice) · [Table 3, layer 3 linear models](https://arxiv.org/html/2612.14970v1#S5.T3) · [Real-time voice interaction](../topics.md#t-voice) · [↑ Index](#overview)
