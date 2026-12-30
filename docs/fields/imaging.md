@@ -25,7 +25,7 @@ Medical imaging, reconstruction and remote sensing.
 | Method | A small dilated convolutional network processes the volume in one pass and avoids overlapping windows. |
 | Trade-offs | Dice rose from 0.806 to 0.812 while boundary NSD fell from 0.933 to 0.902. Changes in field of view can affect normalization. |
 
-[Paper](https://arxiv.org/abs/2612.32524v1) · [Repo](https://github.com/uw-rad-mitrp/seglite-ct) · [Table 2, Appendix E10](https://arxiv.org/html/2612.32524v1#S3.T2) · [CT imaging and segmentation](../topics.md#t-ct) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.32524v1) · [Repo](https://github.com/uw-rad-mitrp/seglite-ct) · [Table 2, Appendix E10](https://arxiv.org/html/2612.32524v1#S3.T2) · [CT imaging and segmentation](../topics.md#t-ct) · [↑ Index](#overview)
 
 <a id="p-22206"></a>
 
@@ -77,7 +77,7 @@ Medical imaging, reconstruction and remote sensing.
 | Method | A deterministic residual flow predicts missing detail in one network call, replacing iterative diffusion. |
 | Trade-offs | Two-step ResShift with the same backbone took 270 ms with spectral angle 2.7596 versus 2.7183 for DRF. Two-step DDIF took 142 ms. |
 
-[Paper](https://arxiv.org/abs/2612.43352v1) · [Repo](https://github.com/KonmaKanSinPack/DRF-Pansharpening) · [Appendix efficiency Table 1](https://arxiv.org/html/2612.43352v1#as1_A2.T1) · [Remote sensing and image fusion](../topics.md#t-remote) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.43352v1) · [Repo](https://github.com/KonmaKanSinPack/DRF-Pansharpening) · [Appendix efficiency Table 1](https://arxiv.org/html/2612.43352v1#as1_A2.T1) · [Remote sensing and image fusion](../topics.md#t-remote) · [↑ Index](#overview)
 
 <a id="p-38406"></a>
 
@@ -112,7 +112,7 @@ Medical imaging, reconstruction and remote sensing.
 | Method | Denoising and registration weights carry over from the previous slice. Aligned residuals determine whether to borrow neighboring information. |
 | Trade-offs | PSNR reached 36.63 dB. Including the initial central slice fit brings the average to 648 ms per slice. Higher-quality adaptive stopping took 11.07 s. |
 
-[Paper](https://arxiv.org/abs/2612.08723v1) · [Repo](https://github.com/cv-cho/ADAPT) · [Supplementary Table S2, Table 3](https://arxiv.org/html/2612.08723v1#A1.T3) · [CT imaging and segmentation](../topics.md#t-ct) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.08723v1) · [Repo](https://github.com/cv-cho/ADAPT) · [Supplementary Table S2, Table 3](https://arxiv.org/html/2612.08723v1#A1.T3) · [CT imaging and segmentation](../topics.md#t-ct) · [↑ Index](#overview)
 
 <a id="p-26326"></a>
 

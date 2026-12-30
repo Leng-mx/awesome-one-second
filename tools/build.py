@@ -91,7 +91,7 @@ def source_links(r):
     links = [f'[{kind}]({s["url"]})']
     if r.get("resource"):
         links.append(f'[{resource_label(r["resource"])}]({r["resource"]})')
-    return " · ".join(links)
+    return "\u00a0·\u00a0".join(links)
 
 
 def entries(records, field):
@@ -124,16 +124,14 @@ def readme():
         groups[field["group"]].append(f'[{field["label"]}](#{section(key)})')
     contents = [f'- **{group}** · ' + ' · '.join(links) for group, links in groups.items()]
     parts = [
-        '<img align="right" width="82" height="82" src="assets/mark.svg" alt="">',
+        '<img align="right" width="64" height="64" src="assets/mark.svg" alt="">',
         f'# {BOOK["name"]}',
-        "A curated list of papers and projects that bring compute-intensive tasks down to milliseconds or a few seconds.",
+        "A curated list of papers and projects that cut latency to milliseconds or a few seconds.",
         f'**[Search the list]({SITE})** · [Latest additions](docs/recent.md) · '
         f'[Subsecond tasks](docs/crossing.md) · [CSV](data/projects.csv) · [Contribute](CONTRIBUTING.md)',
-        f'{len(RECORDS)} projects · {len(FIELDS)} categories · Updated {pretty(BOOK["through"])}',
+        f'**{len(RECORDS)}** projects · **{len(FIELDS)}** categories · {BOOK["through"]}',
         '<a id="fields"></a>', "## Contents", "\n".join(contents),
-        "Project names open benchmark details. **Times** link to the original measurements. "
-        "A single time means no comparable baseline was available. "
-        "Tags mark [partial or amortized timings](docs/method.md#clock).",
+        "Project names link to setup details. Results link to original measurements. [Timing guide](docs/method.md#clock)",
     ]
     for key, f in FIELDS.items():
         parts += [f'<a id="{section(key)}"></a>', f'## {f["label"]}',

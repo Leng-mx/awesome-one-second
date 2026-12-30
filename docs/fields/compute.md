@@ -25,7 +25,7 @@ Optimal transport, combinatorial search and feasibility.
 | Method | A network simplex solver generates improving edges on demand and avoids storing every pairwise cost. |
 | Trade-offs | The new time covers the whole solve while the baseline covers only the simplex phase. The method assumes squared Euclidean cost. |
 
-[Paper](https://arxiv.org/abs/2612.10976v1) · [Repo](https://github.com/keckj/deblais) · [Table 3, §12](https://arxiv.org/html/2612.10976v1#S12.T3) · [Optimal transport](../topics.md#t-ot) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.10976v1) · [Repo](https://github.com/keckj/deblais) · [Table 3, §12](https://arxiv.org/html/2612.10976v1#S12.T3) · [Optimal transport](../topics.md#t-ot) · [↑ Index](#overview)
 
 <a id="p-07292"></a>
 
@@ -43,7 +43,7 @@ Optimal transport, combinatorial search and feasibility.
 | Trade-offs | Optimal solutions reached 84.1% over 1,000 puzzles. On the first 200 with matched hardware the rates were 84.5% versus 77.5%. A 4.5 s budget reached 92.5% across all puzzles. |
 | Comparison | Only 200 baseline cases were rerun. |
 
-[Paper](https://arxiv.org/abs/2612.07292v1) · [Repo](https://github.com/Kiyogen24/FrugalCube) · [Tables 10 and 1, §4.2](https://arxiv.org/html/2612.07292v1#A3.T10) · [Search and planning](../topics.md#t-search) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.07292v1) · [Repo](https://github.com/Kiyogen24/FrugalCube) · [Tables 10 and 1, §4.2](https://arxiv.org/html/2612.07292v1#A3.T10) · [Search and planning](../topics.md#t-search) · [↑ Index](#overview)
 
 <a id="p-08659"></a>
 
@@ -61,4 +61,4 @@ Optimal transport, combinatorial search and feasibility.
 | Trade-offs | After 248 offline solves, the screen identified 250 infeasible scenarios online. All remaining cases still need a solver. |
 | Comparison | Screening and full optimization return different outputs. |
 
-[Paper](https://arxiv.org/abs/2612.08659v1) · [Repo](https://github.com/srafiei95/OPFCertify.jl) · [Table VII, §V-F](https://arxiv.org/html/2612.08659v1#S5.T7) · [Power grids and optimal power flow](../topics.md#t-grid) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.08659v1) · [Repo](https://github.com/srafiei95/OPFCertify.jl) · [Table VII, §V-F](https://arxiv.org/html/2612.08659v1#S5.T7) · [Power grids and optimal power flow](../topics.md#t-grid) · [↑ Index](#overview)

@@ -26,7 +26,7 @@ Robot policies, action generation, failure detection and adaptation.
 | Trade-offs | The author reports 84.9% to 90.1% success on 1,024 paired drops. The time excludes policy discovery, trajectory capture and the 60 s evaluation. |
 | Comparison | Jiayi Weng gives no time for a new search from scratch. |
 
-[Blog](https://trinkle23897.github.io/beating-neural-nets/) · [Repo](https://github.com/Trinkle23897/beating-neural-nets/tree/bbf62bc062c414a93d293769867ca0a9adfae2ae/unitree) · [Dec 28 update, Appendix A.4](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-unitree) · [Dexterous manipulation](../topics.md#t-dex) · [Reproduction](../lab.md#pen) · [↑ Index](#overview)
+[Blog](https://trinkle23897.github.io/beating-neural-nets/) · [Repo](https://github.com/Trinkle23897/beating-neural-nets/tree/bbf62bc062c414a93d293769867ca0a9adfae2ae/unitree) · [Dec 28 update, Appendix A.4](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-unitree) · [Dexterous manipulation](../topics.md#t-dex) · [Reproduction](../lab.md#pen) · [↑ Index](#overview)
 
 <a id="p-18627"></a>
 
@@ -43,7 +43,7 @@ Robot policies, action generation, failure detection and adaptation.
 | Method | A compact semantic scene description lets the model invoke existing robot skills with short Python snippets. |
 | Trade-offs | Success rose from 30% to 82.5%. Timing excludes initial warmup and upload. A full episode took 70.8 s. |
 
-[Paper](https://arxiv.org/abs/2612.18627v1) · [Project](https://lento-1.github.io) · [Table 3, Appendix 14.1](https://arxiv.org/html/2612.18627v1#S3.T3) · [Robot agents and manipulation](../topics.md#t-rua) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.18627v1) · [Project](https://lento-1.github.io) · [Table 3, Appendix 14.1](https://arxiv.org/html/2612.18627v1#S3.T3) · [Robot agents and manipulation](../topics.md#t-rua) · [↑ Index](#overview)
 
 <a id="p-08581"></a>
 
@@ -96,7 +96,7 @@ Robot policies, action generation, failure detection and adaptation.
 | Trade-offs | Mean output dropped from 2,850 to 154 tokens per turn. The arm still needs to execute the program. |
 | Comparison | Cross-device comparison. |
 
-[Paper](https://arxiv.org/abs/2612.17172v1) · [Repo](https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder) · [Figure 8, §5.1](https://arxiv.org/html/2612.17172v1#S5.SS1.p3.1) · [Robot agents and manipulation](../topics.md#t-rua) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.17172v1) · [Repo](https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder) · [Figure 8, §5.1](https://arxiv.org/html/2612.17172v1#S5.SS1.p3.1) · [Robot agents and manipulation](../topics.md#t-rua) · [↑ Index](#overview)
 
 <a id="p-42731"></a>
 
@@ -130,7 +130,7 @@ Robot policies, action generation, failure detection and adaptation.
 | Method | Incremental visual and state updates preserve history while grouped decoding runs reasoning and action generation in parallel. |
 | Trade-offs | The initial cache fill is separate. Mean success on two physical memory tasks was 74.4%. This does not establish that the policy uses every token. |
 
-[Paper](https://arxiv.org/abs/2612.03534v1) · [Project](https://jwbkim.github.io/longcontextvla/) · [§5 Q2, Figure 6](https://arxiv.org/html/2612.03534v1#S5.SS0.SSS0.Px2.p1.1) · [Vision-language-action models](../topics.md#t-vla) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.03534v1) · [Project](https://jwbkim.github.io/longcontextvla/) · [§5 Q2, Figure 6](https://arxiv.org/html/2612.03534v1#S5.SS0.SSS0.Px2.p1.1) · [Vision-language-action models](../topics.md#t-vla) · [↑ Index](#overview)
 
 <a id="p-36925"></a>
 
@@ -147,7 +147,7 @@ Robot policies, action generation, failure detection and adaptation.
 | Method | Training aligns conditioning between video and action branches so a single action evaluation can use predicted visual information. |
 | Trade-offs | Video and action took 143.81 and 137.58 ms. Table 1 reports 83.39% success for the one-step setting and 91.25% for the teacher. |
 
-[Paper](https://arxiv.org/abs/2612.36925v1) · [Repo](https://github.com/feiyangfu/CoRe-WAM) · [Tables 4 and 1](https://arxiv.org/html/2612.36925v1#S4.T4) · [World models](../topics.md#t-world) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.36925v1) · [Repo](https://github.com/feiyangfu/CoRe-WAM) · [Tables 4 and 1](https://arxiv.org/html/2612.36925v1#S4.T4) · [World models](../topics.md#t-world) · [↑ Index](#overview)
 
 <a id="p-36461"></a>
 
@@ -165,7 +165,7 @@ Robot policies, action generation, failure detection and adaptation.
 | Trade-offs | The 1.3 s figure combines component measurements. The 18.2 s figure elsewhere refers to unoptimized autoregressive decoding. Motion time is separate. |
 | Comparison | Estimated from component measurements. |
 
-[Paper](https://arxiv.org/abs/2612.36461v1) · [Repo](https://github.com/xiyuanyang45/FlashRobo) · [Figure 6, §4](https://arxiv.org/html/2612.36461v1#S4.SS0.SSS0.Px1.p1.1) · [Robot agents and manipulation](../topics.md#t-rua) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.36461v1) · [Repo](https://github.com/xiyuanyang45/FlashRobo) · [Figure 6, §4](https://arxiv.org/html/2612.36461v1#S4.SS0.SSS0.Px1.p1.1) · [Robot agents and manipulation](../topics.md#t-rua) · [↑ Index](#overview)
 
 <a id="p-17132"></a>
 
@@ -200,7 +200,7 @@ Robot policies, action generation, failure detection and adaptation.
 | Trade-offs | The two-camera LIBERO subset alone took 92 ms. In a closed-loop audit the quantized setting reached 97.8% success versus 98.7% with cached BF16. |
 | Comparison | The baseline uses two GPUs. |
 
-[Paper](https://arxiv.org/abs/2612.22941v1) · [Repo](https://github.com/manyuan97/spar) · [Table 10, Figure 14](https://arxiv.org/html/2612.22941v1#S5.T10) · [Vision-language-action models](../topics.md#t-vla) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.22941v1) · [Repo](https://github.com/manyuan97/spar) · [Table 10, Figure 14](https://arxiv.org/html/2612.22941v1#S5.T10) · [Vision-language-action models](../topics.md#t-vla) · [↑ Index](#overview)
 
 <a id="p-13120"></a>
 
@@ -218,7 +218,7 @@ Robot policies, action generation, failure detection and adaptation.
 | Trade-offs | Mean success across four LIBERO suites rose from 71.9% to 72.8%. PyTorch on the same integrated GPU took 442 ms. |
 | Comparison | GPU versus CPU. |
 
-[Paper](https://arxiv.org/abs/2612.13120v1) · [Repo](https://github.com/rocPAI-Forge/vla-hip) · [Tables 3 and 4](https://arxiv.org/html/2612.13120v1#S6.T3) · [Vision-language-action models](../topics.md#t-vla) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.13120v1) · [Repo](https://github.com/rocPAI-Forge/vla-hip) · [Tables 3 and 4](https://arxiv.org/html/2612.13120v1#S6.T3) · [Vision-language-action models](../topics.md#t-vla) · [↑ Index](#overview)
 
 <a id="p-45377"></a>
 
@@ -252,7 +252,7 @@ Robot policies, action generation, failure detection and adaptation.
 | Method | A compact vision network uses task IDs from a production scheduler to predict whole action chunks. |
 | Trade-offs | Includes about 6.45 ms of preprocessing. A separate 500-case RoboTwin comparison reports 78.5% versus 30.3% success. Requires a predefined task set. |
 
-[Paper](https://arxiv.org/abs/2612.07734v1) · [Repo](https://github.com/aitu-tech/LiteVA) · [Appendix G, Tables 15–17, Figure 1](https://arxiv.org/html/2612.07734v1#A7.p10.1) · [Vision-language-action models](../topics.md#t-vla) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.07734v1) · [Repo](https://github.com/aitu-tech/LiteVA) · [Appendix G, Tables 15–17, Figure 1](https://arxiv.org/html/2612.07734v1#A7.p10.1) · [Vision-language-action models](../topics.md#t-vla) · [↑ Index](#overview)
 
 <a id="p-07966"></a>
 
@@ -269,7 +269,7 @@ Robot policies, action generation, failure detection and adaptation.
 | Method | CUDA Graphs and selective compilation reduce dispatch overhead. Fixed task conditioning moves offline. |
 | Trade-offs | The model retains the original numerical precision. The lower 5.70 ms figure omits external preprocessing and postprocessing, which are included here. |
 
-[Paper](https://arxiv.org/abs/2612.07966v1) · [Project](https://haodong2000.github.io/FAR) · [Table 5](https://arxiv.org/html/2612.07966v1#S4.T5) · [World models](../topics.md#t-world) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.07966v1) · [Project](https://haodong2000.github.io/FAR) · [Table 5](https://arxiv.org/html/2612.07966v1#S4.T5) · [World models](../topics.md#t-world) · [↑ Index](#overview)
 
 <a id="p-01383"></a>
 
@@ -286,7 +286,7 @@ Robot policies, action generation, failure detection and adaptation.
 | Method | A gate requests full inference only when a new action may diverge from a corrected cached action. |
 | Trade-offs | Mean success reached 91.00%, up 2.94 percentage points. The average includes skipped queries. A full query alone took 27.19 ms. |
 
-[Paper](https://arxiv.org/abs/2612.01383v1) · [Repo](https://github.com/chelseaalex/CUEVLA) · [Table 2, abstract](https://arxiv.org/html/2612.01383v1#S4.T2) · [Vision-language-action models](../topics.md#t-vla) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.01383v1) · [Repo](https://github.com/chelseaalex/CUEVLA) · [Table 2, abstract](https://arxiv.org/html/2612.01383v1#S4.T2) · [Vision-language-action models](../topics.md#t-vla) · [↑ Index](#overview)
 
 <a id="p-16444"></a>
 
@@ -303,7 +303,7 @@ Robot policies, action generation, failure detection and adaptation.
 | Method | Routing keeps the 96 most relevant tokens and summarizes remaining context in 32 more. |
 | Trade-offs | Mean success rose from 97.00% to 97.05%. Using 64 tokens took 15.57 ms with success falling to 95.60%. |
 
-[Paper](https://arxiv.org/abs/2612.16444v1) · [Repo](https://github.com/leoboynju/focalroute) · [Table 1](https://arxiv.org/html/2612.16444v1#S4.T1) · [Vision-language-action models](../topics.md#t-vla) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.16444v1) · [Repo](https://github.com/leoboynju/focalroute) · [Table 1](https://arxiv.org/html/2612.16444v1#S4.T1) · [Vision-language-action models](../topics.md#t-vla) · [↑ Index](#overview)
 
 <a id="p-06021"></a>
 
@@ -320,4 +320,4 @@ Robot policies, action generation, failure detection and adaptation.
 | Method | Resident Python tools handle geometry and kinematics. Post-training teaches the model to produce concise plans and tool calls. |
 | Trade-offs | Held-out RoboLab success rose from 20.0% with the base model and tools to 50.8%. The upper bound excludes arm execution. |
 
-[Paper](https://arxiv.org/abs/2612.06021v1) · [Repo](https://github.com/roboterax/Fast-RUA) · [§4.2, Figure 5d](https://arxiv.org/html/2612.06021v1#S4.SS2.p2.1) · [Robot agents and manipulation](../topics.md#t-rua) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.06021v1) · [Repo](https://github.com/roboterax/Fast-RUA) · [§4.2, Figure 5d](https://arxiv.org/html/2612.06021v1#S4.SS2.p2.1) · [Robot agents and manipulation](../topics.md#t-rua) · [↑ Index](#overview)

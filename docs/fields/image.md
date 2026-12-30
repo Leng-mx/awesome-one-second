@@ -1,8 +1,8 @@
-[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Image Generation and Editing
+[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Image Generation & Editing
 
 <a id="overview"></a>
 
-# Image Generation and Editing
+# Image Generation & Editing
 
 Synthesis, style transfer, colorization and image fitting.
 
@@ -42,7 +42,7 @@ Synthesis, style transfer, colorization and image fitting.
 | Method | A 390M-parameter hybrid attention backbone supports generation and editing with fewer denoising steps and a cheaper decoder. |
 | Trade-offs | Denoising alone took 953 ms. Editing with one reference took 2.782 s and with four references took 5.333 s. |
 
-[Paper](https://arxiv.org/abs/2612.12225v1) · [Project](https://echrao.github.io/DreamLite2/) · [Table 6](https://arxiv.org/html/2612.12225v1#S5.T6) · [Text-to-image generation](../topics.md#t-t2i) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.12225v1) · [Project](https://echrao.github.io/DreamLite2/) · [Table 6](https://arxiv.org/html/2612.12225v1#S5.T6) · [Text-to-image generation](../topics.md#t-t2i) · [↑ Index](#overview)
 
 <a id="p-12476"></a>
 
@@ -59,7 +59,7 @@ Synthesis, style transfer, colorization and image fitting.
 | Method | Separate constraints on makeup detail and identity allow a single Qwen-Image evaluation to replace 40. |
 | Trade-offs | MSim-G increased from 7.10 to 9.28 while IDSim-G fell from 9.47 to 9.32. At 1024 × 1024, inference took 2.37 s. |
 
-[Paper](https://arxiv.org/abs/2612.12476v1) · [Project](https://csbowei.github.io/RnV) · [Table 3, Appendix B](https://arxiv.org/html/2612.12476v1#S4.T3) · [Image editing and colorization](../topics.md#t-editing) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.12476v1) · [Project](https://csbowei.github.io/RnV) · [Table 3, Appendix B](https://arxiv.org/html/2612.12476v1#S4.T3) · [Image editing and colorization](../topics.md#t-editing) · [↑ Index](#overview)
 
 <a id="p-17929"></a>
 
@@ -111,7 +111,7 @@ Synthesis, style transfer, colorization and image fitting.
 | Trade-offs | CLIP distance approaches deterministic DDColor. Inception FID trails by 0.42. Single-image latency requires a separate measurement. |
 | Comparison | Batch sizes differ, 8 versus 64. |
 
-[Paper](https://arxiv.org/abs/2612.46793v1) · [Repo](https://github.com/AdelZakirov/ColorMF) · [Table 13, abstract](https://arxiv.org/html/2612.46793v1#A3.T13) · [Image editing and colorization](../topics.md#t-editing) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.46793v1) · [Repo](https://github.com/AdelZakirov/ColorMF) · [Table 13, abstract](https://arxiv.org/html/2612.46793v1#A3.T13) · [Image editing and colorization](../topics.md#t-editing) · [↑ Index](#overview)
 
 <a id="p-05695"></a>
 

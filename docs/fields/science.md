@@ -149,7 +149,7 @@ Physical simulation, inverse problems and forecasting.
 | Trade-offs | A first solve takes just under a second. A ten-step simulation at the same resolution still takes 42 s with a single analysis. |
 | Comparison | GPU versus CPU. |
 
-[Paper](https://arxiv.org/abs/2612.13770v1) · [Repo](https://github.com/uwsbel/GPU-Linear-Systems) · [Tables 1 and 2](https://arxiv.org/html/2612.13770v1#S3.T1) · [Numerical and physical simulation](../topics.md#t-sim) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.13770v1) · [Repo](https://github.com/uwsbel/GPU-Linear-Systems) · [Tables 1 and 2](https://arxiv.org/html/2612.13770v1#S3.T1) · [Numerical and physical simulation](../topics.md#t-sim) · [↑ Index](#overview)
 
 <a id="p-04974"></a>
 
@@ -166,4 +166,4 @@ Physical simulation, inverse problems and forecasting.
 | Method | After fitting local seasonality and residuals, a readout with 2,430 shared parameters combines predictions by reliability. |
 | Trade-offs | Peak resident memory was 57.2 MiB. Chronos-2-small took 153.5 ms in the same table. Several baselines run faster on GPU. |
 
-[Paper](https://arxiv.org/abs/2612.04974v1) · [Repo](https://github.com/Oryxo/Fit2Mix) · [§6.3, Appendix Table 9](https://arxiv.org/html/2612.04974v1#S6.SS3.p1.1) · [Time series forecasting](../topics.md#t-forecast) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.04974v1) · [Repo](https://github.com/Oryxo/Fit2Mix) · [§6.3, Appendix Table 9](https://arxiv.org/html/2612.04974v1#S6.SS3.p1.1) · [Time series forecasting](../topics.md#t-forecast) · [↑ Index](#overview)

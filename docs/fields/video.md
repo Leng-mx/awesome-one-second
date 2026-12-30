@@ -1,8 +1,8 @@
-[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Video and World Models
+[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Video & World Models
 
 <a id="overview"></a>
 
-# Video and World Models
+# Video & World Models
 
 Video generation, streaming, interactive worlds and codecs.
 
@@ -78,7 +78,7 @@ Video generation, streaming, interactive worlds and codecs.
 | Method | Attention uses aligned driving frames and a short history. Four denoising steps run in two stages alongside dedicated codec work. |
 | Trade-offs | Grouping four frames adds about 125 ms of buffering to 272 ms of processing. Throughput reaches 41 fps while viewers wait nearly 0.4 s. |
 
-[Paper](https://arxiv.org/abs/2612.12697v1) · [Repo](https://github.com/Soul-AILab/Loxi-Edit) · [Figure 6, Table 9](https://arxiv.org/html/2612.12697v1#S4.F6) · [Video editing](../topics.md#t-videoedit) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.12697v1) · [Repo](https://github.com/Soul-AILab/Loxi-Edit) · [Figure 6, Table 9](https://arxiv.org/html/2612.12697v1#S4.F6) · [Video editing](../topics.md#t-videoedit) · [↑ Index](#overview)
 
 <a id="p-43772"></a>
 
@@ -95,7 +95,7 @@ Video generation, streaming, interactive worlds and codecs.
 | Method | A teacher trained for streaming produces short consecutive chunks. Distillation reduces sampling steps. |
 | Trade-offs | The result is the minimum delay before controls take effect. Sustained throughput is 27.3 fps. A 22B backbone increases chunk latency to 950 ms. |
 
-[Paper](https://arxiv.org/abs/2612.43772v1) · [Repo](https://github.com/mvp-ai-lab/Relay-Forcing) · [Table 1](https://arxiv.org/html/2612.43772v1#S4.T1) · [World models](../topics.md#t-world) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.43772v1) · [Repo](https://github.com/mvp-ai-lab/Relay-Forcing) · [Table 1](https://arxiv.org/html/2612.43772v1#S4.T1) · [World models](../topics.md#t-world) · [↑ Index](#overview)
 
 <a id="p-11071"></a>
 
@@ -112,7 +112,7 @@ Video generation, streaming, interactive worlds and codecs.
 | Method | Distillation reduces denoising to three passes. A lightweight VAE shortens decoding. |
 | Trade-offs | Memory fell from 53.9 to 46.4 GiB. A five-second 768p clip still takes 7.661 s. |
 
-[Paper](https://arxiv.org/abs/2612.11071v1) · [Repo](https://github.com/LynnReal-AI/LynnReal) · [Appendix B, Table 13](https://arxiv.org/html/2612.11071v1#A2.T13) · [Video generation](../topics.md#t-videogen) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.11071v1) · [Repo](https://github.com/LynnReal-AI/LynnReal) · [Appendix B, Table 13](https://arxiv.org/html/2612.11071v1#A2.T13) · [Video generation](../topics.md#t-videogen) · [↑ Index](#overview)
 
 <a id="p-39090"></a>
 
@@ -129,7 +129,7 @@ Video generation, streaming, interactive worlds and codecs.
 | Method | Sequence-parallel attention, reusable KV buffers and metadata, and shape-specific kernels reduce overhead. |
 | Trade-offs | The timing covers two denoising passes on eight GPUs. It omits the display queue. |
 
-[Paper](https://arxiv.org/abs/2612.39090v1) · [Repo](https://github.com/NVlabs/Sana/tree/sol-engine/models/streamrender_h3) · [§6, Figure 13](https://arxiv.org/html/2612.39090v1#S6.p1.1) · [Video generation](../topics.md#t-videogen) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.39090v1) · [Repo](https://github.com/NVlabs/Sana/tree/sol-engine/models/streamrender_h3) · [§6, Figure 13](https://arxiv.org/html/2612.39090v1#S6.p1.1) · [Video generation](../topics.md#t-videogen) · [↑ Index](#overview)
 
 <a id="p-08177"></a>
 

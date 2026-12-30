@@ -79,7 +79,7 @@ Compilation, builds, code repair and diagnostics.
 | Method | Localized masking and repair run first. Test results determine whether a full rewrite is needed. |
 | Trade-offs | Dream-Coder repair rate rose from 75.0% to 82.3%. With Qwen2.5-Coder-7B the time fell from 14.9 to 5.7 s at a 93.9% repair rate. |
 
-[Paper](https://arxiv.org/abs/2612.26721v1) · [Repo](https://github.com/TalOved1/RtR) · [Table 7](https://arxiv.org/html/2612.26721v1#S4.T7) · [Code generation and repair](../topics.md#t-coding) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.26721v1) · [Repo](https://github.com/TalOved1/RtR) · [Table 7](https://arxiv.org/html/2612.26721v1#S4.T7) · [Code generation and repair](../topics.md#t-coding) · [↑ Index](#overview)
 
 <a id="p-deckard"></a>
 

@@ -1,8 +1,8 @@
-[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Vision and OCR
+[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Vision & OCR
 
 <a id="overview"></a>
 
-# Vision and OCR
+# Vision & OCR
 
 Recognition, document processing, video QA and stereo.
 
@@ -25,7 +25,7 @@ Recognition, document processing, video QA and stereo.
 | Method | Joint line and character supervision trains the recognizer. Text-block geometry determines reading order. |
 | Trade-offs | Character error rate fell from 52.37% to a still-high 46.69%. NDLkotenOCR-Lite took 971.52 ms and had better LCS-F1. |
 
-[Paper](https://arxiv.org/abs/2612.39435v1) · [Project](https://ruiyangju.github.io/KU2OCR) · [Table 8, PDF p. 19](https://arxiv.org/pdf/2612.39435v1#page=19) · [Text and equation recognition](../topics.md#t-ocr) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.39435v1) · [Project](https://ruiyangju.github.io/KU2OCR) · [Table 8, PDF p. 19](https://arxiv.org/pdf/2612.39435v1#page=19) · [Text and equation recognition](../topics.md#t-ocr) · [↑ Index](#overview)
 
 <a id="p-46762"></a>
 
@@ -42,7 +42,7 @@ Recognition, document processing, video QA and stereo.
 | Method | Keyframe selection, prefetching and cross-turn encoder caching avoid decoding an entire video twice. |
 | Trade-offs | The first turn receives less benefit. Disabling reuse, prefetch and caching reduces the speedup on the full test to 1.52×. |
 
-[Paper](https://arxiv.org/abs/2612.46762v1) · [Repo](https://github.com/holEeast979/FasterOmni) · [Figure 6](https://arxiv.org/html/2612.46762v1#S5.F6) · [Video understanding and QA](../topics.md#t-videoqa) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.46762v1) · [Repo](https://github.com/holEeast979/FasterOmni) · [Figure 6](https://arxiv.org/html/2612.46762v1#S5.F6) · [Video understanding and QA](../topics.md#t-videoqa) · [↑ Index](#overview)
 
 <a id="p-17232"></a>
 
@@ -77,7 +77,7 @@ Recognition, document processing, video QA and stereo.
 | Trade-offs | Only the student includes KaTeX validation. Equations over 150 tokens reached 2.766 s at p99. Teacher fallback costs extra. |
 | Comparison | Validation and repetition counts differ. |
 
-[Paper](https://arxiv.org/abs/2612.32425v1) · [Model](https://huggingface.co/wei2hu0/screen2tex-student-104m) · [Table 10](https://arxiv.org/html/2612.32425v1#S7.T10) · [Text and equation recognition](../topics.md#t-ocr) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.32425v1) · [Model](https://huggingface.co/wei2hu0/screen2tex-student-104m) · [Table 10](https://arxiv.org/html/2612.32425v1#S7.T10) · [Text and equation recognition](../topics.md#t-ocr) · [↑ Index](#overview)
 
 <a id="p-05871"></a>
 
@@ -111,7 +111,7 @@ Recognition, document processing, video QA and stereo.
 | Method | The model appends 48 groups of empty slots to frozen visual tokens and predicts boxes and classes in parallel. |
 | Trade-offs | F1 at IoU 0.5 rose from 0.684 to 0.696. The baseline received ground-truth class prompts. A dedicated YOLO11x detector took 18 ms. |
 
-[Paper](https://arxiv.org/abs/2612.09967v1) · [Repo](https://github.com/koogle/crescent-moon) · [Table 1, Figure 2](https://arxiv.org/html/2612.09967v1#S2.T1) · [Object detection](../topics.md#t-det) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.09967v1) · [Repo](https://github.com/koogle/crescent-moon) · [Table 1, Figure 2](https://arxiv.org/html/2612.09967v1#S2.T1) · [Object detection](../topics.md#t-det) · [↑ Index](#overview)
 
 <a id="p-06804"></a>
 
@@ -128,7 +128,7 @@ Recognition, document processing, video QA and stereo.
 | Method | The assigner evaluates candidate masks inside crop windows, avoiding repeated full-image operations. |
 | Trade-offs | Outputs matched bit for bit before timing. Incremental peak memory fell from 2,437 to 521 MiB. Larger objects bring smaller gains. The full training step costs more. |
 
-[Paper](https://arxiv.org/abs/2612.06804v1) · [Repo](https://github.com/darkstar1227/bit-exact-mask-assigner) · [Table 4](https://arxiv.org/html/2612.06804v1#S4.T4) · [Image segmentation](../topics.md#t-seg) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.06804v1) · [Repo](https://github.com/darkstar1227/bit-exact-mask-assigner) · [Table 4](https://arxiv.org/html/2612.06804v1#S4.T4) · [Image segmentation](../topics.md#t-seg) · [↑ Index](#overview)
 
 <a id="p-10300"></a>
 

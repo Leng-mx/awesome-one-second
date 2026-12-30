@@ -1,8 +1,8 @@
-[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Search and Retrieval
+[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Search & Retrieval
 
 <a id="overview"></a>
 
-# Search and Retrieval
+# Search & Retrieval
 
 Document retrieval, vector search and question answering.
 
@@ -26,7 +26,7 @@ Document retrieval, vector search and question answering.
 | Trade-offs | Each room needs 2.3 s of encoding and 6.6 s to build relations. The up-front cost favors repeated questions. |
 | Comparison | Requires a prebuilt relation table. |
 
-[Paper](https://arxiv.org/abs/2612.22760v1) · [Repo](https://github.com/suhanpahari/RelScan) · [Figure 10, §7.4](https://arxiv.org/html/2612.22760v1#S7.SS4.p1.1) · [3D reconstruction and scene understanding](../topics.md#t-3d) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.22760v1) · [Repo](https://github.com/suhanpahari/RelScan) · [Figure 10, §7.4](https://arxiv.org/html/2612.22760v1#S7.SS4.p1.1) · [3D reconstruction and scene understanding](../topics.md#t-3d) · [↑ Index](#overview)
 
 <a id="p-02064"></a>
 
@@ -96,7 +96,7 @@ Document retrieval, vector search and question answering.
 | Trade-offs | Recall@10 was 0.994. The clock covers retrieval only, excluding question encoding and answer generation. |
 | Comparison | The baseline interpolates between neighboring search widths. |
 
-[Paper](https://arxiv.org/abs/2612.07423v1) · [Repo](https://github.com/XformAI/EDGEVDB) · [Tables 3 and 1](https://arxiv.org/html/2612.07423v1#S6.T3) · [Vector search](../topics.md#t-vector) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.07423v1) · [Repo](https://github.com/XformAI/EDGEVDB) · [Tables 3 and 1](https://arxiv.org/html/2612.07423v1#S6.T3) · [Vector search](../topics.md#t-vector) · [↑ Index](#overview)
 
 <a id="p-16518"></a>
 

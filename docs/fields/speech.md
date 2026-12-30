@@ -1,8 +1,8 @@
-[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Speech and Audio
+[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Speech & Audio
 
 <a id="overview"></a>
 
-# Speech and Audio
+# Speech & Audio
 
 Speech recognition, synthesis and voice assistants.
 
@@ -43,7 +43,7 @@ Speech recognition, synthesis and voice assistants.
 | Trade-offs | Spoken accuracy moved from 98.1% to 97.6%. Time to state the actual answer increased from 5.6 to 12.5 s. |
 | Comparison | Only the onset of speech is timed. |
 
-[Paper](https://arxiv.org/abs/2612.12517v1) · [Repo](https://github.com/adventists-ai/sophon-realtime) · [Table 6](https://arxiv.org/html/2612.12517v1#S8.T6) · [Real-time voice interaction](../topics.md#t-voice) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.12517v1) · [Repo](https://github.com/adventists-ai/sophon-realtime) · [Table 6](https://arxiv.org/html/2612.12517v1#S8.T6) · [Real-time voice interaction](../topics.md#t-voice) · [↑ Index](#overview)
 
 <a id="p-08475"></a>
 
@@ -60,7 +60,7 @@ Speech recognition, synthesis and voice assistants.
 | Method | Causal synthesis sends two frames first and grows packet size as playback progresses. |
 | Trade-offs | Public-network p90 reached 431 ms. In a separate streaming test the female voice met the word error threshold and the male voice missed it. Full utterance time is separate. |
 
-[Paper](https://arxiv.org/abs/2612.08475v1) · [Repo](https://github.com/0daycloud/spero-1) · [Table 12, Figure 14](https://arxiv.org/html/2612.08475v1#S10.T12) · [Speech synthesis](../topics.md#t-tts) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.08475v1) · [Repo](https://github.com/0daycloud/spero-1) · [Table 12, Figure 14](https://arxiv.org/html/2612.08475v1#S10.T12) · [Speech synthesis](../topics.md#t-tts) · [↑ Index](#overview)
 
 <a id="p-07804"></a>
 
@@ -77,7 +77,7 @@ Speech recognition, synthesis and voice assistants.
 | Method | Four decoding steps handle 32 audio codebooks by predicting the other 28 together from a continuous representation. |
 | Trade-offs | Real-time factor fell from 0.256 to 0.091. INT8 on one M4 CPU core took 204 ms to the first output packet under a different input protocol. |
 
-[Paper](https://arxiv.org/abs/2612.07804v1) · [Repo](https://github.com/herimor/voxtream) · [Table 10, §4.3](https://arxiv.org/html/2612.07804v1#S4.T10) · [Speech synthesis](../topics.md#t-tts) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.07804v1) · [Repo](https://github.com/herimor/voxtream) · [Table 10, §4.3](https://arxiv.org/html/2612.07804v1#S4.T10) · [Speech synthesis](../topics.md#t-tts) · [↑ Index](#overview)
 
 <a id="p-28911"></a>
 
@@ -111,7 +111,7 @@ Speech recognition, synthesis and voice assistants.
 | Method | The model predicts continuous speech latents and distills the diffusion head to a single evaluation. |
 | Trade-offs | The p95 was 12.3 ms and real-time factor 0.032. The CPU mean was 105.1 ms. This measures the onset of playable audio. |
 
-[Paper](https://arxiv.org/abs/2612.20795v1) · [Repo](https://github.com/HojoAI/Hojo-TTS-Light-V2) · [Table 5, §3](https://arxiv.org/html/2612.20795v1#S3.T5) · [Speech synthesis](../topics.md#t-tts) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.20795v1) · [Repo](https://github.com/HojoAI/Hojo-TTS-Light-V2) · [Table 5, §3](https://arxiv.org/html/2612.20795v1#S3.T5) · [Speech synthesis](../topics.md#t-tts) · [↑ Index](#overview)
 
 <a id="p-cohere-metal"></a>
 

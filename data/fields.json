@@ -5,17 +5,17 @@
     "description": "Camera pose, Gaussian splatting, mapping and 3D geometry"
   },
   "image": {
-    "label": "Image Generation and Editing",
+    "label": "Image Generation & Editing",
     "group": "Vision",
     "description": "Synthesis, style transfer, colorization and image fitting"
   },
   "video": {
-    "label": "Video and World Models",
+    "label": "Video & World Models",
     "group": "Vision",
     "description": "Video generation, streaming, interactive worlds and codecs"
   },
   "vision": {
-    "label": "Vision and OCR",
+    "label": "Vision & OCR",
     "group": "Vision",
     "description": "Recognition, document processing, video QA and stereo"
   },
@@ -30,22 +30,22 @@
     "description": "Robot policies, action generation, failure detection and adaptation"
   },
   "planning": {
-    "label": "Planning and Navigation",
+    "label": "Planning & Navigation",
     "group": "Robotics",
     "description": "Motion planning, navigation and driving simulation"
   },
   "speech": {
-    "label": "Speech and Audio",
+    "label": "Speech & Audio",
     "group": "Language",
     "description": "Speech recognition, synthesis and voice assistants"
   },
   "language": {
-    "label": "Language Models and Agents",
+    "label": "Language Models & Agents",
     "group": "Language",
     "description": "Context, memory, user interfaces and agent evaluation"
   },
   "retrieval": {
-    "label": "Search and Retrieval",
+    "label": "Search & Retrieval",
     "group": "Language",
     "description": "Document retrieval, vector search and question answering"
   },
@@ -55,7 +55,7 @@
     "description": "Compilation, builds, code repair and diagnostics"
   },
   "systems": {
-    "label": "Systems and Inference",
+    "label": "Systems & Inference",
     "group": "Engineering",
     "description": "Model serving, distributed workloads, agent sandboxes and databases"
   },

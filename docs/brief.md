@@ -2,7 +2,7 @@
 
 # Monday review
 
-**Cadence** · Every Monday, UTC. One manual editorial review per batch.
+[Standing task #1](https://github.com/Leng-mx/awesome-one-second/issues/1) · Every Monday, UTC · Manual review
 
 ## Discovery
 

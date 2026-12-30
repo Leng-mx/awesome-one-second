@@ -1,8 +1,8 @@
-[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Systems and Inference
+[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Systems & Inference
 
 <a id="overview"></a>
 
-# Systems and Inference
+# Systems & Inference
 
 Model serving, distributed workloads, agent sandboxes and databases.
 
@@ -26,7 +26,7 @@ Model serving, distributed workloads, agent sandboxes and databases.
 | Trade-offs | The initial compilation costs 74.2 s. A custom NCCL implementation takes 1.16 s. The compilation cost favors frequent synchronization. |
 | Comparison | The transfer time excludes compilation. |
 
-[Paper](https://arxiv.org/abs/2612.45769v1) · [Repo](https://github.com/facebookresearch/moodist) · [Table 3, §4.3](https://arxiv.org/html/2612.45769v1#S4.T3) · [Distributed training and communication](../topics.md#t-distributed) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.45769v1) · [Repo](https://github.com/facebookresearch/moodist) · [Table 3, §4.3](https://arxiv.org/html/2612.45769v1#S4.T3) · [Distributed training and communication](../topics.md#t-distributed) · [↑ Index](#overview)
 
 <a id="p-05815"></a>
 
@@ -43,7 +43,7 @@ Model serving, distributed workloads, agent sandboxes and databases.
 | Method | Separating resident weights from execution logic allows dependency-aware rebuilding of only affected components. |
 | Trade-offs | A vLLM restart took 96.29 s. Replacing weights on disk took 26.62 s, slower than SGLang at 24.83 s. |
 
-[Paper](https://arxiv.org/abs/2612.05815v1) · [Repo](https://github.com/open-agent-infra/RSInfer) · [Supplementary Table S6, A2 and C1](https://arxiv.org/html/2612.05815v1#A5.T6) · [LLM serving](../topics.md#t-serving) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.05815v1) · [Repo](https://github.com/open-agent-infra/RSInfer) · [Supplementary Table S6, A2 and C1](https://arxiv.org/html/2612.05815v1#A5.T6) · [LLM serving](../topics.md#t-serving) · [↑ Index](#overview)
 
 <a id="p-35218"></a>
 
@@ -77,7 +77,7 @@ Model serving, distributed workloads, agent sandboxes and databases.
 | Method | A join tree orders semijoins without repeatedly scanning a growing set of relations during planning. |
 | Trade-offs | This is a synthetic query. With 100 tables the difference shrank to 3.3 versus 0.43 ms. Data access and query execution are separate. |
 
-[Paper](https://arxiv.org/abs/2612.27524v1) · [Repo](https://github.com/ucla-repl/o3) · [Figure 11, §8.2](https://arxiv.org/html/2612.27524v1#S8.SS2.p2.1) · [Database queries](../topics.md#t-db) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.27524v1) · [Repo](https://github.com/ucla-repl/o3) · [Figure 11, §8.2](https://arxiv.org/html/2612.27524v1#S8.SS2.p2.1) · [Database queries](../topics.md#t-db) · [↑ Index](#overview)
 
 <a id="p-10445"></a>
 

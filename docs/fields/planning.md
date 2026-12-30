@@ -1,8 +1,8 @@
-[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Planning and Navigation
+[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Planning & Navigation
 
 <a id="overview"></a>
 
-# Planning and Navigation
+# Planning & Navigation
 
 Motion planning, navigation and driving simulation.
 
@@ -42,7 +42,7 @@ Motion planning, navigation and driving simulation.
 | Method | Adapting simulation priors to a specific hose lets learned dynamics evaluate candidate actions in batches. |
 | Trade-offs | Mean physical success of 62.5% hides a split of 25% and 100% across the two targets. |
 
-[Paper](https://arxiv.org/abs/2612.11634v1) · [Project](https://routing-hose.github.io/) · [§5.3](https://arxiv.org/html/2612.11634v1#S5.SS3.p3.1) · [Trajectory and motion planning](../topics.md#t-traj) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.11634v1) · [Project](https://routing-hose.github.io/) · [§5.3](https://arxiv.org/html/2612.11634v1#S5.SS3.p3.1) · [Trajectory and motion planning](../topics.md#t-traj) · [↑ Index](#overview)
 
 <a id="p-17331"></a>
 
@@ -76,7 +76,7 @@ Motion planning, navigation and driving simulation.
 | Method | Conditioning diffusion on the target route accounts for road structure and motion constraints during sampling. |
 | Trade-offs | Control success rose from 0.891 to 0.998 and off-road rate fell from 6.641% to 0.523%. OptTrajDiff took 2.582 s. |
 
-[Paper](https://arxiv.org/abs/2612.12293v1) · [Repo](https://github.com/Joe12138/RAPID-Codebase) · [Table 2](https://arxiv.org/html/2612.12293v1#Sx5.T2) · [Autonomous driving and simulation](../topics.md#t-drive) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.12293v1) · [Repo](https://github.com/Joe12138/RAPID-Codebase) · [Table 2](https://arxiv.org/html/2612.12293v1#Sx5.T2) · [Autonomous driving and simulation](../topics.md#t-drive) · [↑ Index](#overview)
 
 <a id="p-08977"></a>
 
@@ -111,7 +111,7 @@ Motion planning, navigation and driving simulation.
 | Trade-offs | Dream2Flow took 661 s in the same table. Supplying the correct contact pixel changes the input and reduces AMoMo to 338 ms. |
 | Comparison | Excludes depth estimation. |
 
-[Paper](https://arxiv.org/abs/2612.29449v1) · [Project](https://yubel426.github.io/AMoMo) · [Table 1, §4.2](https://arxiv.org/html/2612.29449v1#S4.SS2.SSS0.Px3.p1.1) · [Trajectory and motion planning](../topics.md#t-traj) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.29449v1) · [Project](https://yubel426.github.io/AMoMo) · [Table 1, §4.2](https://arxiv.org/html/2612.29449v1#S4.SS2.SSS0.Px3.p1.1) · [Trajectory and motion planning](../topics.md#t-traj) · [↑ Index](#overview)
 
 <a id="p-19910"></a>
 
@@ -146,7 +146,7 @@ Motion planning, navigation and driving simulation.
 | Method | Heat flow improves the full path while accounting for endpoints, collision and torque constraints. |
 | Trade-offs | K2 and the baseline both solved 10/10 cases. Mean control cost increased from 382 to 630. |
 
-[Paper](https://arxiv.org/abs/2612.00757v1) · [Project](https://roahmlab.github.io/FLINT/) · [Table II, Appendix D](https://arxiv.org/html/2612.00757v1#S7.T2) · [Trajectory and motion planning](../topics.md#t-traj) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.00757v1) · [Project](https://roahmlab.github.io/FLINT/) · [Table II, Appendix D](https://arxiv.org/html/2612.00757v1#S7.T2) · [Trajectory and motion planning](../topics.md#t-traj) · [↑ Index](#overview)
 
 <a id="p-38771"></a>
 
@@ -197,4 +197,4 @@ Motion planning, navigation and driving simulation.
 | Method | Speculative rendering prepares candidate poses and verifies ego and traffic state before reuse. Image processing runs on GPU. |
 | Trade-offs | All speculative frames passed verification in this measurement. Overall sampling cost fell from 840 to 488 H100 GPU-hours and PDMS moved from 72.13 to 71.33. |
 
-[Paper](https://arxiv.org/abs/2612.13933v1) · [Project](https://qualcomm-ai-research.github.io/speculative-rendering) · [Appendix A.3, Table 1](https://arxiv.org/html/2612.13933v1#A1.SS3.SSS0.Px7.p1.1) · [Autonomous driving and simulation](../topics.md#t-drive) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.13933v1) · [Project](https://qualcomm-ai-research.github.io/speculative-rendering) · [Appendix A.3, Table 1](https://arxiv.org/html/2612.13933v1#A1.SS3.SSS0.Px7.p1.1) · [Autonomous driving and simulation](../topics.md#t-drive) · [↑ Index](#overview)

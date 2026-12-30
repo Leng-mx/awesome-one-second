@@ -26,7 +26,7 @@ Camera pose, Gaussian splatting, mapping and 3D geometry.
 | Trade-offs | PSNR moved from 26.86 to 26.87 dB and LPIPS from 0.224 to 0.233. First reads of new scenes take longer. |
 | Comparison | The baseline matches image pairs exhaustively. |
 
-[Paper](https://arxiv.org/abs/2612.45186v1) · [Repo](https://github.com/harryzhangzhx/FlashSfM) · [Table IV, §IV-A](https://arxiv.org/html/2612.45186v1#S4.T4) · [Multiview geometry and pose](../topics.md#t-sfm) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.45186v1) · [Repo](https://github.com/harryzhangzhx/FlashSfM) · [Table IV, §IV-A](https://arxiv.org/html/2612.45186v1#S4.T4) · [Multiview geometry and pose](../topics.md#t-sfm) · [↑ Index](#overview)
 
 <a id="p-29510"></a>
 
@@ -43,7 +43,7 @@ Camera pose, Gaussian splatting, mapping and 3D geometry.
 | Method | Training statistics guide Gaussian insertion and removal. Rasterization batches several views per optimization step. |
 | Trade-offs | PSNR fell from 27.55 to 27.32 dB. LiteGS took 29.5 s. The 2.41 s quality preset reached 28.17 dB. Both times exclude SfM and 4 ms of structure tensor precomputation. |
 
-[Paper](https://arxiv.org/abs/2612.29510v1) · [Repo](https://github.com/jonggul2/InstantGS) · [Table 1, §4.1](https://arxiv.org/html/2612.29510v1#S4.T1) · [Gaussian splatting and rendering](../topics.md#t-gs) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.29510v1) · [Repo](https://github.com/jonggul2/InstantGS) · [Table 1, §4.1](https://arxiv.org/html/2612.29510v1#S4.T1) · [Gaussian splatting and rendering](../topics.md#t-gs) · [↑ Index](#overview)
 
 <a id="p-spansfm"></a>
 
@@ -78,7 +78,7 @@ Camera pose, Gaussian splatting, mapping and 3D geometry.
 | Method | A frustum voxel grid stores more detail near the camera. Successive layers add high-resolution features to the same grid. |
 | Trade-offs | Novel-view PSNR rose from 22.277 to 23.286 dB. This setting targets forward-facing scenes. Lower-resolution feed-forward systems can run faster. |
 
-[Paper](https://arxiv.org/abs/2612.01299v1) · [Project](https://weiyixue999.github.io/4K4World.github.io/) · [Tables 2 and 1](https://arxiv.org/html/2612.01299v1#S4.T2) · [Gaussian splatting and rendering](../topics.md#t-gs) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.01299v1) · [Project](https://weiyixue999.github.io/4K4World.github.io/) · [Tables 2 and 1](https://arxiv.org/html/2612.01299v1#S4.T2) · [Gaussian splatting and rendering](../topics.md#t-gs) · [↑ Index](#overview)
 
 <a id="p-35478"></a>
 
@@ -95,7 +95,7 @@ Camera pose, Gaussian splatting, mapping and 3D geometry.
 | Method | Dense local matching and geometric optimization correct pixel errors in the initial poses from a 3D model. |
 | Trade-offs | Relative pose AUC at 1° rose from 78.36 to 86.97. VGGT-Ω alone took 1.5 s at 22.97 AUC. The high-resolution preset took 8.8 s. |
 
-[Paper](https://arxiv.org/abs/2612.35478v1) · [Repo](https://github.com/cvg/dmap) · [Table 1, §4.1](https://arxiv.org/html/2612.35478v1#S3.T1) · [Multiview geometry and pose](../topics.md#t-sfm) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.35478v1) · [Repo](https://github.com/cvg/dmap) · [Table 1, §4.1](https://arxiv.org/html/2612.35478v1#S3.T1) · [Multiview geometry and pose](../topics.md#t-sfm) · [↑ Index](#overview)
 
 <a id="p-29504"></a>
 
@@ -112,7 +112,7 @@ Camera pose, Gaussian splatting, mapping and 3D geometry.
 | Method | Image reconstruction and distribution matching against a 3D teacher preserve input detail in a single sampling step. |
 | Trade-offs | Decoding to 3DGS adds 80.3 ms. The latent step alone takes about 2.35 s on an M5 Max. |
 
-[Paper](https://arxiv.org/abs/2612.29504v1) · [Repo](https://github.com/apple-aiml-research/ml-flito) · [Table 4, Appendix D](https://arxiv.org/html/2612.29504v1#A5.T4) · [3D content generation](../topics.md#t-3dgen) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.29504v1) · [Repo](https://github.com/apple-aiml-research/ml-flito) · [Table 4, Appendix D](https://arxiv.org/html/2612.29504v1#A5.T4) · [3D content generation](../topics.md#t-3dgen) · [↑ Index](#overview)
 
 <a id="p-45777"></a>
 
@@ -129,7 +129,7 @@ Camera pose, Gaussian splatting, mapping and 3D geometry.
 | Method | The method splits holes along supporting surfaces, trims seams where multiple planes meet and writes the fill back to Gaussians. |
 | Trade-offs | The reported 96.57% opacity coverage measures hole filling. It does not establish fidelity to the hidden texture. Mapping and instance grouping are separate. |
 
-[Paper](https://arxiv.org/abs/2612.45777v1) · [Repo](https://github.com/zhenzhongcao/SurfInst-GS) · [Figure 5, Algorithm 3](https://arxiv.org/html/2612.45777v1#S3.SS4.p1.1) · [Gaussian splatting and rendering](../topics.md#t-gs) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.45777v1) · [Repo](https://github.com/zhenzhongcao/SurfInst-GS) · [Figure 5, Algorithm 3](https://arxiv.org/html/2612.45777v1#S3.SS4.p1.1) · [Gaussian splatting and rendering](../topics.md#t-gs) · [↑ Index](#overview)
 
 <a id="p-13194"></a>
 
@@ -146,7 +146,7 @@ Camera pose, Gaussian splatting, mapping and 3D geometry.
 | Method | Style conditioning on feature tokens produces a stylized avatar without optimizing each new style. |
 | Trade-offs | Anime ArtFID improved from 19.43 to 11.67 while multiview inconsistency rose from 0.074 to 0.081. Converting other 3DGS formats can add about 21 s. |
 
-[Paper](https://arxiv.org/abs/2612.13194v1) · [Project](https://visionary-laboratory.github.io/TokenBrush) · [Table 1, input conversion](https://arxiv.org/html/2612.13194v1#S4.T1) · [Digital humans and avatars](../topics.md#t-avatar) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.13194v1) · [Project](https://visionary-laboratory.github.io/TokenBrush) · [Table 1, input conversion](https://arxiv.org/html/2612.13194v1#S4.T1) · [Digital humans and avatars](../topics.md#t-avatar) · [↑ Index](#overview)
 
 <a id="p-34595"></a>
 
@@ -198,7 +198,7 @@ Camera pose, Gaussian splatting, mapping and 3D geometry.
 | Trade-offs | Repair raises cost to 204.6 s per sample. Including scene creation and real-world collection gives 1,054.8 s per sample in the paper’s example. Single-request latency is unknown. |
 | Comparison | Excludes scene and motion asset creation. |
 
-[Paper](https://arxiv.org/abs/2612.40948v1) · [Project](https://vpx-ecnu.github.io/SplatWorlds-web) · [Table 1, §4.2](https://arxiv.org/html/2612.40948v1#S4.T1) · [Gaussian splatting and rendering](../topics.md#t-gs) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.40948v1) · [Project](https://vpx-ecnu.github.io/SplatWorlds-web) · [Table 1, §4.2](https://arxiv.org/html/2612.40948v1#S4.T1) · [Gaussian splatting and rendering](../topics.md#t-gs) · [↑ Index](#overview)
 
 <a id="p-01495"></a>
 
@@ -215,7 +215,7 @@ Camera pose, Gaussian splatting, mapping and 3D geometry.
 | Method | Features already used to recognize objects also predict physical properties such as density and elasticity. |
 | Trade-offs | Material classification accuracy was 66.9% on ScanNet. Overhead on Replica was 0.8 s. Building the map is separate. |
 
-[Paper](https://arxiv.org/abs/2612.01495v1) · [Repo](https://github.com/Lab-of-AI-and-Robotics/PhysMap) · [Supplementary Table S13, Table 1](https://arxiv.org/html/2612.01495v1#S3.T13) · [Mapping and localization](../topics.md#t-slam) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.01495v1) · [Repo](https://github.com/Lab-of-AI-and-Robotics/PhysMap) · [Supplementary Table S13, Table 1](https://arxiv.org/html/2612.01495v1#S3.T13) · [Mapping and localization](../topics.md#t-slam) · [↑ Index](#overview)
 
 <a id="p-22282"></a>
 
@@ -232,7 +232,7 @@ Camera pose, Gaussian splatting, mapping and 3D geometry.
 | Method | Voxel-to-pixel matches from cross-attention yield a geometric camera estimate without repeated rendering and comparison. |
 | Trade-offs | With SAM 3D, ADD-S@0.1 rose from 0.51 to 0.78. This times localization alone. Hardware differs across the two methods. |
 
-[Paper](https://arxiv.org/abs/2612.22282v1) · [Project](https://oscarbreiner.github.io/camtrace/) · [Table 1, evaluation protocol](https://arxiv.org/html/2612.22282v1#S3.T1) · [Camera and object pose estimation](../topics.md#t-pose) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.22282v1) · [Project](https://oscarbreiner.github.io/camtrace/) · [Table 1, evaluation protocol](https://arxiv.org/html/2612.22282v1#S3.T1) · [Camera and object pose estimation](../topics.md#t-pose) · [↑ Index](#overview)
 
 <a id="p-33552"></a>
 
@@ -249,7 +249,7 @@ Camera pose, Gaussian splatting, mapping and 3D geometry.
 | Method | Reprojecting initial 3D points into neighboring views restricts feature search to small regions. |
 | Trade-offs | Pose AUC at 1° moved from 87.09 to 87.10. Decoding, initial reconstruction and subsequent bundle adjustment are outside this timing. |
 
-[Paper](https://arxiv.org/abs/2612.33552v1) · [Project](https://xth430.github.io/zipp/) · [Table 1, §4.2](https://arxiv.org/html/2612.33552v1#S4.SS2.p2.1) · [Multiview geometry and pose](../topics.md#t-sfm) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.33552v1) · [Project](https://xth430.github.io/zipp/) · [Table 1, §4.2](https://arxiv.org/html/2612.33552v1#S4.SS2.p2.1) · [Multiview geometry and pose](../topics.md#t-sfm) · [↑ Index](#overview)
 
 <a id="p-07916"></a>
 
@@ -283,7 +283,7 @@ Camera pose, Gaussian splatting, mapping and 3D geometry.
 | Method | The student models several latent updates inside one backbone pass and restores observations using visibility cues. |
 | Trade-offs | The authors report gains over the teacher after refinement. Acquisition and downstream decisions are outside the scene-completion time. |
 
-[Paper](https://arxiv.org/abs/2612.32394v1) · [Repo](https://github.com/Chandery/LiTE-LiDAR-Trajectory-Evolution) · [Appendix H, §3.2](https://arxiv.org/html/2612.32394v1#A8.p2.1) · [LiDAR and scene completion](../topics.md#t-lidar) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.32394v1) · [Repo](https://github.com/Chandery/LiTE-LiDAR-Trajectory-Evolution) · [Appendix H, §3.2](https://arxiv.org/html/2612.32394v1#A8.p2.1) · [LiDAR and scene completion](../topics.md#t-lidar) · [↑ Index](#overview)
 
 <a id="p-11304"></a>
 
@@ -317,4 +317,4 @@ Camera pose, Gaussian splatting, mapping and 3D geometry.
 | Method | A robot vision-language-action model uses separate translation and rotation heads to predict an initial assembly pose in one pass. |
 | Trade-offs | Accuracy fell from 79.36% to 37.55%, with large rotation errors. The result may initialize refinement. The source gives an upper bound only. |
 
-[Paper](https://arxiv.org/abs/2612.08181v1) · [Repo](https://github.com/MacPaw/rigid-3d-alignment) · [§5, Table 1, abstract](https://arxiv.org/html/2612.08181v1#S5.p2.1) · [3D reconstruction and scene understanding](../topics.md#t-3d) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.08181v1) · [Repo](https://github.com/MacPaw/rigid-3d-alignment) · [§5, Table 1, abstract](https://arxiv.org/html/2612.08181v1#S5.p2.1) · [3D reconstruction and scene understanding](../topics.md#t-3d) · [↑ Index](#overview)

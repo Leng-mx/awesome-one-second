@@ -1,8 +1,8 @@
-[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Language Models and Agents
+[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Language Models & Agents
 
 <a id="overview"></a>
 
-# Language Models and Agents
+# Language Models & Agents
 
 Context, memory, user interfaces and agent evaluation.
 
@@ -25,7 +25,7 @@ Context, memory, user interfaces and agent evaluation.
 | Method | The model tracks a compressed difference from the state it would have without a record. Applying the difference avoids rereading later tokens. |
 | Trade-offs | Deletion alone fell from 1,055.6 to 1.43 ms. Tracking adds read cost. Truncation leaves residuals, so this gives no guarantee of complete forgetting. |
 
-[Paper](https://arxiv.org/abs/2612.04321v1) · [Repo](https://github.com/yihao-qiao/Unwrite) · [Table 28, PDF p. 54, Figure 6](https://arxiv.org/pdf/2612.04321v1#page=54) · [Agent and model memory](../topics.md#t-agentmem) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.04321v1) · [Repo](https://github.com/yihao-qiao/Unwrite) · [Table 28, PDF p. 54, Figure 6](https://arxiv.org/pdf/2612.04321v1#page=54) · [Agent and model memory](../topics.md#t-agentmem) · [↑ Index](#overview)
 
 <a id="p-13160"></a>
 
@@ -42,7 +42,7 @@ Context, memory, user interfaces and agent evaluation.
 | Method | Compact text representations of screens and actions feed a fine-tuned 247M-parameter FLAN-T5 model. |
 | Trade-offs | OCR took 679 ms and can affect summary quality. Training costs are separate. |
 
-[Paper](https://arxiv.org/abs/2612.13160v1) · [Repo](https://github.com/marlcplhra/IntentSum) · [Table 1, §3.3](https://arxiv.org/html/2612.13160v1#S3.T1) · [GUI agents and interaction](../topics.md#t-gui) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.13160v1) · [Repo](https://github.com/marlcplhra/IntentSum) · [Table 1, §3.3](https://arxiv.org/html/2612.13160v1#S3.T1) · [GUI agents and interaction](../topics.md#t-gui) · [↑ Index](#overview)
 
 <a id="p-26032"></a>
 
@@ -76,7 +76,7 @@ Context, memory, user interfaces and agent evaluation.
 | Method | Token-level preemption lets foreground requests interrupt background maintenance. |
 | Trade-offs | Mean background completion time rose from 2.59 to 9.58 s. The same scheduler on Qwen2.5-1.5B still took 1,812.1 ms at p95. |
 
-[Paper](https://arxiv.org/abs/2612.12439v1) · [Repo](https://github.com/sungkites/GuardMem) · [Table VI](https://arxiv.org/html/2612.12439v1#S4.T6) · [Agent and model memory](../topics.md#t-agentmem) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.12439v1) · [Repo](https://github.com/sungkites/GuardMem) · [Table VI](https://arxiv.org/html/2612.12439v1#S4.T6) · [Agent and model memory](../topics.md#t-agentmem) · [↑ Index](#overview)
 
 <a id="p-17924"></a>
 
@@ -93,7 +93,7 @@ Context, memory, user interfaces and agent evaluation.
 | Method | A frozen encoder compares observed and predicted states. An alarm triggers a backward search for the likely first mistake. |
 | Trade-offs | Exact-F1 reached 74.33%, 7.89 percentage points above AgentForesight-7B. Correction and replay require additional time. |
 
-[Paper](https://arxiv.org/abs/2612.17924v1) · [Repo](https://github.com/taiyu-zhu/FABLoc) · [Tables 10 and 1](https://arxiv.org/html/2612.17924v1#A5.T10) · [Agent systems](../topics.md#t-agents) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.17924v1) · [Repo](https://github.com/taiyu-zhu/FABLoc) · [Tables 10 and 1](https://arxiv.org/html/2612.17924v1#A5.T10) · [Agent systems](../topics.md#t-agents) · [↑ Index](#overview)
 
 <a id="p-29160"></a>
 
@@ -110,7 +110,7 @@ Context, memory, user interfaces and agent evaluation.
 | Method | An append-only context layout concentrates trimming and folding into occasional turns, preserving reusable prefixes. |
 | Trade-offs | Later turns took 50–80 ms with identical output. The initial long-context read remains a separate expense. |
 
-[Paper](https://arxiv.org/abs/2612.29160v1) · [Repo](https://github.com/DAGroup-PKU/ESPA) · [§4.4, Table 7](https://arxiv.org/html/2612.29160v1#S4.SS4.SSS0.Px2.p1.1) · [Long-context inference](../topics.md#t-context) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.29160v1) · [Repo](https://github.com/DAGroup-PKU/ESPA) · [§4.4, Table 7](https://arxiv.org/html/2612.29160v1#S4.SS4.SSS0.Px2.p1.1) · [Long-context inference](../topics.md#t-context) · [↑ Index](#overview)
 
 <a id="p-03778"></a>
 
@@ -128,4 +128,4 @@ Context, memory, user interfaces and agent evaluation.
 | Trade-offs | Exact match rose from 84.8% to 85.8%. Training took about 6.1 hours. Label changes can leave the model following stale rules. |
 | Comparison | Hardware and network paths differ. |
 
-[Paper](https://arxiv.org/abs/2612.03778v1) · [Repo](https://github.com/besanson/icl-vs-ft) · [Table 2, §4.5](https://arxiv.org/html/2612.03778v1#S5.T2) · [Fine-tuning and in-context learning](../topics.md#t-lora) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.03778v1) · [Repo](https://github.com/besanson/icl-vs-ft) · [Table 2, §4.5](https://arxiv.org/html/2612.03778v1#S5.T2) · [Fine-tuning and in-context learning](../topics.md#t-lora) · [↑ Index](#overview)

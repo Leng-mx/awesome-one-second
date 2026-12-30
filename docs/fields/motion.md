@@ -25,7 +25,7 @@ Human pose, mesh refinement and motion synthesis.
 | Method | A height map guides target localization before the model generates motion in meters. Training uses verified synthetic video. |
 | Trade-offs | Single-view success rose from 50.9% to 74.4% with scanned depth. With depth estimated from RGB, the paper reports about 68%. |
 
-[Paper](https://arxiv.org/abs/2612.08348v1) · [Project](https://jingong-chen.github.io/RoomActor/) · [Table 2, abstract](https://arxiv.org/html/2612.08348v1#S3.T2) · [Human motion generation](../topics.md#t-motion) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.08348v1) · [Project](https://jingong-chen.github.io/RoomActor/) · [Table 2, abstract](https://arxiv.org/html/2612.08348v1#S3.T2) · [Human motion generation](../topics.md#t-motion) · [↑ Index](#overview)
 
 <a id="p-20783"></a>
 
@@ -42,7 +42,7 @@ Human pose, mesh refinement and motion synthesis.
 | Method | The sampler reuses a four-frame body representation and cuts the sampling schedule from 64 to 16 steps. |
 | Trade-offs | 3D foot sliding rose from 6.82% to 7.01% and reached 19.72% at eight steps. Starting with new text and including encoding took 471 ms at p50. |
 
-[Paper](https://arxiv.org/abs/2612.20783v1) · [Repo](https://github.com/ColddFlame/pockettakes) · [Tables 7 and 3](https://arxiv.org/html/2612.20783v1#S6.T7) · [Human motion generation](../topics.md#t-motion) · [↑ Index](#overview)
+[Paper](https://arxiv.org/abs/2612.20783v1) · [Repo](https://github.com/ColddFlame/pockettakes) · [Tables 7 and 3](https://arxiv.org/html/2612.20783v1#S6.T7) · [Human motion generation](../topics.md#t-motion) · [↑ Index](#overview)
 
 <a id="p-12390"></a>
 
