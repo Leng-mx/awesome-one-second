@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 516" width="1040" height="516" role="img" aria-label="55 scenes · median of three warm runs · solid dots indicate complete registration">
+<title>55 scenes · median of three warm runs · solid dots indicate complete registration</title>
+<rect width="1040" height="516" fill="#f5f3ec"/>
+<text x="42" y="48" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="17" fill="#234cda" letter-spacing="1.5">01   /   SPANSFM</text>
+<text x="42" y="100" font-family="Georgia,'Times New Roman','Liberation Serif',serif" font-size="42" fill="#20221e" >Time to register a scene</text>
+<circle cx="697.00" cy="80.00" r="7" fill="#234cda" stroke="none" stroke-width="0"/>
+<text x="714" y="86" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="17" fill="#20221e" >All cameras</text>
+<circle cx="849.00" cy="80.00" r="6.5" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.7"/>
+<text x="866" y="86" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="17" fill="#20221e" >Incomplete</text>
+<line x1="42.00" y1="126.00" x2="995.00" y2="126.00" stroke="#cacbc0" stroke-width="1" />
+<line x1="246.00" y1="149.00" x2="246.00" y2="458.00" stroke="#ddddd3" stroke-width="1" />
+<text x="246" y="486" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="16" fill="#686b62" text-anchor="middle">0 s</text>
+<line x1="358.00" y1="149.00" x2="358.00" y2="458.00" stroke="#aaa99e" stroke-width="1.5" stroke-dasharray="4,4"/>
+<text x="358" y="486" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="16" fill="#686b62" text-anchor="middle">1 s</text>
+<line x1="470.00" y1="149.00" x2="470.00" y2="458.00" stroke="#ddddd3" stroke-width="1" />
+<text x="470" y="486" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="16" fill="#686b62" text-anchor="middle">2 s</text>
+<line x1="582.00" y1="149.00" x2="582.00" y2="458.00" stroke="#aaa99e" stroke-width="1.5" stroke-dasharray="4,4"/>
+<text x="582" y="486" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="16" fill="#686b62" text-anchor="middle">3 s</text>
+<line x1="694.00" y1="149.00" x2="694.00" y2="458.00" stroke="#ddddd3" stroke-width="1" />
+<text x="694" y="486" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="16" fill="#686b62" text-anchor="middle">4 s</text>
+<line x1="806.00" y1="149.00" x2="806.00" y2="458.00" stroke="#ddddd3" stroke-width="1" />
+<text x="806" y="486" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="16" fill="#686b62" text-anchor="middle">5 s</text>
+<line x1="918.00" y1="149.00" x2="918.00" y2="458.00" stroke="#ddddd3" stroke-width="1" />
+<text x="918" y="486" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="16" fill="#686b62" text-anchor="middle">6 s</text>
+<text x="42" y="202" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="20" fill="#20221e" font-weight="600">ETH3D</text>
+<text x="42" y="228" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="15" fill="#686b62" >10 of 25 complete</text>
+<g><title>meadow · 0.441 s</title><circle cx="295.44" cy="205.00" r="5.35" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.5"/></g>
+<g><title>lounge · 0.478 s</title><circle cx="299.53" cy="189.60" r="5.35" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.5"/></g>
+<g><title>delivery_area · 0.613 s</title><circle cx="314.66" cy="205.00" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>statue · 0.628 s</title><circle cx="316.34" cy="189.60" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>terrace_2 · 0.673 s</title><circle cx="321.37" cy="220.40" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>terrace · 0.679 s</title><circle cx="322.00" cy="174.20" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>observatory · 0.738 s</title><circle cx="328.69" cy="235.80" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>boulders · 0.788 s</title><circle cx="334.26" cy="205.00" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>office · 0.802 s</title><circle cx="335.79" cy="189.60" r="5.35" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.5"/></g>
+<g><title>door · 0.804 s</title><circle cx="336.10" cy="166.50" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>lecture_room · 0.880 s</title><circle cx="344.58" cy="220.40" r="5.35" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.5"/></g>
+<g><title>old_computer · 0.908 s</title><circle cx="347.74" cy="235.80" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>pipes · 0.962 s</title><circle cx="353.77" cy="205.00" r="5.35" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.5"/></g>
+<g><title>kicker · 0.969 s</title><circle cx="354.51" cy="189.60" r="5.35" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.5"/></g>
+<g><title>relief · 1.075 s</title><circle cx="366.39" cy="220.40" r="5.35" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.5"/></g>
+<g><title>botanical_garden · 1.079 s</title><circle cx="366.84" cy="174.20" r="5.35" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.5"/></g>
+<g><title>electro · 1.134 s</title><circle cx="372.99" cy="205.00" r="5.35" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.5"/></g>
+<g><title>relief_2 · 1.202 s</title><circle cx="380.67" cy="189.60" r="5.35" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.5"/></g>
+<g><title>exhibition_hall · 1.248 s</title><circle cx="385.75" cy="220.40" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>terrains · 1.272 s</title><circle cx="388.45" cy="205.00" r="5.35" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.5"/></g>
+<g><title>courtyard · 1.277 s</title><circle cx="389.03" cy="174.20" r="5.35" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.5"/></g>
+<g><title>playground · 1.394 s</title><circle cx="402.18" cy="197.30" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>facade · 1.571 s</title><circle cx="421.92" cy="205.00" r="5.35" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.5"/></g>
+<g><title>living_room · 1.872 s</title><circle cx="455.70" cy="205.00" r="5.35" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.5"/></g>
+<g><title>bridge · 2.173 s</title><circle cx="489.36" cy="205.00" r="5.35" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.5"/></g>
+<text x="42" y="305" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="20" fill="#20221e" font-weight="600">Mip-NeRF 360</text>
+<text x="42" y="331" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="15" fill="#686b62" >7 of 9 complete</text>
+<g><title>treehill · 1.671 s</title><circle cx="433.20" cy="308.00" r="5.35" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.5"/></g>
+<g><title>counter · 1.792 s</title><circle cx="446.70" cy="300.30" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>bicycle · 1.797 s</title><circle cx="447.29" cy="315.70" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>stump · 1.802 s</title><circle cx="447.80" cy="284.90" r="5.35" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.5"/></g>
+<g><title>flowers · 1.940 s</title><circle cx="463.33" cy="308.00" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>garden · 2.177 s</title><circle cx="489.85" cy="308.00" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>bonsai · 2.408 s</title><circle cx="515.71" cy="308.00" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>kitchen · 2.952 s</title><circle cx="576.58" cy="308.00" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>room · 2.971 s</title><circle cx="578.76" cy="292.60" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<text x="42" y="408" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="20" fill="#20221e" font-weight="600">Tanks and Temples</text>
+<text x="42" y="434" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="15" fill="#686b62" >19 of 21 complete</text>
+<g><title>tnt_intrmdt_Horse · 1.041 s</title><circle cx="362.62" cy="411.00" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>tnt_intrmdt_Train · 1.284 s</title><circle cx="389.79" cy="411.00" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>tnt_intrmdt_Playground · 1.289 s</title><circle cx="390.31" cy="395.60" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>tnt_advn_Temple · 1.436 s</title><circle cx="406.86" cy="411.00" r="5.35" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.5"/></g>
+<g><title>tnt_intrmdt_Family · 1.471 s</title><circle cx="410.76" cy="395.60" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>tnt_intrmdt_Lighthouse · 1.888 s</title><circle cx="457.47" cy="411.00" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>tnt_intrmdt_Panther · 1.919 s</title><circle cx="460.92" cy="395.60" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>tnt_trng_Truck · 1.935 s</title><circle cx="462.74" cy="426.40" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>tnt_advn_Courtroom · 2.126 s</title><circle cx="484.10" cy="411.00" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>tnt_intrmdt_Francis · 2.536 s</title><circle cx="530.01" cy="411.00" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>tnt_advn_Museum · 2.595 s</title><circle cx="536.60" cy="395.60" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>tnt_advn_Auditorium · 2.614 s</title><circle cx="538.80" cy="426.40" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>tnt_trng_Ignatius · 2.641 s</title><circle cx="541.82" cy="380.20" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>tnt_trng_Caterpillar · 2.710 s</title><circle cx="549.53" cy="411.00" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>tnt_intrmdt_M60 · 2.757 s</title><circle cx="554.80" cy="395.60" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>tnt_trng_Barn · 2.785 s</title><circle cx="557.88" cy="426.40" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>tnt_trng_Meetingroom · 3.472 s</title><circle cx="634.86" cy="411.00" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>tnt_advn_Ballroom · 3.753 s</title><circle cx="666.38" cy="411.00" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>tnt_advn_Palace · 3.974 s</title><circle cx="691.06" cy="411.00" r="5.35" fill="#f5f3ec" stroke="#df4d28" stroke-width="2.5"/></g>
+<g><title>tnt_trng_Church · 5.868 s</title><circle cx="903.20" cy="411.00" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+<g><title>tnt_trng_Courthouse · 6.301 s</title><circle cx="951.76" cy="411.00" r="6.45" fill="#234cda" stroke="none" stroke-width="0"/></g>
+</svg>

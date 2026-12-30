@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="在 2026 年 12 月的跨领域研究中查找一秒量级的加速方法。比较基线、设备、真实等待与质量代价。">
+<meta name="theme-color" content="#f5f3ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23234cda'/%3E%3Cpath d='M24 8V24L36 16' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<title>一秒量级 · One Second</title>
+<style>
+:root{
+  --paper:#f5f3ec;--dark:#20221e;--ink:#242620;--light:#fffef9;--tint:#e7eaf7;
+  --rule:#d7d6cd;--mid:#595d55;--blue:#234cda;--orange:#c54223;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC","SimSun",serif;
+  --mono:ui-monospace,SFMono-Regular,"Cascadia Code","Liberation Mono",monospace;
+  font:16px/1.55 var(--sans);color:var(--dark);background:var(--paper);-webkit-text-size-adjust:100%
+}
+*{box-sizing:border-box}
+body,h1,h2,p,dl,dd{margin:0}
+button,select,input{font:inherit;color:inherit;border:none;background:none;margin:0;min-width:0}
+button,select{cursor:pointer}
+button{text-align:inherit;padding:0}
+a{color:inherit;text-decoration:none}
+button:hover,a:hover{color:var(--blue)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+::selection{background:#c7d4ff;color:#111b3b}
+[hidden]{display:none!important}
+.shell{width:min(1200px,90%);margin-inline:auto}
+.skip{position:absolute;top:-100px;padding:12px;background:var(--light)}
+.skip:focus{top:0;z-index:20}
+.header,.header nav,.logo,.ribbon,.starts,.issue,.nav-label,.topbar,.tabs,.controls,.resultbar,.resultbar>div,.search,.check,footer,footer div,.byline,.reading,.links,.mode,.actions{display:flex;align-items:center}
+.header{height:72px;justify-content:space-between;border-bottom:1px solid var(--dark)}
+.logo{font:600 27px/1 var(--serif);letter-spacing:-1.25px}
+.logo em{margin-left:6px;font-weight:400;color:var(--blue)}
+.logo i{display:inline-block;position:relative;margin-right:11px;width:25px;height:25px;border:2px solid var(--blue);border-radius:50%}
+.logo i:after,.logo i:before{content:"";position:absolute;background:var(--blue);inset:3px auto auto 9px;height:9px;width:2px}
+.logo i:after{background:var(--orange);transform:rotate(54deg);transform-origin:bottom;height:14px;top:-3px}
+.header nav{gap:26px;font-size:14px;color:var(--mid)}
+.out{font-weight:600;color:var(--dark)}
+.out span{color:var(--blue);font-size:17px}
+.mast{display:grid;grid-template-columns:1fr 35%;align-items:center;min-height:293px;position:relative;padding:22px 0 23px}
+.mast-text{position:relative;z-index:1}
+.issue{gap:17px;font:13px/1.4 var(--mono);letter-spacing:.7px;color:var(--mid)}
+.issue b{color:var(--blue);letter-spacing:1px;font-weight:500}
+.issue b:before{content:"";display:inline-block;width:8px;height:8px;background:var(--blue);margin-right:9px}
+.mast h1{font:700 clamp(64px,6.5vw,93px)/1.15 var(--serif);letter-spacing:-.045em;margin:19px 0 13px}
+.mast h1 span{display:inline-block;width:.165em;height:.165em;border-radius:100%;background:var(--blue);margin-left:.12em}
+.mast p{font-size:18px;color:var(--ink);line-height:1.65}
+.starts{gap:15px;font-size:14px;flex-wrap:wrap;margin-top:22px}
+.starts span{color:var(--mid);font-size:13px}
+.starts button{color:var(--blue);border-bottom:1px dotted #849bf1;line-height:1.55}
+.starts button:hover{border-bottom-style:solid}
+.dial{display:grid;place-items:center;height:252px}
+.dial svg{width:248px;height:248px}
+.ribbon{gap:21px;padding:17px 1px;border-block:1px solid var(--dark);font-size:14px}
+.ribbon span{color:var(--blue);padding:0 4px}
+.ribbon b{font:600 17px/1 var(--mono);letter-spacing:-.6px}
+.ribbon p{color:var(--mid);margin-left:auto}
+.ribbon a{color:var(--blue)}
+.grid{display:grid;grid-template-columns:222px minmax(0,1fr);gap:55px;align-items:start;margin-top:31px;scroll-margin-top:16px;min-height:55vh}
+aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin}
+.nav-label{justify-content:space-between;font-size:14px;font-weight:600;margin:0 5px 13px}
+.nav-label span{color:var(--mid);font:11px var(--mono);letter-spacing:1.3px}
+#fields{display:grid;gap:1px}
+#fields button{display:flex;align-items:baseline;justify-content:space-between;gap:4px;font-size:14px;padding:7px 9px;border-radius:4px}
+#fields button:hover{background:#e9e8df}
+#fields button[aria-pressed=true]{background:var(--blue);color:white}
+#fields button:focus-visible{outline-offset:-3px}
+#fields button[aria-pressed=true]:focus-visible{outline-color:#091c63}
+#fields .field-num{font:12px/1.2 var(--mono);color:var(--mid)}
+#fields button[aria-pressed=true] .field-num{color:white}
+.note{border-top:1px solid var(--rule);padding:15px 5px;color:var(--mid);font-size:12px;line-height:2}
+kbd{font:12px var(--mono);padding:1px 5px;border:1px solid var(--rule);border-radius:4px}
+.topbar{gap:10px}
+.search,.mode{height:47px;border:1px solid #c6c6bd;border-radius:6px}
+.search{background:var(--light);min-width:0;flex:1;padding:0 14px;gap:10px}
+.search svg,.search kbd{color:var(--mid);flex:none}
+.search input{height:100%;font-size:15px;outline:none;flex:1;padding:0}
+.search input::placeholder{color:#777a73}
+.search:focus-within{border-color:var(--blue);box-shadow:0 0 0 2px #234cda29}
+.mode{font-size:14px;gap:7px;justify-content:center;padding:0 15px;white-space:nowrap}
+.mode small{font:12px var(--mono);color:var(--mid)}
+.mode[aria-pressed=true]{color:white;background:var(--dark);border-color:var(--dark)}
+.mode[aria-pressed=true] small{color:white}
+.tabs{overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--rule);gap:24px;margin-top:8px}
+.tabs button{white-space:nowrap;font-size:14px;padding:14px 1px 12px;border-bottom:2px solid transparent;color:var(--mid)}
+.tabs button[aria-pressed=true],.tabs button:hover{color:var(--blue);border-color:var(--blue)}
+.tabs button:focus-visible{outline-offset:-3px}
+.controls{min-height:57px;gap:16px;flex-wrap:wrap;margin:3px 0 7px}
+.controls label:not(.check){display:flex;position:relative;align-items:center}
+.controls label:not(.check):after{content:"";width:5px;height:5px;transform:rotate(45deg);position:absolute;right:10px;top:12px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;pointer-events:none}
+.controls select{appearance:none;max-width:162px;background:var(--paper);border:1px solid var(--rule);padding:0 26px 0 10px;height:34px;border-radius:5px;font-size:13px;text-overflow:ellipsis}
+.controls select:hover,.mode:hover{border-color:var(--blue)}
+.controls select.has{color:var(--blue);border-color:var(--blue);background:var(--tint)}
+.controls .sort{margin-left:auto}
+.controls .sort select{border-color:transparent;background:none}
+.check{cursor:pointer;gap:7px;font-size:13px}
+.check input{width:15px;height:15px;accent-color:var(--blue);cursor:pointer}
+.controls .mobile-field{display:none!important}
+.resultbar{justify-content:space-between;min-height:34px;font-size:12px;color:var(--mid);border-bottom:1px solid var(--dark);padding-bottom:7px}
+.resultbar strong{font-weight:500;font-size:13px;color:var(--dark)}
+.resultbar>div{flex-wrap:wrap;gap:6px 13px}
+.resultbar span{padding-right:88px;white-space:nowrap}
+@media(max-width:480px){
+  .resultbar.with-field span{display:none}
+  .resultbar.with-field>div{width:100%;justify-content:space-between}
+}
+.resultbar i{display:inline-block;margin:0 7px;font-style:normal}
+.resultbar button{font-size:12px;color:var(--blue);white-space:nowrap}
+.entry{border-bottom:1px solid var(--rule);scroll-margin-top:20px}
+.entry.open{background:var(--light);box-shadow:inset 3px 0 var(--blue)}
+.entry-main{display:grid;grid-template-columns:minmax(0,1fr) 39px}
+.open .entry-main{padding-right:6px}
+.expand{display:grid;width:100%;grid-template-columns:43px minmax(0,1fr) auto 40px;align-items:center;padding:20px 0;gap:13px}
+.expand:hover .proj,.expand:hover .fold{color:var(--blue)}
+.seq{font:12px/1 var(--mono);color:#707369;justify-self:center}
+.headline{min-width:0}
+.byline{gap:9px;flex-wrap:wrap;row-gap:5px}
+.proj{font:600 18px/1.22 var(--sans);letter-spacing:-.35px;overflow-wrap:anywhere;color:var(--ink)}
+.tag{color:#515650;font-size:11px;line-height:1.8;border-radius:3px;padding:0 6px;background:#e8e7df;white-space:nowrap}
+.tag.warn{color:#933a24;background:#fbe5d9}
+.blurb{display:block;font-size:14px;color:var(--mid);line-height:1.6;margin-top:5px;overflow-wrap:anywhere}
+.reading{justify-content:flex-end;gap:11px;font:14px var(--mono);color:var(--mid);white-space:nowrap}
+.reading .arrow{color:#86887e}
+.reading .val{color:var(--blue);font:600 18px var(--mono);letter-spacing:-.65px;min-width:100px;text-align:right}
+.reading .prior{font-size:13px}
+.fold{font:300 22px/1 var(--sans);text-align:center;color:var(--mid)}
+.star{line-height:1;font:24px var(--sans);color:#777970;height:38px;text-align:center}
+.star[aria-pressed=true]{color:var(--orange)}
+.detail{padding:0 28px 25px 56px}
+.detail .meta{font-size:12px;display:flex;flex-wrap:wrap;gap:6px 13px;align-items:center;color:var(--mid);padding:12px 0;border-top:1px solid var(--rule)}
+.meta span:first-child{font:12px var(--mono)}
+.meta a{color:var(--blue)}
+dl{font-size:14px;line-height:1.85;display:grid;grid-template-columns:64px 1fr;row-gap:8px}
+dt{color:var(--mid)}
+dd{max-width:780px;overflow-wrap:anywhere}
+dd:last-child{color:#773824}
+.pub{font:italic 15px/1.55 var(--serif);color:var(--mid);margin:17px 0 0;overflow-wrap:anywhere}
+.links{gap:8px 18px;margin-top:13px;flex-wrap:wrap;font-size:13px}
+.links a,.links button{color:var(--blue)}
+.links a:hover,.links button:hover{text-decoration:underline}
+.links button{margin-left:auto}
+.more{width:100%;border:1px solid #c6c6bd;border-radius:6px;background:transparent;margin-top:28px;text-align:center;font-size:14px;padding:12px 10px}
+.more:hover{background:var(--tint)}
+.empty{text-align:center;padding:80px 12px}
+.empty p{color:var(--mid);font-size:15px;margin:10px auto 20px}
+.empty button{color:var(--blue);font-weight:500}
+footer{border-top:1px solid var(--dark);padding:24px 0 36px;justify-content:space-between;color:var(--mid);margin-top:80px;gap:13px;flex-wrap:wrap;font-size:13px}
+footer>span{font:13px var(--mono)}
+footer div{gap:10px 19px;flex-wrap:wrap}
+#toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);color:white;background:var(--ink);padding:9px 21px;border-radius:5px;font-size:14px;z-index:20;text-align:center;width:max-content;max-width:90%}
+@media(max-width:1090px){
+  .grid{gap:32px;grid-template-columns:196px minmax(0,1fr)}
+  .controls{gap:9px}
+  .controls select{max-width:143px}
+  .expand{grid-template-columns:32px minmax(0,1fr) auto 25px;gap:9px}
+  .reading{gap:7px}
+  .reading .val{font-size:16px;min-width:85px}
+  .resultbar span{padding-right:70px}
+  .detail{padding-left:41px}
+}
+@media(max-width:935px){
+  .grid{display:block;margin-top:24px}
+  aside{display:none}
+  .controls .mobile-field{display:flex!important}
+  .controls{gap:10px}
+  .mast{grid-template-columns:1fr 27%;min-height:258px}
+  .dial svg{width:100%;height:auto}
+  .dial{height:auto}
+  .mast p{font-size:16px}
+  .starts{gap:12px}
+  .ribbon{gap:12px}
+  .ribbon p{font-size:13px}
+}
+@media(max-width:740px){
+  .shell{width:92%}
+  .header{height:62px}
+  .header nav{gap:16px;font-size:13px}
+  .logo{font-size:23px}
+  .logo i{display:none}
+  .header nav a:nth-child(3){display:none}
+  .mast{grid-template-columns:1fr;min-height:auto;padding:31px 0 26px}
+  .mast h1{font-size:clamp(44px,10vw,62px);margin:15px 0 21px}
+  .mast p{font-size:15px}
+  .issue{font-size:11px;gap:10px}
+  .starts{font-size:13px;gap:12px;margin-top:16px}
+  .starts span{font-size:12px}
+  .dial{position:absolute;width:min(25vw,128px);top:14px;right:1%}
+  .ribbon{font-size:13px;justify-content:space-between;padding:13px 0}
+  .ribbon p{display:none}
+  .ribbon b{font-size:15px}
+  .grid{margin-top:20px}
+  .mode{font-size:13px;padding:0 10px}
+  .mode,.search{height:43px}
+  .search{padding:0 10px;gap:7px}
+  .search input{font-size:16px}
+  .search input::placeholder{font-size:13px}
+  .search kbd{display:none}
+  .tabs{gap:17px;scrollbar-width:none}
+  .tabs button{font-size:13px}
+  .controls{margin:13px 0 17px;gap:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .controls select{width:100%;max-width:none;font-size:12px;padding-left:8px}
+  .controls .check{grid-column:span 2;font-size:12px}
+  .controls .sort{margin-left:0}
+  .controls .sort select{border-color:var(--rule)}
+  .entry-main{grid-template-columns:minmax(0,1fr) 35px;position:relative}
+  .expand{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;padding:17px 0;gap:10px}
+  .seq{display:none}
+  .headline{grid-column:span 2}
+  .byline{gap:7px}
+  .proj{font-size:17px}
+  .blurb{font-size:13px}
+  .reading{justify-content:flex-start;gap:12px}
+  .reading .val{min-width:0;font-size:16px}
+  .fold{position:absolute;bottom:14px;right:9px;font-size:20px;width:17px}
+  .star{align-self:start;margin-top:8px}
+  .tag{font-size:11px}
+  .open .entry-main{padding-left:14px;padding-right:0}
+  .detail{padding:0 15px 20px}
+  .detail .meta{font-size:12px;gap:5px 9px}
+  dl{grid-template-columns:43px 1fr;font-size:13px}
+  .resultbar span{padding-right:0}
+  .links{gap:10px 14px}
+  .links button{margin:0}
+  footer{margin-top:48px}
+}
+@media(max-width:500px){
+  .shell{width:90%}
+  .header nav a:nth-child(2){display:none}
+  .dial{width:23vw;top:18px;right:0}
+  .starts span{display:none}
+  .starts{gap:8px 16px}
+  .mast p{font-size:14px;text-wrap:balance}
+  .topbar{display:grid;grid-template-columns:1fr auto auto;gap:7px}
+  .topbar .mode{padding:0 9px;gap:4px}
+  .topbar .search{grid-column:1/-1}
+  .mode{grid-row:2}
+  .mode#picks{grid-column:2}
+  .mode#saved{grid-column:3}
+  .mode{height:34px}
+  .topbar:before{content:"快速筛选";font-size:12px;color:var(--mid);grid-row:2}
+  .tabs{gap:0;justify-content:space-between;margin-top:0}
+  .tabs button{font-size:12px;padding:12px 0}
+  .ribbon b{font-size:14px}
+  .ribbon span{padding:0 1px}
+  .controls select{font-size:12px}
+  .resultbar strong{font-size:12px}
+  .resultbar span{font-size:11px}
+  .resultbar span i{margin:0 4px}
+  .entry .fold{bottom:11px}
+}
+@media(max-width:370px){
+  .mast h1{font-size:40px}
+  .issue{font-size:10px}
+  .starts{gap:8px}
+  .dial{top:29px;width:22vw}
+  .tabs button{font-size:clamp(11px,3.65vw,12px)}
+  .header nav{gap:11px}
+  .header nav a:first-child{display:none}
+  .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .controls .check{grid-column:1 / -1;grid-row:3}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#catalog">跳到目录</a>
+<header class="shell header">
+  <a class="logo" href="#" id="home"><i></i>One <em>Second</em></a>
+  <nav aria-label="站点导航">
+    <a href="https://github.com/Leng-mx/awesome-one-second/blob/main/docs/origins.md" target="_blank" rel="noopener">起点专题</a>
+    <a href="https://github.com/Leng-mx/awesome-one-second/blob/main/docs/lab.md" target="_blank" rel="noopener">复现实验</a>
+    <a href="https://github.com/Leng-mx/awesome-one-second/blob/main/docs/ideas.md" target="_blank" rel="noopener">实验草案</a>
+    <a class="out" href="https://github.com/Leng-mx/awesome-one-second" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+  </nav>
+</header>
+<main>
+  <section class="shell mast" aria-labelledby="title">
+    <div class="mast-text">
+      <div class="issue"><b>VOL. 01</b> <span>01 — 30 DEC 2026 · UTC</span></div>
+      <h1 id="title">一秒量级<span></span></h1>
+      <p>从几分钟到几秒，哪些任务已经快到可以边做边试？</p>
+      <div class="starts"><span>从这里读起</span>
+        <button data-jump="29510">InstantGS</button><button data-jump="spansfm">SpanSfM</button><button data-jump="weng">翁家翌的转笔程序</button>
+      </div>
+    </div>
+    <div class="dial" aria-hidden="true">
+      <svg viewBox="-198 -198 396 396"><line x1="0.00" y1="-179.00" x2="0.00" y2="-193.00" stroke="#20221e" stroke-width="2.2" />
+<line x1="19.55" y1="-185.98" x2="20.17" y2="-191.94" stroke="#20221e" stroke-width="1" />
+<line x1="38.88" y1="-182.91" x2="40.13" y2="-188.78" stroke="#20221e" stroke-width="1" />
+<line x1="57.79" y1="-177.85" x2="59.64" y2="-183.55" stroke="#20221e" stroke-width="1" />
+<line x1="76.06" y1="-170.83" x2="78.50" y2="-176.31" stroke="#20221e" stroke-width="1" />
+<line x1="89.50" y1="-155.02" x2="96.50" y2="-167.14" stroke="#20221e" stroke-width="2.2" />
+<line x1="109.92" y1="-151.29" x2="113.44" y2="-156.14" stroke="#20221e" stroke-width="1" />
+<line x1="125.13" y1="-138.97" x2="129.14" y2="-143.43" stroke="#20221e" stroke-width="1" />
+<line x1="138.97" y1="-125.13" x2="143.43" y2="-129.14" stroke="#20221e" stroke-width="1" />
+<line x1="151.29" y1="-109.92" x2="156.14" y2="-113.44" stroke="#20221e" stroke-width="1" />
+<line x1="155.02" y1="-89.50" x2="167.14" y2="-96.50" stroke="#20221e" stroke-width="2.2" />
+<line x1="170.83" y1="-76.06" x2="176.31" y2="-78.50" stroke="#20221e" stroke-width="1" />
+<line x1="177.85" y1="-57.79" x2="183.55" y2="-59.64" stroke="#20221e" stroke-width="1" />
+<line x1="182.91" y1="-38.88" x2="188.78" y2="-40.13" stroke="#20221e" stroke-width="1" />
+<line x1="185.98" y1="-19.55" x2="191.94" y2="-20.17" stroke="#20221e" stroke-width="1" />
+<line x1="179.00" y1="-0.00" x2="193.00" y2="-0.00" stroke="#20221e" stroke-width="2.2" />
+<line x1="185.98" y1="19.55" x2="191.94" y2="20.17" stroke="#20221e" stroke-width="1" />
+<line x1="182.91" y1="38.88" x2="188.78" y2="40.13" stroke="#20221e" stroke-width="1" />
+<line x1="177.85" y1="57.79" x2="183.55" y2="59.64" stroke="#20221e" stroke-width="1" />
+<line x1="170.83" y1="76.06" x2="176.31" y2="78.50" stroke="#20221e" stroke-width="1" />
+<line x1="155.02" y1="89.50" x2="167.14" y2="96.50" stroke="#20221e" stroke-width="2.2" />
+<line x1="151.29" y1="109.92" x2="156.14" y2="113.44" stroke="#20221e" stroke-width="1" />
+<line x1="138.97" y1="125.13" x2="143.43" y2="129.14" stroke="#20221e" stroke-width="1" />
+<line x1="125.13" y1="138.97" x2="129.14" y2="143.43" stroke="#20221e" stroke-width="1" />
+<line x1="109.92" y1="151.29" x2="113.44" y2="156.14" stroke="#20221e" stroke-width="1" />
+<line x1="89.50" y1="155.02" x2="96.50" y2="167.14" stroke="#20221e" stroke-width="2.2" />
+<line x1="76.06" y1="170.83" x2="78.50" y2="176.31" stroke="#20221e" stroke-width="1" />
+<line x1="57.79" y1="177.85" x2="59.64" y2="183.55" stroke="#20221e" stroke-width="1" />
+<line x1="38.88" y1="182.91" x2="40.13" y2="188.78" stroke="#20221e" stroke-width="1" />
+<line x1="19.55" y1="185.98" x2="20.17" y2="191.94" stroke="#20221e" stroke-width="1" />
+<line x1="0.00" y1="179.00" x2="0.00" y2="193.00" stroke="#20221e" stroke-width="2.2" />
+<line x1="-19.55" y1="185.98" x2="-20.17" y2="191.94" stroke="#20221e" stroke-width="1" />
+<line x1="-38.88" y1="182.91" x2="-40.13" y2="188.78" stroke="#20221e" stroke-width="1" />
+<line x1="-57.79" y1="177.85" x2="-59.64" y2="183.55" stroke="#20221e" stroke-width="1" />
+<line x1="-76.06" y1="170.83" x2="-78.50" y2="176.31" stroke="#20221e" stroke-width="1" />
+<line x1="-89.50" y1="155.02" x2="-96.50" y2="167.14" stroke="#20221e" stroke-width="2.2" />
+<line x1="-109.92" y1="151.29" x2="-113.44" y2="156.14" stroke="#20221e" stroke-width="1" />
+<line x1="-125.13" y1="138.97" x2="-129.14" y2="143.43" stroke="#20221e" stroke-width="1" />
+<line x1="-138.97" y1="125.13" x2="-143.43" y2="129.14" stroke="#20221e" stroke-width="1" />
+<line x1="-151.29" y1="109.92" x2="-156.14" y2="113.44" stroke="#20221e" stroke-width="1" />
+<line x1="-155.02" y1="89.50" x2="-167.14" y2="96.50" stroke="#20221e" stroke-width="2.2" />
+<line x1="-170.83" y1="76.06" x2="-176.31" y2="78.50" stroke="#20221e" stroke-width="1" />
+<line x1="-177.85" y1="57.79" x2="-183.55" y2="59.64" stroke="#20221e" stroke-width="1" />
+<line x1="-182.91" y1="38.88" x2="-188.78" y2="40.13" stroke="#20221e" stroke-width="1" />
+<line x1="-185.98" y1="19.55" x2="-191.94" y2="20.17" stroke="#20221e" stroke-width="1" />
+<line x1="-179.00" y1="0.00" x2="-193.00" y2="0.00" stroke="#20221e" stroke-width="2.2" />
+<line x1="-185.98" y1="-19.55" x2="-191.94" y2="-20.17" stroke="#20221e" stroke-width="1" />
+<line x1="-182.91" y1="-38.88" x2="-188.78" y2="-40.13" stroke="#20221e" stroke-width="1" />
+<line x1="-177.85" y1="-57.79" x2="-183.55" y2="-59.64" stroke="#20221e" stroke-width="1" />
+<line x1="-170.83" y1="-76.06" x2="-176.31" y2="-78.50" stroke="#20221e" stroke-width="1" />
+<line x1="-155.02" y1="-89.50" x2="-167.14" y2="-96.50" stroke="#20221e" stroke-width="2.2" />
+<line x1="-151.29" y1="-109.92" x2="-156.14" y2="-113.44" stroke="#20221e" stroke-width="1" />
+<line x1="-138.97" y1="-125.13" x2="-143.43" y2="-129.14" stroke="#20221e" stroke-width="1" />
+<line x1="-125.13" y1="-138.97" x2="-129.14" y2="-143.43" stroke="#20221e" stroke-width="1" />
+<line x1="-109.92" y1="-151.29" x2="-113.44" y2="-156.14" stroke="#20221e" stroke-width="1" />
+<line x1="-89.50" y1="-155.02" x2="-96.50" y2="-167.14" stroke="#20221e" stroke-width="2.2" />
+<line x1="-76.06" y1="-170.83" x2="-78.50" y2="-176.31" stroke="#20221e" stroke-width="1" />
+<line x1="-57.79" y1="-177.85" x2="-59.64" y2="-183.55" stroke="#20221e" stroke-width="1" />
+<line x1="-38.88" y1="-182.91" x2="-40.13" y2="-188.78" stroke="#20221e" stroke-width="1" />
+<line x1="-19.55" y1="-185.98" x2="-20.17" y2="-191.94" stroke="#20221e" stroke-width="1" />
+<ellipse rx="166.00" ry="102.00" transform="translate(-15.00 5.00) rotate(-48.00)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="164.85" ry="101.65" transform="translate(-14.08 5.35) rotate(-43.89)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="163.21" ry="101.02" transform="translate(-13.17 5.69) rotate(-39.78)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="161.30" ry="100.20" transform="translate(-12.25 6.04) rotate(-35.67)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="159.21" ry="99.22" transform="translate(-11.33 6.37) rotate(-31.56)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="156.97" ry="98.12" transform="translate(-10.42 6.69) rotate(-27.44)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="154.60" ry="96.90" transform="translate(-9.50 7.00) rotate(-23.33)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="152.11" ry="95.57" transform="translate(-8.58 7.29) rotate(-19.22)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="149.52" ry="94.14" transform="translate(-7.67 7.57) rotate(-15.11)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="146.84" ry="92.62" transform="translate(-6.75 7.83) rotate(-11.00)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="144.07" ry="91.02" transform="translate(-5.83 8.06) rotate(-6.89)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="141.23" ry="89.33" transform="translate(-4.92 8.28) rotate(-2.78)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="138.31" ry="87.57" transform="translate(-4.00 8.46) rotate(1.33)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="135.32" ry="85.72" transform="translate(-3.08 8.63) rotate(5.44)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="132.27" ry="83.81" transform="translate(-2.17 8.76) rotate(9.56)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="129.15" ry="81.83" transform="translate(-1.25 8.86) rotate(13.67)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="125.98" ry="79.78" transform="translate(-0.33 8.94) rotate(17.78)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="122.75" ry="77.66" transform="translate(0.58 8.98) rotate(21.89)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="119.47" ry="75.48" transform="translate(1.50 9.00) rotate(26.00)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="116.13" ry="73.24" transform="translate(2.42 8.98) rotate(30.11)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="112.75" ry="70.94" transform="translate(3.33 8.94) rotate(34.22)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="109.32" ry="68.59" transform="translate(4.25 8.86) rotate(38.33)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="105.84" ry="66.17" transform="translate(5.17 8.76) rotate(42.44)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="102.32" ry="63.70" transform="translate(6.08 8.63) rotate(46.56)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="98.75" ry="61.18" transform="translate(7.00 8.46) rotate(50.67)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="95.14" ry="58.60" transform="translate(7.92 8.28) rotate(54.78)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="91.50" ry="55.97" transform="translate(8.83 8.06) rotate(58.89)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="87.81" ry="53.29" transform="translate(9.75 7.83) rotate(63.00)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="84.08" ry="50.55" transform="translate(10.67 7.57) rotate(67.11)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="80.32" ry="47.77" transform="translate(11.58 7.29) rotate(71.22)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="76.52" ry="44.95" transform="translate(12.50 7.00) rotate(75.33)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="72.68" ry="42.07" transform="translate(13.42 6.69) rotate(79.44)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="68.81" ry="39.15" transform="translate(14.33 6.37) rotate(83.56)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="64.91" ry="36.18" transform="translate(15.25 6.04) rotate(87.67)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="60.97" ry="33.16" transform="translate(16.17 5.69) rotate(91.78)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="57.00" ry="30.10" transform="translate(17.08 5.35) rotate(95.89)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<ellipse rx="53.00" ry="27.00" transform="translate(18.00 5.00) rotate(100.00)" fill="none" stroke="#234cda" stroke-width="1.8"/>
+<line x1="-19.00" y1="14.00" x2="145.00" y2="-105.35" stroke="#f5f3ec" stroke-width="7" />
+<line x1="-19.00" y1="14.00" x2="145.00" y2="-105.35" stroke="#df4d28" stroke-width="3.5" />
+<circle cx="0.00" cy="0.00" r="10" fill="#df4d28" stroke="#f5f3ec" stroke-width="3"/>
+<circle cx="156.14" cy="-113.45" r="5.5" fill="#df4d28" stroke="#f5f3ec" stroke-width="2"/></svg>
+    </div>
+  </section>
+  <div class="shell ribbon">
+    <div><b>128</b> 项工作 <span>·</span> <b>15</b> 个领域</div>
+    <p>用时来自原文，展开查看设备、基线与代价。</p>
+    <a href="https://github.com/Leng-mx/awesome-one-second/blob/main/docs/method.md" target="_blank" rel="noopener">收录标准 ↗</a>
+  </div>
+  <div class="shell grid" id="catalog">
+    <aside>
+      <div class="nav-label">领域 <span>FIELD INDEX</span></div>
+      <div id="fields" aria-label="按领域筛选" role="group"></div>
+      <p class="note">星标保存在当前浏览器。<br>按 <kbd>/</kbd> 快速搜索，按 <kbd>Esc</kbd> 收起详情。</p>
+    </aside>
+    <section class="catalogue" aria-label="检索目录">
+      <div class="topbar">
+        <label class="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/>
+          </svg>
+          <input id="search" type="search" aria-label="搜索项目" placeholder="搜项目、任务、方法或硬件" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </label>
+        <button class="mode" id="picks" aria-pressed="false">精选 <small id="pickn"></small></button>
+        <button class="mode" id="saved" aria-pressed="false">☆ 收藏 <small id="saven">0</small></button>
+      </div>
+      <div class="tabs" role="group" id="scopes" aria-label="按计时范围筛选"></div>
+      <div class="controls">
+        <label class="mobile-field"><select id="field" aria-label="领域"></select></label>
+        <label><select id="route" aria-label="加速方法"></select></label>
+        <label><select id="time" aria-label="计时筛选">
+          <option value="">全部用时</option>
+          <option value="cross">&gt;1 → ≤1 s</option>
+          <option value="fast">用时 ≤ 1 s</option>
+          <option value="mid">超过 1 至 3 s</option>
+          <option value="long">超过 3 s</option>
+        </select></label>
+        <label class="check"><input type="checkbox" id="base">有数字基线</label>
+        <label class="sort"><select id="sort" aria-label="排序">
+          <option value="">推荐顺序</option>
+          <option value="recent">最新在前</option>
+          <option value="quick">用时升序</option>
+          <option value="slow">原耗时降序</option>
+        </select></label>
+      </div>
+      <div class="resultbar"><div><strong id="total" role="status" aria-live="polite"></strong><button id="clear" hidden>重置筛选 ×</button></div>
+        <span>基线 <i>→</i> 当前用时</span>
+      </div>
+      <div id="items"></div>
+      <div class="empty" id="empty" hidden><b id="empty-title">没有符合条件的项目</b>
+        <p id="empty-note">换一个关键词，或减少筛选条件。</p><button id="restart">查看全部工作</button>
+      </div>
+      <button id="more" class="more" hidden>显示更多</button>
+      <noscript>请启用 JavaScript，或直接查看 <a href="https://github.com/Leng-mx/awesome-one-second">GitHub 目录</a>。</noscript>
+    </section>
+  </div>
+</main>
+<footer class="shell">
+  <span>One Second　/　2026.12</span>
+  <div><a href="https://github.com/Leng-mx/awesome-one-second/blob/main/docs/origins.md" target="_blank" rel="noopener">起点专题</a>
+  <a href="https://github.com/Leng-mx/awesome-one-second/blob/main/docs/lab.md" target="_blank" rel="noopener">复现实验</a>
+  <a href="https://github.com/Leng-mx/awesome-one-second/blob/main/docs/ideas.md" target="_blank" rel="noopener">实验草案</a>
+  <a href="https://github.com/Leng-mx/awesome-one-second/blob/main/data/projects.csv" target="_blank" rel="noopener">CSV 数据</a>
+  <a href="https://github.com/Leng-mx/awesome-one-second/blob/main/docs/topics.md" target="_blank" rel="noopener">活跃度口径</a>
+  <a href="https://github.com/Leng-mx/awesome-one-second/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">补充工作</a>
+  <button id="back">回到顶部 ↑</button></div>
+</footer>
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="data">{"edition":{"name":"一秒量级","from":"2026-12-01","through":"2026-12-30","snapshot_size":45326,"repository":"https://github.com/Leng-mx/awesome-one-second","website":"","picks":["45186","29510","spansfm","weng","43749","45769","32524","gpucc","06445","18627","23728","08979","44427","04321","22657","07292"]},"fields":{"space":{"label":"三维重建与空间理解","en":"3D \u0026 Geometry","intro":"一组照片进去，先问拿到的是相机、点云、几何表示，还是已经能换视角的场景。"},"image":{"label":"图像生成与编辑","en":"Image","intro":"从高斯拟合、图像合成到手机生图。对比时先对齐分辨率、参考图数量和优化步数。"},"video":{"label":"视频、动画与世界模型","en":"Video","intro":"一段短片、一帧直播和一次操控反馈，对等待的定义各不相同。"},"vision":{"label":"视觉识别与视频理解","en":"Perception","intro":"理解一页古籍、一张图片或一段视频。看看哪些计算能从第一次提问留到下一次。"},"motion":{"label":"人体与动作生成","en":"Human Motion","intro":"恢复单帧姿态和生成一段连贯动作有不同的输入要求，尤其要看前置条件来自哪里。"},"robot":{"label":"机器人操作与具身智能","en":"Robotics","intro":"一次决策之后还有多少动作要执行？这里也记录换工具、换物体和失败后恢复所需的时间。"},"planning":{"label":"规划、导航与自动驾驶","en":"Planning","intro":"同样是一秒，可以用于轨迹优化、导航决策、推演未来或生成可控的驾驶场景。"},"speech":{"label":"语音合成与交互","en":"Speech","intro":"开口早、说完快、转写准是三个目标。首个音频包、完整音频和回答里的结论需要分开看。"},"language":{"label":"语言模型与智能体","en":"Language","intro":"从整段历史到一个读出结果，时间常花在反复读入信息、整理记忆和生成动作上。"},"retrieval":{"label":"检索与问答","en":"Retrieval","intro":"离线建好索引后能省下什么？并列阅读向量检索、空间关系、音乐搜索与证据补全。"},"dev":{"label":"编译与开发工具","en":"Developer Tools","intro":"一次保存、一次测试、一次工具调用。热点缓存、工作进程和工具外的等待都影响使用感受。"},"systems":{"label":"推理服务与计算系统","en":"Systems","intro":"让训练机架、推理服务、沙箱和无线设备更快切换状态。留意一次性编译与首次访问。"},"imaging":{"label":"医学与计算成像","en":"Imaging","intro":"从扫描数据重建、分割或融合影像。单次实验的误差指标不能直接证明实际场景可用。"},"science":{"label":"科学模拟与时间序列","en":"Science","intro":"从一条光谱到一场风暴，代理模型能把哪些等待留在训练阶段，又需要重新收集哪些数据？"},"compute":{"label":"数值优化与组合搜索","en":"Optimization","intro":"先看结果要求。精确求解、筛出不可行输入和尽量找到最优解，应当用不同的尺度评价。"}},"scopes":{"任务":"整项任务","单步":"单步决策","首响":"首次响应","阶段":"局部阶段","摊销":"批量均摊"},"routes":["复用与预计算","减少搜索与重复计算","压缩表示","少步生成与蒸馏","模型替代与直接预测","并行与内核优化","调度与流水线"],"items":[{"id":"45186","name":"FlashSfM","field":"space","topic":"sfm","route":"减少搜索与重复计算","date":"2026-12-28","task":"从照片训练可渲染的 3D 场景","scope":"任务","ms":950,"timing":"报告值","baseline":"GLOMAP + InstantGS","before_ms":349000,"setup":"RTX 4090，13 场景，热启动，Fastest 档","method":"粗特征投票筛掉无用图对，把几何求解与高斯训练放进同一进程，省下磁盘往返。","caveat":"PSNR 26.86 → 26.87 dB，LPIPS 0.224 → 0.233。首次读新场景会更慢，基线做了穷举匹配。","source":{"type":"预印本","title":"Subsecond Structure from Motion: From Photos to Trained Gaussians in About One Second","url":"https://arxiv.org/abs/2612.45186v1","evidence":"https://arxiv.org/html/2612.45186v1#S4.T4","location":"表 IV、§IV-A"},"note":"对照穷举图对，计时为热启动","resource":"https://github.com/harryzhangzhx/FlashSfM","topic_name":"多视图几何与位姿","heat":127,"after":"950 ms","prior":"349 s"},{"id":"29510","name":"InstantGS","field":"space","topic":"gs","route":"并行与内核优化","date":"2026-12-17","task":"已知相机位姿后拟合完整高斯场景","scope":"任务","ms":600,"timing":"报告值","baseline":"原版 3DGS","before_ms":820000,"setup":"RTX 5090，Mip-NeRF 360 九场景均值，快速档","method":"用训练统计量决定增删哪些高斯，多视角合批光栅化，缩短优化循环。","caveat":"PSNR 27.55 → 27.32 dB。LiteGS 同表为 29.5 s。未含 SfM 和 4 ms 结构张量预计算，高质量档需 2.41 s。","source":{"type":"预印本","title":"InstantGS: Redesigning 3D Gaussian Splatting for Subsecond Training","url":"https://arxiv.org/abs/2612.29510v1","evidence":"https://arxiv.org/html/2612.29510v1#S4.T1","location":"表 1、§4.1"},"resource":"https://github.com/jonggul2/InstantGS","topic_name":"高斯表示与渲染","heat":250,"after":"600 ms","prior":"820 s"},{"id":"spansfm","name":"SpanSfM","field":"space","topic":"sfm","route":"复用与预计算","date":"2026-12-28","task":"重叠照片恢复相机位姿和彩色点云","scope":"任务","ms":1847,"timing":"报告值","baseline":"55 场景未列统一基线","before_ms":null,"setup":"共享 A100，已知内参，55 场景，预热后三次取中位再平均，含解码与同步，未含启动和保存","method":"一次 GPU 平面扫描既给位姿精修提供线索，也保留稠密深度用于后续融合。","caveat":"36/55 场景完整注册。全套中位数 1571 ms，ETH3D 为 962 ms。另测 Mip-NeRF 360 训练划分，GLOMAP 624.81 s → SpanSfM 1.95 s，少注册 11 张。","source":{"type":"代码库","title":"Leng-mx/SpanSfM","url":"https://github.com/Leng-mx/SpanSfM","evidence":"https://github.com/Leng-mx/SpanSfM/blob/8ededd9a184532a3354485581c2ccac3c1fc51c8/benchmarks/results/README.md#latency","location":"逐场景统计与计时"},"note":"跨场景统计","topic_name":"多视图几何与位姿","heat":127,"after":"1.847 s","prior":"—"},{"id":"01299","name":"4K4World","field":"space","topic":"gs","route":"压缩表示","date":"2026-12-01","task":"用少量前向照片构建可合成 4K 新视角的场景","scope":"任务","ms":2160,"timing":"报告值","baseline":"BoundedGS 逐场优化","before_ms":226570,"setup":"DL3DV，4K 档，含预处理、预测与精修，约 20 GB 显存","method":"先把多视角特征放进近密远疏的视锥体素网格，再在固定网格上逐级补入高分辨率细节。","caveat":"新视角 PSNR 22.277 → 23.286 dB。面向前向拍摄场景，多种低分辨率或较低精度的前馈方法更快。","source":{"type":"预印本","title":"4K4World: Photorealistic Feed-Forward 3D Gaussian Splatting at 4K Resolution","url":"https://arxiv.org/abs/2612.01299v1","evidence":"https://arxiv.org/html/2612.01299v1#S4.T2","location":"表 2、表 1"},"resource":"https://weiyixue999.github.io/4K4World.github.io/","topic_name":"高斯表示与渲染","heat":250,"after":"2.16 s","prior":"226.57 s"},{"id":"35478","name":"DMap","field":"space","topic":"sfm","route":"并行与内核优化","date":"2026-12-21","task":"从无序室内外照片估计整组相机位姿","scope":"任务","ms":3900,"timing":"报告值","baseline":"COLMAP + LoMa-G","before_ms":189000,"setup":"单张 RTX 5090，ETH3D 25 场景，逐场均值，标准模式","method":"从三维模型给出的初值出发，联合使用稠密局部匹配和几何优化，修正像素级偏差。","caveat":"1° 相对位姿 AUC 78.36 → 86.97。若只要初值，VGGT-Ω 为 1.5 s，但 AUC 只有 22.97。高分辨率档 8.8 s。","source":{"type":"预印本","title":"DMap: Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction","url":"https://arxiv.org/abs/2612.35478v1","evidence":"https://arxiv.org/html/2612.35478v1#S3.T1","location":"表 1、§4.1"},"resource":"https://github.com/cvg/dmap","topic_name":"多视图几何与位姿","heat":127,"after":"3.9 s","prior":"189 s"},{"id":"29504","name":"FLiTo","field":"space","topic":"3dgen","route":"少步生成与蒸馏","date":"2026-12-17","task":"由单张图片生成一个物体的三维潜表示","scope":"阶段","ms":67.5,"timing":"报告值","baseline":"LiTo 25 步 Heun","before_ms":4999.8,"setup":"B200，Objaverse 50 个物体，单步模型，统计到潜表示","method":"把条件图重建和三维教师的分布匹配结合起来，让单次采样也能保留输入细节。","caveat":"解成 3DGS 另需 80.3 ms，超过潜表示生成本身。换到 M5 Max，潜表示这一步约 2.35 s。","source":{"type":"预印本","title":"FLiTo: Fast High-Fidelity 3D Generation via Image Supervision","url":"https://arxiv.org/abs/2612.29504v1","evidence":"https://arxiv.org/html/2612.29504v1#A5.T4","location":"表 4、附录 D"},"resource":"https://github.com/apple-aiml-research/ml-flito","topic_name":"三维内容生成","heat":64,"after":"67.5 ms","prior":"4.9998 s"},{"id":"45777","name":"SurfInst-GS","field":"space","topic":"gs","route":"减少搜索与重复计算","date":"2026-12-29","task":"从三维高斯地图移除选中物体并填洞","scope":"任务","ms":3000,"timing":"范围","baseline":"既有方法需额外后处理，未列同档时间","before_ms":null,"setup":"实例和地图已准备好，从选中后开始，约 2–3 s，取区间高端","method":"按支撑表面分解空洞，在墙角等多平面相交处裁剪拼缝，再将补全结果写回高斯。","caveat":"报告的洞内透明度覆盖率为 96.57%，不能说明遮挡后的真实纹理恢复了多少。前面的建图与分组另计。","source":{"type":"预印本","title":"SurfInst-GS: Surface-Aligned Contrastive Instance Gaussian Splatting SLAM with Lightweight Semantic Purification and Multi-Plane Editing","url":"https://arxiv.org/abs/2612.45777v1","evidence":"https://arxiv.org/html/2612.45777v1#S3.SS4.p1.1","location":"图 5、算法 3"},"lower_ms":2000,"resource":"https://github.com/zhenzhongcao/SurfInst-GS","topic_name":"高斯表示与渲染","heat":250,"after":"2–3 s","prior":"—"},{"id":"13194","name":"TokenBrush","field":"space","topic":"avatar","route":"模型替代与直接预测","date":"2026-12-08","task":"给已用高斯表示的三维人物换风格","scope":"任务","ms":710,"timing":"报告值","baseline":"SGSST","before_ms":1793000,"setup":"RTX 6000 Ada，单人单风格，输入已是体素对齐高斯","method":"把风格条件作用于人体高斯的特征 token，直接生成风格化表示，免去每次换风格都优化一遍。","caveat":"动漫风 ArtFID 19.43 → 11.67，但跨视角一致性误差 0.074 → 0.081。其他 3DGS 格式还要先转换约 21 s。","source":{"type":"预印本","title":"TokenBrush: Feed-Forward Gaussian Avatar Stylization via Token Modulation","url":"https://arxiv.org/abs/2612.13194v1","evidence":"https://arxiv.org/html/2612.13194v1#S4.T1","location":"表 1、输入转换"},"resource":"https://visionary-laboratory.github.io/TokenBrush","topic_name":"数字人与头像","heat":47,"after":"710 ms","prior":"1793 s"},{"id":"34595","name":"SampleSplat","field":"space","topic":"gs","route":"压缩表示","date":"2026-12-21","task":"用单张图片重建可以换视角的高斯场景","scope":"任务","ms":90.97,"timing":"报告值","baseline":"SHARP","before_ms":3203.08,"setup":"DL3DV，540 × 960 原分辨率，表中未单列推理硬件","method":"根据图像特征和几何决定哪些三维锚点值得分配高斯，把点数预算和像素数分开。","caveat":"PSNR 17.43 → 22.01 dB。只用 64800 个高斯，较强的 UniSHARP 用时 238.89 ms，在 DISTS 上仍占优。","source":{"type":"预印本","title":"SampleSplat: Efficient Feed-Forward 3D Gaussian Splatting via Scene-Aware Spatial Sampling","url":"https://arxiv.org/abs/2612.34595v1","evidence":"https://arxiv.org/html/2612.34595v1#S4.T5","location":"表 5"},"topic_name":"高斯表示与渲染","heat":250,"after":"90.97 ms","prior":"3.20308 s"},{"id":"06233","name":"CADRoom3D","field":"space","topic":"3d","route":"模型替代与直接预测","date":"2026-12-03","task":"由一张室内照片恢复八件家具的 CAD 布局","scope":"阶段","ms":63,"timing":"报告值","baseline":"SUFLECA","before_ms":2500,"setup":"RTX 3090 Ti，每件物体一个假设，已完成分割和输入预处理","method":"整张图只提取一次几何特征，再分头回归平面、物体姿态和形状检索向量。","caveat":"加上 YOLOE 分割为 86 ms。较快的 SPARC 同表用时 267 ms，画面仅有一件物体时 SPARC 更快。","source":{"type":"预印本","title":"CADRoom3D: One Image, Shared Geometry, Structured Rooms","url":"https://arxiv.org/abs/2612.06233v1","evidence":"https://arxiv.org/html/2612.06233v1#S4.T4","location":"表 4、§4.3"},"topic_name":"三维重建与场景理解","heat":315,"after":"63 ms","prior":"2.5 s"},{"id":"40948","name":"SplatWorlds","field":"space","topic":"gs","route":"复用与预计算","date":"2026-12-24","task":"给同一段机器人交互换一个三维环境","scope":"摊销","ms":3200,"timing":"均摊","baseline":"Cosmos 3 生成视频","before_ms":6645600,"setup":"单张 H20，八进程离线重组，关闭 Difix，总耗时按样本数均摊","method":"把背景与物体交互拆开，复用动作和几何，用高斯场景重新渲染。","caveat":"开启修复后每份成本增到 204.6 s。把建场和实机素材采集分摊进去，论文示例为每份 1054.8 s。单次请求延迟未知。","source":{"type":"预印本","title":"SplatWorlds: Scaling Visual Environment Diversity with 3D Gaussian Splatting World Model for Generalizable Robot Manipulation","url":"https://arxiv.org/abs/2612.40948v1","evidence":"https://arxiv.org/html/2612.40948v1#S4.T1","location":"表 1、§4.2"},"note":"不含场景和动作素材制作","resource":"https://vpx-ecnu.github.io/SplatWorlds-web","topic_name":"高斯表示与渲染","heat":250,"after":"均摊 3.2 s","prior":"6645.6 s"},{"id":"01495","name":"PhysMap","field":"space","topic":"slam","route":"模型替代与直接预测","date":"2026-12-01","task":"为在线地图里的物体估计密度和弹性等参数","scope":"阶段","ms":1500,"timing":"报告值","baseline":"PIXIE","before_ms":26000,"setup":"ScanNet，RTX 4090，逐场统计 SLAM 之外的时间","method":"让原本用于识别物体的特征也预测材料属性，已建地图可以直接增加物理信息。","caveat":"ScanNet 材料分类准确率 66.9%，Replica 上额外开销为 0.8 s。这里没有计入建立地图本身的时间。","source":{"type":"预印本","title":"PhysMap: Online Gaussian Splatting Mapping of Physical Parameters for Interactive Scenes","url":"https://arxiv.org/abs/2612.01495v1","evidence":"https://arxiv.org/html/2612.01495v1#S3.T13","location":"补充表 S13、正文表 1"},"resource":"https://github.com/Lab-of-AI-and-Robotics/PhysMap","topic_name":"建图与定位","heat":80,"after":"1.5 s","prior":"26 s"},{"id":"22282","name":"CamTrace","field":"space","topic":"pose","route":"模型替代与直接预测","date":"2026-12-14","task":"把单图生成的三维物体放回原相机坐标系","scope":"阶段","ms":600,"timing":"报告值","baseline":"FoundationPose","before_ms":6400,"setup":"SA-3DAO，每物体中位数，EPYC 9455 单线程对 H200 NVL","method":"从三维生成器交叉注意力中读出体素与像素对应，用几何方法恢复相机，省去渲染再比对。","caveat":"搭配 SAM 3D 时 ADD-S@0.1 从 0.51 升至 0.78。只计定位，不含上游三维生成，双方硬件不同。","source":{"type":"预印本","title":"CamTrace: Emergent Correspondence in Image-to-3D Generators Reveals the Camera Pose","url":"https://arxiv.org/abs/2612.22282v1","evidence":"https://arxiv.org/html/2612.22282v1#S3.T1","location":"表 1、评测协议"},"resource":"https://oscarbreiner.github.io/camtrace/","topic_name":"相机与物体位姿","heat":175,"after":"600 ms","prior":"6.4 s"},{"id":"33552","name":"ZIPP","field":"space","topic":"sfm","route":"减少搜索与重复计算","date":"2026-12-20","task":"为已有三维重建建立精细跨视图对应点","scope":"阶段","ms":11.3,"timing":"报告值","baseline":"RoMa v2，每图","before_ms":3460,"setup":"RTX PRO 6000，ETH3D，每图时间，含特征提取与局部对齐","method":"把初始三维点投影回相邻视图，只在小邻域内搜索特征对应，避开全图匹配。","caveat":"1° 位姿 AUC 87.09 → 87.10。单图数字不含图片解码、初次重建和随后的光束法平差。","source":{"type":"预印本","title":"ZIPP: Fast and Pixel-Precise Refinement of 3D Reconstructions","url":"https://arxiv.org/abs/2612.33552v1","evidence":"https://arxiv.org/html/2612.33552v1#S4.SS2.p2.1","location":"表 1、§4.2"},"resource":"https://xth430.github.io/zipp/","topic_name":"多视图几何与位姿","heat":127,"after":"11.3 ms","prior":"3.46 s"},{"id":"07916","name":"SDFer","field":"space","topic":"3d","route":"模型替代与直接预测","date":"2026-12-04","task":"单图直接恢复可查询的三维有符号距离场","scope":"任务","ms":116,"timing":"报告值","baseline":"TripoSR + TSDF 总耗时","before_ms":3420,"setup":"RTX PRO 6000 Blackwell，FP32，每物体 32768 次距离查询，时间中位数","method":"把图像编码进三平面，直接读出任意位置的带符号距离，绕开先提取网格再测距。","caveat":"115 ms 建表示，约 1 ms 批量查距离，未含磁盘读取。GSO 上 F@0.01 从 0.257 升至 0.550。","source":{"type":"预印本","title":"SDFer: A Feed Forward Signed Distance Function Model","url":"https://arxiv.org/abs/2612.07916v1","evidence":"https://arxiv.org/html/2612.07916v1#S4.SS1.p6.1","location":"§4.1 计时、表 1"},"topic_name":"三维重建与场景理解","heat":315,"after":"116 ms","prior":"3.42 s"},{"id":"32394","name":"LiTE","field":"space","topic":"lidar","route":"少步生成与蒸馏","date":"2026-12-19","task":"从稀疏激光雷达观测补全三维场景","scope":"任务","ms":970,"timing":"报告值","baseline":"LiFlow 教师模型","before_ms":2830,"setup":"单张 H800，四步学生模型","method":"在一次骨干网络前向内模拟多次潜变量更新，保留教师中间轨迹，再按可见性补入局部观测。","caveat":"作者在精修后的各项指标上报告超过教师。此处衡量场景补全，未包含传感器采集和后续决策。","source":{"type":"预印本","title":"Many Steps, One Pass: Latent Trajectory Simulation for Efficient LiDAR Scene Completion","url":"https://arxiv.org/abs/2612.32394v1","evidence":"https://arxiv.org/html/2612.32394v1#A8.p2.1","location":"附录 H、§3.2"},"resource":"https://github.com/Chandery/LiTE-LiDAR-Trajectory-Evolution","topic_name":"激光雷达与场景补全","heat":181,"after":"970 ms","prior":"2.83 s"},{"id":"11304","name":"FM-RAG Fusion","field":"space","topic":"slam","route":"减少搜索与重复计算","date":"2026-12-07","task":"更新一帧开放词表三维语义地图","scope":"单步","ms":272.44,"timing":"报告值","baseline":"FM-Fusion","before_ms":1178.81,"setup":"RTX 5080，HM3D 连续 1124 帧 RGB-D，异步流水周期","method":"替换重型分割器，单次空间哈希查询拿到几何信息，把多视角语义核验移到后台。","caveat":"每帧周期允许前后台重叠。100 个定位问题中完整有依据的回答由 30% 升至 40%，不等于问答本身在 272 ms 内完成。","source":{"type":"预印本","title":"FM-RAG Fusion: Globally Consistent Open-Vocabulary Hierarchical Spatial Memory for Online Robots","url":"https://arxiv.org/abs/2612.11304v1","evidence":"https://arxiv.org/html/2612.11304v1#S7.T8","location":"表 VIII、§VII-A"},"topic_name":"建图与定位","heat":80,"after":"272.44 ms","prior":"1.17881 s"},{"id":"08181","name":"Rigid 3D Alignment","field":"space","topic":"3d","route":"模型替代与直接预测","date":"2026-12-04","task":"预测三维零件装配的刚体变换","scope":"任务","ms":1000,"timing":"上界","baseline":"可微渲染迭代，数分钟","before_ms":null,"setup":"2360 对留出资产，带参考视图，前馈硬件未列","method":"从机器人 VLA 分出平移与旋转预测头，单次前向给出初始装配位姿。","caveat":"准确率 79.36% → 37.55%，旋转误差很大。适合拿来初始化精修。原文仅给出低于一秒的上界。","source":{"type":"预印本","title":"Rigid 3D Object Alignment: Optimization vs. Feed-Forward Prediction","url":"https://arxiv.org/abs/2612.08181v1","evidence":"https://arxiv.org/html/2612.08181v1#S5.p2.1","location":"§5、表 1、摘要"},"resource":"https://github.com/MacPaw/rigid-3d-alignment","topic_name":"三维重建与场景理解","heat":315,"after":"\u003c 1 s","prior":"—"},{"id":"22691","name":"FoldGI","field":"image","topic":"gs","route":"少步生成与蒸馏","date":"2026-12-14","task":"将一张图片拟合成二维高斯集合","scope":"任务","ms":220,"timing":"报告值","baseline":"GaussianImage-RS，1250 次迭代","before_ms":2600,"setup":"RTX 4090，Kodak 24 张 768 × 512 图片，K = 8","method":"前馈网络给出初值，学到的更新器只精修八轮，替代逐图长时间优化。","caveat":"PSNR 35.01 → 35.00 dB，LPIPS 0.056 → 0.033。换到长边 2048 像素的 CLIC，耗时增至 840 ms。","source":{"type":"预印本","title":"FoldGI: Folding Iterative Optimization into Feedforward Prediction and Learned Refinement for Fast 2D Gaussian Image Representation","url":"https://arxiv.org/abs/2612.22691v1","evidence":"https://arxiv.org/html/2612.22691v1#S4.T2","location":"表 2、§4.3"},"topic_name":"高斯表示与渲染","heat":250,"after":"220 ms","prior":"2.6 s"},{"id":"12225","name":"DreamLite2","field":"image","topic":"t2i","route":"少步生成与蒸馏","date":"2026-12-08","task":"在手机本地从文字生成一张 1024 像素方图","scope":"任务","ms":1926,"timing":"报告值","baseline":"同设备未列完整旧模型耗时","before_ms":null,"setup":"iPhone 17 Pro，四步推理，端到端，峰值内存 1791 MiB","method":"用 3.9 亿参数的混合注意力主干兼顾生成和编辑，压缩去噪步数与解码成本。","caveat":"仅四步去噪为 953 ms，加上其余环节接近两秒。单参考图编辑 2.782 s，四张参考图增至 5.333 s。","source":{"type":"预印本","title":"DreamLite2: Efficient On-Device Image Generation and Editing with Hybrid Diffusion Transformer","url":"https://arxiv.org/abs/2612.12225v1","evidence":"https://arxiv.org/html/2612.12225v1#S5.T6","location":"表 6"},"resource":"https://echrao.github.io/DreamLite2/","topic_name":"文生图","heat":292,"after":"1.926 s","prior":"—"},{"id":"12476","name":"RnV","field":"image","topic":"editing","route":"少步生成与蒸馏","date":"2026-12-08","task":"把参考人像的妆容迁移到另一张照片","scope":"任务","ms":630,"timing":"报告值","baseline":"同骨干 ART-Qwen","before_ms":5920,"setup":"A800 80 GB，512×512，单对输入，预热后 10 对均值","method":"训练时分别约束妆容细节和人物身份，让 Qwen-Image 从 40 次网络求值压到一次。","caveat":"妆容相似度 MSim-G 从 7.10 升到 9.28，身份相似度 IDSim-G 从 9.47 降至 9.32。1024² 仍需 2.37 s。","source":{"type":"预印本","title":"Reconstruct and Verify: One-Step Diffusion for High-Fidelity Makeup Transfer","url":"https://arxiv.org/abs/2612.12476v1","evidence":"https://arxiv.org/html/2612.12476v1#S4.T3","location":"表 3、附表 B"},"resource":"https://csbowei.github.io/RnV","topic_name":"图像编辑与上色","heat":111,"after":"630 ms","prior":"5.92 s"},{"id":"17929","name":"One-Step Inversion","field":"image","topic":"editing","route":"少步生成与蒸馏","date":"2026-12-11","task":"把异风格前景融进指定背景","scope":"任务","ms":980,"timing":"报告值","baseline":"AIComposer","before_ms":8280,"setup":"RTX 3090，1024×1024，扩展跨域测试集单图均值","method":"用学习到的一步反演器对齐内容与风格，再交给冻结的 SANA-Sprint 合成。","caveat":"扩展集上 CLIP-T 29.08 → 29.70，但 PSNR 从 29.32 降至 28.51 dB。均值贴近一秒，没有尾延迟保证。","source":{"type":"预印本","title":"Fast Cross-Domain Image Composition via One-Step Inversion","url":"https://arxiv.org/abs/2612.17929v1","evidence":"https://arxiv.org/html/2612.17929v1#S3.T1","location":"表 1、§4.1"},"topic_name":"图像编辑与上色","heat":111,"after":"980 ms","prior":"8.28 s"},{"id":"27478","name":"PixelPrism","field":"image","topic":"t2i","route":"少步生成与蒸馏","date":"2026-12-16","task":"生成一张与低分辨率预览一致的 1K 图像","scope":"任务","ms":1890,"timing":"报告值","baseline":"直接运行 DeCo@1024","before_ms":3910,"setup":"A100，批量 1，G10k，1024 × 1024","method":"主干始终在 512 网格上生成，小分支随每步补充高频细节，预览可直接复用。","caveat":"与预览的一致性从 14.89 提升到 36.99 dB。只在最后七步开分支可降至 1.33 s，局部细节有损失。","source":{"type":"预印本","title":"PixelPrism: Efficient High-Res Pixel Diffusion with High-Fidelity Preview","url":"https://arxiv.org/abs/2612.27478v1","evidence":"https://arxiv.org/html/2612.27478v1#S4.T1","location":"表 1、图 6"},"topic_name":"文生图","heat":292,"after":"1.89 s","prior":"3.91 s"},{"id":"46793","name":"ColorMF","field":"image","topic":"editing","route":"少步生成与蒸馏","date":"2026-12-29","task":"给黑白图片采样一种可能的彩色版本","scope":"摊销","ms":2.5,"timing":"均摊","baseline":"CtrlColor 20 步，批量 8","before_ms":2720,"setup":"RTX 4090，256 × 256，ColorMF-B+D，BF16，批量 64 的每图均摊","method":"把亮度和随机噪声映射到色度，一次前向就能获得一种配色，换噪声还能探索其他答案。","caveat":"两侧批量不同。CLIP 特征距离接近确定性的 DDColor，Inception FID 落后 0.42。单张响应需另测。","source":{"type":"预印本","title":"One Step, Many Colors: Pixel Mean Flows for Diverse Image Colorization","url":"https://arxiv.org/abs/2612.46793v1","evidence":"https://arxiv.org/html/2612.46793v1#A3.T13","location":"表 13、摘要"},"note":"批量 8 与 64 不同","resource":"https://github.com/AdelZakirov/ColorMF","topic_name":"图像编辑与上色","heat":111,"after":"均摊 2.5 ms","prior":"2.72 s"},{"id":"05695","name":"ML-2DGS","field":"image","topic":"gs","route":"少步生成与蒸馏","date":"2026-12-03","task":"给新图像拟合五万个二维高斯","scope":"任务","ms":73.7,"timing":"报告值","baseline":"Fast-2DGS 微调与渲染","before_ms":1001.4,"setup":"RTX 4090，Image-GS 全部 44 张 512×512 图，8 轮","method":"内容感知初始化后，用共享网络读取每轮渲染的梯度，直接预测高斯参数更新。","caveat":"PSNR 35.396 → 34.639 dB，LPIPS-A 0.0250 → 0.0206。对照未计先验网络。50 轮扩展版为 895.1 ms。","source":{"type":"预印本","title":"ML-2DGS: Real-Time 2D Gaussian Image Fitting for Individual Targets via Learned Gradient Dynamics","url":"https://arxiv.org/abs/2612.05695v1","evidence":"https://arxiv.org/html/2612.05695v1#S5.T3","location":"表 III"},"topic_name":"高斯表示与渲染","heat":250,"after":"73.7 ms","prior":"1.0014 s"},{"id":"03592","name":"GaussLM","field":"image","topic":"gs","route":"少步生成与蒸馏","date":"2026-12-02","task":"把单张图拟合为三万个二维高斯","scope":"任务","ms":17,"timing":"报告值","baseline":"Fast 2DGS 的计时预算","before_ms":1000,"setup":"RTX 4090，Kodak 512×512 裁剪，5 步实测 16–17 ms","method":"为每个高斯计算曲率，学习阻尼和步长，优先修正误差大的区域。","caveat":"Kodak PSNR 37.47 dB，对照给 1 s 预算得 33.79 dB。新法含初始化和渲染，基线预算不含，不能直接算等质倍数。","source":{"type":"预印本","title":"GaussLM: Real-Time 2D Gaussian Image Fitting by Learned Levenberg-Marquardt Steps on Exact Per-Gaussian Curvature","url":"https://arxiv.org/abs/2612.03592v1","evidence":"https://arxiv.org/html/2612.03592v1#S5.T2","location":"表 II"},"note":"对照为优化时间预算","topic_name":"高斯表示与渲染","heat":250,"after":"17 ms","prior":"预算 1 s"},{"id":"41284","name":"AXEL","field":"video","topic":"videogen","route":"少步生成与蒸馏","date":"2026-12-24","task":"生成一段 81 帧的 448p 视频","scope":"任务","ms":720,"timing":"报告值","baseline":"三步 DMD","before_ms":2010,"setup":"单张 H800，Wan 2.1 1.3B，448 × 832，三步","method":"把全视频注意力拆到宽、高、时间三个轴，另一分支补上全局关联，兼顾成本和远距离运动。","caveat":"VBench 82.59 → 82.98。未蒸馏的百步模型用时 66.2 s，换成 14B 骨干后三步也需 4.98 s。","source":{"type":"预印本","title":"AXEL: Axial Attention with Centered Linear Compensation for Efficient Video Diffusion","url":"https://arxiv.org/abs/2612.41284v1","evidence":"https://arxiv.org/html/2612.41284v1#S3.T1","location":"表 1、§4.2"},"topic_name":"视频合成","heat":420,"after":"720 ms","prior":"2.01 s"},{"id":"08979","name":"TeleServe","field":"video","topic":"world","route":"调度与流水线","date":"2026-12-05","task":"在共享视频世界模型中看见刚刚按键的反馈","scope":"单步","ms":1051,"timing":"报告值","baseline":"TurboServe","before_ms":5740,"setup":"4 × H100，24 个会话，真实交互轨迹，12 fps 有序播放，动作到可见画面 p50","method":"限制超前生成的缓冲量，分开去噪和缓存写入，在采样步边界优先调度刚发生的操作。","caveat":"p95 从 73.052 s 降到 1.648 s。单看生成完成只要 458 ms，中间差值正是播放顺序带来的等待。","source":{"type":"预印本","title":"TeleServe: Serving Interactive Action-Conditioned World Models for Fast Visual Responses","url":"https://arxiv.org/abs/2612.08979v1","evidence":"https://arxiv.org/html/2612.08979v1#S5.T1","location":"表 1，realistic"},"note":"有序播放的中位数","topic_name":"世界模型","heat":777,"after":"1.051 s","prior":"5.74 s"},{"id":"44427","name":"SABER","field":"video","topic":"animation","route":"减少搜索与重复计算","date":"2026-12-28","task":"让一帧像素画按文字描述生成动作序列","scope":"任务","ms":1170,"timing":"报告值","baseline":"PixelLab v2 云端，30–60 秒","before_ms":30000,"setup":"单张 RTX 3090，8B 量化版，44 段动画，批量 1，三次中位数，基线取区间下端","method":"先由视觉语言模型写出大块移动的程序，再按离散调色板细修像素和透明边缘。","caveat":"量化后动画评分 50.92 → 50.03。远程 API 与本机口径不同。较小的 2B 版可到 510 ms。","source":{"type":"预印本","title":"SABER: Hierarchical Macro-to-Micro 2D Sprite Animation via Programmatic Block Editing and Palette-Aligned Pixel Refinement","url":"https://arxiv.org/abs/2612.44427v1","evidence":"https://arxiv.org/html/2612.44427v1#S7.p3.1","location":"表 3、§7、导言脚注 5"},"note":"远程 API 区间与本地对比","topic_name":"角色动画与运动生成","heat":29,"after":"1.17 s","prior":"30–60 s"},{"id":"12697","name":"Loxi-Edit","field":"video","topic":"videoedit","route":"调度与流水线","date":"2026-12-08","task":"直播中把演员替换成参考图里的角色","scope":"单步","ms":397,"timing":"报告值","baseline":"离线整段编辑，未给同口径时延","before_ms":null,"setup":"4 × RTX PRO 6000，480 × 832，24 fps 输入，稳态平均帧延迟","method":"只关注对齐的驱动帧及短历史，四步去噪分两级并行，单独安排编解码。","caveat":"四帧成组，缓冲约 125 ms，处理约 272 ms。即使产能达到 41 fps，观众等待仍接近 0.4 秒。","source":{"type":"预印本","title":"Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams","url":"https://arxiv.org/abs/2612.12697v1","evidence":"https://arxiv.org/html/2612.12697v1#S4.F6","location":"图 6、表 9"},"resource":"https://github.com/Soul-AILab/Loxi-Edit","topic_name":"视频编辑","heat":41,"after":"397 ms","prior":"—"},{"id":"43772","name":"Relay Forcing","field":"video","topic":"world","route":"少步生成与蒸馏","date":"2026-12-27","task":"在流式世界模型里让新控制信号影响下一段画面","scope":"单步","ms":440,"timing":"报告值","baseline":"ReWorld-5B","before_ms":1360,"setup":"单张 H200，Wan2.2-TI2V-5B，960 × 544，15 s 测试，生成并解码一个块","method":"先训练接近流式部署方式的教师，再蒸馏采样步数，把长视频转成连续小块。","caveat":"440 ms 是控制生效的最短等待。持续生成速度为 27.3 fps，换到 22B 骨干时块延迟增至 950 ms。","source":{"type":"预印本","title":"Relay Forcing: Real-Time Streaming Video Generation at 1.58 NFE","url":"https://arxiv.org/abs/2612.43772v1","evidence":"https://arxiv.org/html/2612.43772v1#S4.T1","location":"表 1"},"resource":"https://github.com/mvp-ai-lab/Relay-Forcing","topic_name":"世界模型","heat":777,"after":"440 ms","prior":"1.36 s"},{"id":"11071","name":"LynnReal Omni-Flash","field":"video","topic":"videogen","route":"少步生成与蒸馏","date":"2026-12-07","task":"生成并解码一段 540p 的 22 帧视频","scope":"任务","ms":479,"timing":"报告值","baseline":"同系列 Standard","before_ms":959,"setup":"单张 H100，热启动，匹配画布与帧数","method":"把去噪蒸馏到三次前向，搭配轻量 VAE 缩短最后的解码。","caveat":"显存 53.9 → 46.4 GiB。同表 768p 五秒视频仍需 7.661 s，不能把短片时间套到长视频。","source":{"type":"预印本","title":"LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction","url":"https://arxiv.org/abs/2612.11071v1","evidence":"https://arxiv.org/html/2612.11071v1#A2.T13","location":"附录 B 表 13"},"resource":"https://github.com/LynnReal-AI/LynnReal","topic_name":"视频合成","heat":420,"after":"479 ms","prior":"959 ms"},{"id":"39090","name":"StreamRender-H3","field":"video","topic":"videogen","route":"压缩表示","date":"2026-12-23","task":"将游戏引擎的语义流重绘成连续驾驶画面","scope":"阶段","ms":217.96,"timing":"报告值","baseline":"原生 PyTorch","before_ms":799.66,"setup":"8 × GB200，流式步内两次 DiT 去噪，Sol-Engine","method":"按序列切分注意力计算，复用 KV 缓冲区与元数据，针对固定输入形状优化内核。","caveat":"这是两步去噪的时间，未计显示端排队。当前部署依赖八卡，移到普通游戏显卡仍有距离。","source":{"type":"预印本","title":"StreamRender-H3: Interactive Coding Worlds with Real-time Streaming Diffusion Render","url":"https://arxiv.org/abs/2612.39090v1","evidence":"https://arxiv.org/html/2612.39090v1#S6.p1.1","location":"§6、图 13"},"resource":"https://github.com/NVlabs/Sana/tree/sol-engine/models/streamrender_h3","topic_name":"视频合成","heat":420,"after":"217.96 ms","prior":"799.66 ms"},{"id":"08177","name":"ClipFactor","field":"video","topic":"video","route":"压缩表示","date":"2026-12-04","task":"解码极低码率的 1080p 视频","scope":"摊销","ms":98,"timing":"均摊","baseline":"YODA","before_ms":534,"setup":"单张 RTX PRO 6000，每 16 帧成组，按帧平均解码时间","method":"把一组帧共享的外观存在中间帧，仅为变化部分编码紧凑的三维时空特征。","caveat":"同表 GVC1D 解码为 195 ms。依赖组内参考帧，不能按 98 ms 估算直播首帧延迟。","source":{"type":"预印本","title":"ClipFactor: Generative Video Compression with Shared Appearance and Compact Motion Latents","url":"https://arxiv.org/abs/2612.08177v1","evidence":"https://arxiv.org/html/2612.08177v1#S4.T4","location":"表 4"},"note":"按组均摊","topic_name":"视频编码与传输","heat":49,"after":"均摊 98 ms","prior":"534 ms"},{"id":"10559","name":"LinearEWM","field":"video","topic":"world","route":"少步生成与蒸馏","date":"2026-12-07","task":"根据机器人动作生成 40 帧未来画面","scope":"任务","ms":1000,"timing":"约数","baseline":"全注意力世界模型，未列同档对照","before_ms":null,"setup":"单张 RTX 4090，480p，四步蒸馏，作者取约数","method":"用线性时间的状态更新处理长历史，保留跨视图的信息交换，最后把生成压到四步。","caveat":"约一秒覆盖这段短片。真实机器人任务的长时滚动仍按几十秒计，不能简单按帧数外推。","source":{"type":"预印本","title":"LinearEWM: Linear-Time Action-Conditioned Embodied World Model as Robot Simulator","url":"https://arxiv.org/abs/2612.10559v1","evidence":"https://arxiv.org/html/2612.10559v1#S1.p3.1","location":"§1、图 3、§4.4"},"topic_name":"世界模型","heat":777,"after":"≈ 1 s","prior":"—"},{"id":"39435","name":"KU²OCR","field":"vision","topic":"ocr","route":"模型替代与直接预测","date":"2026-12-22","task":"将一整页日本古籍草书转成可搜索文字","scope":"任务","ms":722.08,"timing":"报告值","baseline":"Honkoku-OCR","before_ms":42947.06,"setup":"i5-11600K，NDL 测试集，五次测量平均，微调版","method":"用行标注和字符标注联合训练识别器，再按文字块的几何排列推断古籍阅读顺序。","caveat":"字符错误率 52.37% → 46.69%，仍然很高。轻量 NDLkotenOCR 也只需 971.52 ms，且 LCS-F1 更高。","source":{"type":"预印本","title":"KU²OCR: Efficient OCR for Japanese Historical Books","url":"https://arxiv.org/abs/2612.39435v1","evidence":"https://arxiv.org/pdf/2612.39435v1#page=19","location":"PDF 第 19 页表 8"},"resource":"https://ruiyangju.github.io/KU2OCR","topic_name":"文字与公式识别","heat":91,"after":"722.08 ms","prior":"42.94706 s"},{"id":"46762","name":"FasterOmni","field":"vision","topic":"videoqa","route":"复用与预计算","date":"2026-12-29","task":"对刚看过的视频再问一个问题","scope":"任务","ms":1010,"timing":"报告值","baseline":"Qwen2.5-Omni-7B 32 帧","before_ms":5720,"setup":"556 个各有两个问题的视频，RTX 5090，后续轮平均延迟","method":"优先读取关键帧，提前准备输入，并在多轮间缓存编码器输出，避免重复解码整段视频。","caveat":"首次提问没有同等缓存收益。关闭复用、预取和缓存后，完整测试中的加速只剩 1.52 倍。","source":{"type":"预印本","title":"FasterOmni: Training-Free Codec-Aware and Pipeline-Accelerated Inference for Omnimodal Video Reasoning","url":"https://arxiv.org/abs/2612.46762v1","evidence":"https://arxiv.org/html/2612.46762v1#S5.F6","location":"图 6"},"resource":"https://github.com/holEeast979/FasterOmni","topic_name":"视频理解与问答","heat":166,"after":"1.01 s","prior":"5.72 s"},{"id":"17232","name":"EfficientStream","field":"vision","topic":"videoqa","route":"减少搜索与重复计算","date":"2026-12-10","task":"对正在播放的视频提问并读完回答","scope":"任务","ms":850,"timing":"报告值","baseline":"Qwen3.5-0.8B","before_ms":1910,"setup":"AMD MI210，0.8B 版本，从收到问题到生成结束","method":"分块写入视觉记忆，复用上下文，按需找回被逐出的键值，避免重建整段视频。","caveat":"感知与记忆组均分 53.8 → 61.1。4B 版本需 1.64 s。手机上的 120 ms 是首 token，计时终点不同。","source":{"type":"预印本","title":"EfficientStream: Towards Real-Time Streaming Video Understanding on Mobile Devices","url":"https://arxiv.org/abs/2612.17232v1","evidence":"https://arxiv.org/html/2612.17232v1#S3.T2","location":"表 2、摘要"},"topic_name":"视频理解与问答","heat":166,"after":"850 ms","prior":"1.91 s"},{"id":"32425","name":"screen2tex","field":"vision","topic":"ocr","route":"模型替代与直接预测","date":"2026-12-14","task":"把截取的印刷公式识别为 LaTeX","scope":"任务","ms":458,"timing":"报告值","baseline":"TexTeller 3.0 ONNX，p95","before_ms":4311,"setup":"Threadripper PRO 7975WX 固定四核，240 道印刷题，学生模型测三次，p95","method":"紧裁前景，蒸馏出可在 CPU 运行的 INT8 模型，困难样本才考虑转给大模型。","caveat":"学生端计入 KaTeX 检查，基线未计。超过 150 token 的公式 p99 达 2.766 s，升级到教师模型另算。","source":{"type":"预印本","title":"Small First, Large on Demand: Real-Time Formula Recognition with a Multimodal LLM Cascade","url":"https://arxiv.org/abs/2612.32425v1","evidence":"https://arxiv.org/html/2612.32425v1#S7.T10","location":"表 10"},"note":"验证流程和重复次数不同","resource":"https://huggingface.co/wei2hu0/screen2tex-student-104m","topic_name":"文字与公式识别","heat":91,"after":"458 ms","prior":"4.311 s"},{"id":"05871","name":"GenesisPi","field":"vision","topic":"ground","route":"模型替代与直接预测","date":"2026-12-03","task":"生成空间定位坐标与回答","scope":"阶段","ms":110,"timing":"报告值","baseline":"自回归坐标解码","before_ms":320,"setup":"L20X，4B 模型，BF16，单样本，从首个 token 到回答结束","method":"让同一几何元素的坐标彼此可见，一批预测全部分量，省去串行生成。","caveat":"ScanRefer 在 IoU 0.25 下的准确率 38.4 → 42.8。未计视觉编码和前缀预填充。","source":{"type":"预印本","title":"GenesisPi: Bidirectional Attention and Multi-Teacher Distillation for Embodied Spatial Reasoning","url":"https://arxiv.org/abs/2612.05871v1","evidence":"https://arxiv.org/html/2612.05871v1#S4.T4","location":"表 4a、附录 E.2"},"topic_name":"视觉与空间定位","heat":116,"after":"110 ms","prior":"320 ms"},{"id":"09967","name":"Crescent Moon","field":"vision","topic":"det","route":"模型替代与直接预测","date":"2026-12-06","task":"单张照片里同时检出 80 类物体","scope":"任务","ms":90,"timing":"报告值","baseline":"Moondream 3.1","before_ms":204,"setup":"单张 L40S，COCO，非切片模式","method":"在冻结的视觉 token 后追加 48 组空槽，一次前向同时填入各目标的框和类别。","caveat":"IoU 0.5 下 F1 从 0.684 升至 0.696。对照拿到了真值类别提示，专用 YOLO11x 仍只需 18 ms。","source":{"type":"预印本","title":"Crescent Moon: One-Pass Object Detection from a Small Vision-Language Model","url":"https://arxiv.org/abs/2612.09967v1","evidence":"https://arxiv.org/html/2612.09967v1#S2.T1","location":"表 1、图 2"},"resource":"https://github.com/koogle/crescent-moon","topic_name":"目标检测","heat":160,"after":"90 ms","prior":"204 ms"},{"id":"06804","name":"Crop-window Assigner","field":"vision","topic":"seg","route":"减少搜索与重复计算","date":"2026-12-04","task":"训练 YOLO 实例分割时批量分配掩码标签","scope":"阶段","ms":7,"timing":"报告值","baseline":"原始掩码分配器","before_ms":88.7,"setup":"RTX 5080，640 px，批量 8，AMP，合成 tiny 负载","method":"把候选掩码的计算限制在裁剪窗口，避免反复处理整张图。","caveat":"计时前逐位校验结果，峰值增量 2437 → 521 MiB。大目标负载收益小，未计完整训练步。","source":{"type":"预印本","title":"Faster Mask-Aware Label Assignment for YOLO Instance Segmentation without Changing a Single Bit","url":"https://arxiv.org/abs/2612.06804v1","evidence":"https://arxiv.org/html/2612.06804v1#S4.T4","location":"表 4"},"resource":"https://github.com/darkstar1227/bit-exact-mask-assigner","topic_name":"图像分割","heat":197,"after":"7 ms","prior":"88.7 ms"},{"id":"10300","name":"FALD-Stereo","field":"vision","topic":"depth","route":"压缩表示","date":"2026-12-07","task":"从一对双目图像求视差图","scope":"任务","ms":19,"timing":"报告值","baseline":"BANet-2D","before_ms":22,"setup":"RTX 3090，KITTI 分辨率，单对推理","method":"高通掩码把细节和上下文分开处理，蒸馏时只在教师达成一致处传递监督。","caveat":"KITTI 2015 D1-all 错误率 1.83% → 1.72%。加强版为 1.64%，耗时增至 23 ms。","source":{"type":"预印本","title":"FALD-Stereo: Frequency-Aware Low-Rank Distillation for Efficient Stereo Matching","url":"https://arxiv.org/abs/2612.10300v1","evidence":"https://arxiv.org/html/2612.10300v1#Sx3.T1","location":"表 1、补表 S1"},"topic_name":"深度与立体匹配","heat":70,"after":"19 ms","prior":"22 ms"},{"id":"08348","name":"RoomActor","field":"motion","topic":"motion","route":"压缩表示","date":"2026-12-04","task":"从室内 RGB-D 图和一句话生成人体动作","scope":"任务","ms":120,"timing":"报告值","baseline":"LINGO 单视图","before_ms":2200,"setup":"RTX PRO 5000，HUMANISE 测试场景，每条动作","method":"把场景压成高度图，让网络先定位目标区域，再生成以米为单位的运动。训练素材来自经过核验的合成视频。","caveat":"同表单视图成功率 50.9% → 74.4%。主设置使用扫描深度，单靠 RGB 估深时论文另报约 68%。","source":{"type":"预印本","title":"RoomActor: Metric Human Motion from a Single Photograph and a Sentence","url":"https://arxiv.org/abs/2612.08348v1","evidence":"https://arxiv.org/html/2612.08348v1#S3.T2","location":"表 2、摘要"},"resource":"https://jingong-chen.github.io/RoomActor/","topic_name":"人体运动生成","heat":163,"after":"120 ms","prior":"2.2 s"},{"id":"20783","name":"PocketTAKE","field":"motion","topic":"motion","route":"减少搜索与重复计算","date":"2026-12-13","task":"从已有条件生成五秒全身关节运动","scope":"任务","ms":336.5,"timing":"报告值","baseline":"同一生成器 DDIM64","before_ms":1333,"setup":"RTX 3060，固定权重，20 次热运行中位数，DDIM16","method":"复用四帧一组的身体表示，把采样网格从 64 步缩到 16 步。","caveat":"三维滑脚率 6.82% → 7.01%，8 步升到 19.72%。另测从新文本到关节输出，含编码时 P50 为 471 ms。","source":{"type":"预印本","title":"PocketTAKE: Directing Whole-Body Motion in the Palm of Your Hand","url":"https://arxiv.org/abs/2612.20783v1","evidence":"https://arxiv.org/html/2612.20783v1#S6.T7","location":"表 7、表 3"},"resource":"https://github.com/ColddFlame/pockettakes","topic_name":"人体运动生成","heat":163,"after":"336.5 ms","prior":"1.333 s"},{"id":"12390","name":"FastScoreHMR","field":"motion","topic":"body","route":"减少搜索与重复计算","date":"2026-12-08","task":"精修已预测的单帧三维人体网格","scope":"阶段","ms":2.5,"timing":"报告值","baseline":"ScoreHMR","before_ms":50,"setup":"3DPW，HMR 2.0 初值，只计附加优化，计时设备未列","method":"用短步扩散近似多轮分数引导修正，保留已有姿态估计器。","caveat":"PA-MPJPE 从 51.1 增到 51.4 mm。HMR 2.0 本身约 25 ms，同表传统 SMPLify 额外约一分钟。","source":{"type":"预印本","title":"Efficient 3D Human Mesh Recovery via Shortcut Score-Guided Diffusion","url":"https://arxiv.org/abs/2612.12390v1","evidence":"https://arxiv.org/html/2612.12390v1#S4.T3","location":"表 3"},"topic_name":"人体姿态与网格恢复","heat":33,"after":"2.5 ms","prior":"50 ms"},{"id":"weng","name":"翁家翌 · Heuristic Learning","field":"robot","topic":"dex","route":"复用与预计算","date":"2026-12-24","task":"笔粗 10% 后重算灵巧手的握法","scope":"任务","ms":1300,"timing":"报告值","baseline":"原握法直接迁移，未列重训时间","before_ms":null,"setup":"仿真。读入旧笔 8 s 轨迹，计算关节角并写回代码，未列计时设备","method":"把已解决的转笔动作固化为 365 字节的循环程序，换直径时只改握姿，省掉在新笔上反复试投。","caveat":"同一批 1024 次粗笔投放成功率从 84.9% 升至 90.1%。1.3 s 不含首次搜索策略、采集轨迹或 60 s 评测。","source":{"type":"博客","title":"Beating Neural Nets with Code · Jiayi Weng","url":"https://trinkle23897.github.io/beating-neural-nets/","evidence":"https://trinkle23897.github.io/beating-neural-nets/#zh-appendix-unitree","location":"12 月 28 日增补、附录 A.4"},"note":"未报告从头搜索时间","updated":"2026-12-28","resource":"https://github.com/Trinkle23897/beating-neural-nets/tree/bbf62bc062c414a93d293769867ca0a9adfae2ae/unitree","topic_name":"灵巧操作","heat":131,"after":"1.3 s","prior":"—"},{"id":"18627","name":"Lento 1.0","field":"robot","topic":"rua","route":"模型替代与直接预测","date":"2026-12-11","task":"根据桌面观测生成下一条可执行指令","scope":"单步","ms":890,"timing":"报告值","baseline":"Base Qwen","before_ms":2530,"setup":"Franka 实机，8 × H100 云端，40 次试验，观测到达至动作包就绪","method":"把场景压成紧凑的语义表示，让模型用短 Python 片段调用机器人已有的操作。","caveat":"成功率 30% → 82.5%。计时剔除首次预热和网络上传，完整回合仍需 70.8 s。","source":{"type":"预印本","title":"Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces","url":"https://arxiv.org/abs/2612.18627v1","evidence":"https://arxiv.org/html/2612.18627v1#S3.T3","location":"表 3、附录 14.1"},"resource":"https://lento-1.github.io","topic_name":"机器人智能体与操作","heat":711,"after":"890 ms","prior":"2.53 s"},{"id":"08581","name":"EdgeWAM","field":"robot","topic":"world","route":"少步生成与蒸馏","date":"2026-12-05","task":"在边缘设备上生成一段双臂动作","scope":"单步","ms":122,"timing":"报告值","baseline":"π₀.₅","before_ms":1044.4,"setup":"Jetson Orin NX 16 GB，实机三类操作，预热 10 次后测 200 次","method":"保留视频骨干的浅层表示，分组读出特征，再用考虑运动学的一步解码器替代迭代去噪。","caveat":"内存 8.1 → 6.0 GB，三项实机平均成功率 76.7% → 71.7%。速度提升伴随抓放任务退步。","source":{"type":"预印本","title":"EdgeWAM: An Efficient One-Step World Action Model for Low-Cost Edge Device Manipulation","url":"https://arxiv.org/abs/2612.08581v1","evidence":"https://arxiv.org/html/2612.08581v1#S4.T4","location":"表 4、附录表 A9"},"topic_name":"世界模型","heat":777,"after":"122 ms","prior":"1.0444 s"},{"id":"29141","name":"Spec-WAM","field":"robot","topic":"world","route":"调度与流水线","date":"2026-12-17","task":"收到新观测后尽快给出机器人动作","scope":"单步","ms":146.68,"timing":"报告值","baseline":"Next Forcing 原生推理","before_ms":5009.5,"setup":"RoboTwin 2.0，基线一张 H100，新配置两张 H100，未编译，平均时间","method":"提前生成候选未来视频与动作，观测到达后验证，失败时才重算。","caveat":"平均成功率 93.46% → 93.23%。对齐四步视频、批处理动作解算和单卡后，表 5 的差距缩小为 328.08 → 157.85 ms。","source":{"type":"预印本","title":"Spec-WAM: Efficient World-Action Models with Feedback-Grounded Speculative Inference","url":"https://arxiv.org/abs/2612.29141v1","evidence":"https://arxiv.org/html/2612.29141v1#S4.T2","location":"表 2、表 5、§5.1"},"note":"单卡与双卡对比","topic_name":"世界模型","heat":777,"after":"146.68 ms","prior":"5.0095 s"},{"id":"17172","name":"PyRUA-Coder 1.0","field":"robot","topic":"rua","route":"调度与流水线","date":"2026-12-10","task":"用一轮 Python 代码安排多条机械臂指令","scope":"单步","ms":910,"timing":"报告值","baseline":"PEAR，RTX 5090，引用值","before_ms":12900,"setup":"LIBERO，48 GB RTX 4090，与分割和立体深度共用显卡","method":"将自然语言推理改写成短程序，用机器人代码训练多 token 预测头，再成块验收草稿。","caveat":"每轮平均输出从 2850 减到 154 个 token。硬件不同，生成一轮代码后，实体机械臂还要执行。","source":{"type":"预印本","title":"PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent","url":"https://arxiv.org/abs/2612.17172v1","evidence":"https://arxiv.org/html/2612.17172v1#S5.SS1.p3.1","location":"图 8、§5.1"},"note":"跨设备引用","resource":"https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder","topic_name":"机器人智能体与操作","heat":711,"after":"910 ms","prior":"12.9 s"},{"id":"42731","name":"ReFlex","field":"robot","topic":"rua","route":"模型替代与直接预测","date":"2026-12-26","task":"判断机器人是否正在失败，需要接管","scope":"单步","ms":180,"timing":"报告值","baseline":"去除网络开销的 VLM 监视器","before_ms":2400,"setup":"RTX 5090，LIBERO-Object，60 回合各测三次，匹配误报数","method":"从既有失败示例学习风险监视器，使用少量演示校准，触发后再按当前物体位置调整恢复动作。","caveat":"两者都误报 3/20，识别失败从 25/40 升到 27/40。实际发现失败仍平均滞后 1.4 s。","source":{"type":"预印本","title":"ReFlex: Real-Time Failure Monitoring and Pose-Adaptive Recovery Across Tasks","url":"https://arxiv.org/abs/2612.42731v1","evidence":"https://arxiv.org/html/2612.42731v1#S3.T2","location":"表 II、§III-B"},"topic_name":"机器人智能体与操作","heat":711,"after":"180 ms","prior":"2.4 s"},{"id":"03534","name":"LongContextVLA","field":"robot","topic":"vla","route":"复用与预计算","date":"2026-12-02","task":"带百万视觉 token 的机器人决策","scope":"单步","ms":824,"timing":"报告值","baseline":"全量重算历史","before_ms":370600,"setup":"单张 H100，约 1.39 万张历史图像，缓存已有前缀","method":"保留视觉历史和模型状态，新观测只做增量更新，推理与动作分组并行解码。","caveat":"单次决策计时不含首次填满缓存。另测两类真机记忆任务平均成功率 74.4%，未证明百万 token 都被有效利用。","source":{"type":"预印本","title":"LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning","url":"https://arxiv.org/abs/2612.03534v1","evidence":"https://arxiv.org/html/2612.03534v1#S5.SS0.SSS0.Px2.p1.1","location":"§5 Q2、图 6"},"resource":"https://jwbkim.github.io/longcontextvla/","topic_name":"视觉语言动作模型","heat":505,"after":"824 ms","prior":"370.6 s"},{"id":"36925","name":"CoRe-WAM","field":"robot","topic":"world","route":"少步生成与蒸馏","date":"2026-12-22","task":"同时预测下一段视频和机械臂动作","scope":"单步","ms":281.38,"timing":"报告值","baseline":"LingBot-VA 教师模型","before_ms":5443.7,"setup":"NVIDIA PRO 6000，RoboTwin 2.0，循环阶段每块均值，排除初始化","method":"在训练中让视频与动作分支的条件对齐，让动作只求值一次也能使用预测的视觉信息。","caveat":"视频与动作分别用 143.81 和 137.58 ms。表 1 的单步档成功率 83.39%，低于教师报告的 91.25%。","source":{"type":"预印本","title":"CoRe-WAM: Condition-Aligned Distillation and Recurrent Action Refinement for Efficient World-Action Models","url":"https://arxiv.org/abs/2612.36925v1","evidence":"https://arxiv.org/html/2612.36925v1#S4.T4","location":"表 4、表 1"},"resource":"https://github.com/feiyangfu/CoRe-WAM","topic_name":"世界模型","heat":777,"after":"281.38 ms","prior":"5.4437 s"},{"id":"36461","name":"FlashRobo","field":"robot","topic":"rua","route":"减少搜索与重复计算","date":"2026-12-22","task":"保留推理过程，缩短机器人策略每轮思考时间","scope":"阶段","ms":1300,"timing":"推算","baseline":"PEAR-27B 已部署版本","before_ms":4300,"setup":"LIBERO，27B，15k 上下文，按实测吞吐与平均输出长度估算","method":"先把推理缩短，再训练能多接受几个 token 的草稿模型，最后融合解码内核。","caveat":"1.3 s 由分项测量合成。常见的 18.2 s 基线是未经加速的自回归版本，不含机器人的动作时间。","source":{"type":"预印本","title":"FlashRobo: Your VLM is a Robot Policy via Real-Time Reasoning","url":"https://arxiv.org/abs/2612.36461v1","evidence":"https://arxiv.org/html/2612.36461v1#S4.SS0.SSS0.Px1.p1.1","location":"图 6、§4"},"note":"按分项测量估计","resource":"https://github.com/xiyuanyang45/FlashRobo","topic_name":"机器人智能体与操作","heat":711,"after":"推算 1.3 s","prior":"4.3 s"},{"id":"17132","name":"WM4VLA","field":"robot","topic":"world","route":"减少搜索与重复计算","date":"2026-12-10","task":"预演机械臂稍后会看到的画面","scope":"阶段","ms":31.3,"timing":"报告值","baseline":"基础世界模型","before_ms":4178.7,"setup":"RTX 4090，机器人策略前的视觉预测模块","method":"用 DMD2 蒸馏到一步去噪，改用轻量 VAE，只解码决策需要的未来帧。","caveat":"相对真实未来帧的 PSNR 34.43 → 37.33 dB。传送带抓取另测成功率 62%，完成任务平均 18.04 s。","source":{"type":"预印本","title":"Real-Time VLAs with World Model Foresight","url":"https://arxiv.org/abs/2612.17132v1","evidence":"https://arxiv.org/html/2612.17132v1#S5.T4","location":"表 4、表 3"},"topic_name":"世界模型","heat":777,"after":"31.3 ms","prior":"4.1787 s"},{"id":"22941","name":"SPAR-9B","field":"robot","topic":"vla","route":"并行与内核优化","date":"2026-12-14","task":"从多相机观测输出一步机器人动作","scope":"单步","ms":148.7,"timing":"报告值","baseline":"双卡 BF16 HTTP 服务","before_ms":1822.9,"setup":"单张 RTX 5090D，批量 1，关闭思维链，三个任务套件汇总","method":"缓存公共前缀，推测解码动作后缀，保护递归状态精度并将算子融合到常驻内核。","caveat":"三套件均值与双相机 LIBERO 的 92 ms 不同。实际闭环审计中该量化档成功率 97.8%，缓存 BF16 为 98.7%。","source":{"type":"预印本","title":"Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment","url":"https://arxiv.org/abs/2612.22941v1","evidence":"https://arxiv.org/html/2612.22941v1#S5.T10","location":"表 10、图 14"},"note":"基线使用两张卡","resource":"https://github.com/manyuan97/spar","topic_name":"视觉语言动作模型","heat":505,"after":"148.7 ms","prior":"1.8229 s"},{"id":"13120","name":"vla-hip","field":"robot","topic":"vla","route":"并行与内核优化","date":"2026-12-08","task":"用一块集成显卡运行 π₀.₅ 策略","scope":"单步","ms":129.4,"timing":"报告值","baseline":"vla.cpp 的 16 线程 CPU 路径","before_ms":1586,"setup":"Ryzen AI Max+ 395，Radeon 8060S，BF16，双视角 50 个动作","method":"把策略算子融合进专用 HIP 内核，逐模型对照独立 CPU 实现检查数值。","caveat":"LIBERO 四套任务平均成功率 71.9% → 72.8%。同芯片 GPU 上 PyTorch 对照为 442 ms。","source":{"type":"预印本","title":"vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics","url":"https://arxiv.org/abs/2612.13120v1","evidence":"https://arxiv.org/html/2612.13120v1#S6.T3","location":"表 3、表 4"},"note":"GPU 与 CPU 对比","resource":"https://github.com/rocPAI-Forge/vla-hip","topic_name":"视觉语言动作模型","heat":505,"after":"129.4 ms","prior":"1.586 s"},{"id":"45377","name":"PodeRUA-2B","field":"robot","topic":"rua","route":"减少搜索与重复计算","date":"2026-12-28","task":"生成一次可执行的指点和操作代码","scope":"单步","ms":220,"timing":"报告值","baseline":"同一模型的 16 位权重","before_ms":1170,"setup":"RTX A6000，批量 1，vLLM 贪心解码，回放每轮用时","method":"缩小词表并量化权重，用重复出现的程序模板做推测解码。","caveat":"LIBERO-PRO 成功率 58.5% → 58.3%。成功完成一次 LIBERO 任务累计模型耗时约 600 ms，物理执行另计。","source":{"type":"预印本","title":"PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents","url":"https://arxiv.org/abs/2612.45377v1","evidence":"https://arxiv.org/html/2612.45377v1#S5.T4","location":"表 4、图 6"},"topic_name":"机器人智能体与操作","heat":711,"after":"220 ms","prior":"1.17 s"},{"id":"07734","name":"LiteVA","field":"robot","topic":"vla","route":"并行与内核优化","date":"2026-12-04","task":"在边缘设备上输出一整块 50 个动作","scope":"单步","ms":14.2,"timing":"报告值","baseline":"SmolVLA BF16","before_ms":113.9,"setup":"Jetson AGX Orin，MAXN，TensorRT BF16，批量 1","method":"用生产调度器已有的任务编号代替开放文本，紧凑视觉网络直接生成动作块。","caveat":"含约 6.45 ms 预处理。另测 RoboTwin 500 案例成功率 78.5% 对 30.3%。依赖预先定义的任务集。","source":{"type":"预印本","title":"LiteVA: A Compact Task-Conditioned Vision-Action Policy for Real-Time Industrial Manipulation","url":"https://arxiv.org/abs/2612.07734v1","evidence":"https://arxiv.org/html/2612.07734v1#A7.p10.1","location":"附录 G 表 15–17、图 1"},"resource":"https://github.com/aitu-tech/LiteVA","topic_name":"视觉语言动作模型","heat":505,"after":"14.2 ms","prior":"113.9 ms"},{"id":"07966","name":"FAR","field":"robot","topic":"world","route":"并行与内核优化","date":"2026-12-04","task":"根据视觉世界模型生成一块机器人动作","scope":"单步","ms":7.81,"timing":"报告值","baseline":"原生 eager 执行","before_ms":46.74,"setup":"H100，LIBERO，I-JEPA-H，单样本，端到端中位数","method":"用 CUDA Graphs 和选择性编译消除调度开销，固定任务条件提前计算。","caveat":"保持原始计算精度。常被引用的 5.70 ms 还去掉了外部预处理和后处理，这里保留二者。","source":{"type":"预印本","title":"A Simple World Action Model","url":"https://arxiv.org/abs/2612.07966v1","evidence":"https://arxiv.org/html/2612.07966v1#S4.T5","location":"表 5"},"resource":"https://haodong2000.github.io/FAR","topic_name":"世界模型","heat":777,"after":"7.81 ms","prior":"46.74 ms"},{"id":"01383","name":"CUE-VLA","field":"robot","topic":"vla","route":"减少搜索与重复计算","date":"2026-12-01","task":"决定机械臂下一个控制动作","scope":"单步","ms":11.18,"timing":"报告值","baseline":"TurboVLA 密集查询","before_ms":35.74,"setup":"RTX 4090，单样本，RoboTwin 2.0 的 50 项任务共 9600 步","method":"门控器在新动作与缓存动作可能分歧时才查询整网，其余步骤沿用并纠偏。","caveat":"平均成功率 91.00%，提升 2.94 个百分点。11.18 ms 计入跳过的步骤，独立完整查询实测 27.19 ms。","source":{"type":"预印本","title":"CUE-VLA: Adaptive Reuse and Grounded Refinement for Efficient and Reliable Manipulation","url":"https://arxiv.org/abs/2612.01383v1","evidence":"https://arxiv.org/html/2612.01383v1#S4.T2","location":"表 2、摘要"},"resource":"https://github.com/chelseaalex/CUEVLA","topic_name":"视觉语言动作模型","heat":505,"after":"11.18 ms","prior":"35.74 ms"},{"id":"16444","name":"FocalRoute","field":"robot","topic":"vla","route":"减少搜索与重复计算","date":"2026-12-10","task":"压缩双视角输入后生成操控指令","scope":"单步","ms":16.76,"timing":"报告值","baseline":"π₀.₅ 全部 512 个视觉 token","before_ms":27.39,"setup":"RTX 4090，LIBERO，128 个视觉 token，完整策略推理","method":"保留最关键的 96 个 token，同时把其余上下文汇成 32 个摘要，避免背景信息消失。","caveat":"平均成功率 97.00% → 97.05%。改用 64 个 token 可到 15.57 ms，但成功率会降至 95.60%。","source":{"type":"预印本","title":"FocalRoute: Where to Focus, What to Preserve for Visual Token Compression in Vision-Language-Action Models","url":"https://arxiv.org/abs/2612.16444v1","evidence":"https://arxiv.org/html/2612.16444v1#S4.T1","location":"表 1"},"resource":"https://github.com/leoboynju/focalroute","topic_name":"视觉语言动作模型","heat":505,"after":"16.76 ms","prior":"27.39 ms"},{"id":"06021","name":"Fast-RUA","field":"robot","topic":"rua","route":"模型替代与直接预测","date":"2026-12-03","task":"根据机器人观测生成一条完整工具调用","scope":"单步","ms":1000,"timing":"上界","baseline":"PEAR 与远程模型，正文未列精确对照","before_ms":null,"setup":"Qwen3.8-27B，观测提交到调用返回，推理设备未明确","method":"用常驻 Python 工具处理空间几何与运动学，让模型输出短计划，再对工具使用做后训练。","caveat":"RoboLab 留出集成功率从基础模型加工具的 20.0% 升至 50.8%。原文只报一秒以内，不含机械臂动作执行。","source":{"type":"预印本","title":"Fast-RUA: Post-Training a Real-Time Robot-Use Agent","url":"https://arxiv.org/abs/2612.06021v1","evidence":"https://arxiv.org/html/2612.06021v1#S4.SS2.p2.1","location":"§4.2、图 5d"},"resource":"https://github.com/roboterax/Fast-RUA","topic_name":"机器人智能体与操作","heat":711,"after":"\u003c 1 s","prior":"—"},{"id":"06637","name":"Frozen Eyes","field":"planning","topic":"world","route":"压缩表示","date":"2026-12-03","task":"根据起点和目标图规划一次 Push-T 动作","scope":"任务","ms":632,"timing":"报告值","baseline":"DINO-WM","before_ms":131800,"setup":"RTX A6000，FP32，CEM 300 候选 × 30 轮，预热后均值","method":"冻结 DINOv2，把特征池化成 2×2 网格，世界模型只在紧凑状态上推演。","caveat":"含两帧编码。ViT-S 网格版成功率 90.0%，CLS 版 83.6%。同表 LeWM 仍稍快，需 599 ms。","source":{"type":"预印本","title":"Efficient Latent Planning with Pretrained Encoders","url":"https://arxiv.org/abs/2612.06637v1","evidence":"https://arxiv.org/html/2612.06637v1#S7.T9","location":"表 9、表 2"},"topic_name":"世界模型","heat":777,"after":"632 ms","prior":"131.8 s"},{"id":"11634","name":"R-HDLO","field":"planning","topic":"traj","route":"模型替代与直接预测","date":"2026-12-07","task":"给一根柔性软管重规划下一步布线路径","scope":"单步","ms":1070,"timing":"约数","baseline":"直接 AVBD 物理滚动模拟","before_ms":302600,"setup":"采样控制器 MPPI，每次重规划，两个实物布线目标","method":"把多种物理仿真得到的先验适配到手上的软管，用学到的动力学批量筛选候选动作。","caveat":"实物平均成功率 62.5%，两个目标分别只有 25% 和 100%。一步能很快算完，困难走线仍会失败。","source":{"type":"预印本","title":"R-HDLO: Routing Hoses and Tubing Using Learned Predictive Dynamics for Hollow Deformable Linear Objects","url":"https://arxiv.org/abs/2612.11634v1","evidence":"https://arxiv.org/html/2612.11634v1#S5.SS3.p3.1","location":"§5.3"},"resource":"https://routing-hose.github.io/","topic_name":"轨迹与运动规划","heat":247,"after":"≈ 1.07 s","prior":"302.6 s"},{"id":"17331","name":"DexReach","field":"planning","topic":"grasp","route":"减少搜索与重复计算","date":"2026-12-10","task":"为机械臂规划伸入箱中抓球的预抓姿态与路径","scope":"任务","ms":600,"timing":"报告值","baseline":"CAMP","before_ms":14550,"setup":"RTX 5090，UR10e 与 Shadow 手，Ball-in-Box 的 100 个查询，均值","method":"把手指接触、整臂逆运动学和避障放在一起检查，并行筛选能执行的抓取轨迹。","caveat":"该子任务成功 98 → 100 次。六项任务中只有三项均值在一秒内，多球避障反而用了 22.31 s。","source":{"type":"预印本","title":"DexReach: GPU-Accelerated, Task-Driven Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering","url":"https://arxiv.org/abs/2612.17331v1","evidence":"https://arxiv.org/html/2612.17331v1#S6.T6","location":"表 VI、表 XX"},"topic_name":"机器人抓取","heat":120,"after":"600 ms","prior":"14.55 s"},{"id":"12293","name":"RAPID","field":"planning","topic":"drive","route":"少步生成与蒸馏","date":"2026-12-08","task":"按指定路线生成可控的交通仿真场景","scope":"任务","ms":1407,"timing":"报告值","baseline":"VBD 路线控制","before_ms":32007,"setup":"Argoverse 2 验证集，给定路线，比较生成延迟","method":"把期望路线直接作为扩散条件，使生成车辆在采样时就考虑路网和可行运动。","caveat":"控制成功率 0.891 → 0.998，驶出道路比例 6.641% → 0.523%。另一条路线基线 OptTrajDiff 只需 2.582 s。","source":{"type":"预印本","title":"RAPID: Route-Conditioned Diffusion for Controllable Motion Generation","url":"https://arxiv.org/abs/2612.12293v1","evidence":"https://arxiv.org/html/2612.12293v1#Sx5.T2","location":"表 2"},"resource":"https://github.com/Joe12138/RAPID-Codebase","topic_name":"自动驾驶与仿真","heat":254,"after":"1.407 s","prior":"32.007 s"},{"id":"08977","name":"TRACE-J","field":"planning","topic":"nav","route":"压缩表示","date":"2026-12-05","task":"按自然语言导航指令选下一个路点","scope":"单步","ms":433,"timing":"报告值","baseline":"O2C-Nav","before_ms":14002,"setup":"A100，R2R-CE，平均每次路点决策","method":"校正候选顺序后直接读首 token 的选择分布，只复查可疑的历史状态。","caveat":"零样本导航成功率 49.3% → 54.2%。对照使用不同模型及服务，决策速度不能外推为走完全程的速度。","source":{"type":"预印本","title":"TRACE-J: Task-State Revision with Action-Conditioned Experience for Vision-and-Language Navigation","url":"https://arxiv.org/abs/2612.08977v1","evidence":"https://arxiv.org/html/2612.08977v1#S3.T1","location":"表 1、附录 A"},"topic_name":"视觉导航","heat":100,"after":"433 ms","prior":"14.002 s"},{"id":"29449","name":"AMoMo","field":"planning","topic":"traj","route":"模型替代与直接预测","date":"2026-12-17","task":"由图像和指令预测接触点与三维操作轨迹","scope":"任务","ms":352,"timing":"报告值","baseline":"3D-HAMSTER","before_ms":3910,"setup":"单张 RTX 4090，预热后单请求平均，不提供真实接触点，排除深度估计","method":"把接触点视为轨迹第一个路点，由视频模型一次前向直接读出运动，跳过生成和追踪未来视频。","caveat":"同表 Dream2Flow 需 661 s。若额外给定正确接触点像素，AMoMo 用时 338 ms，属于另一种输入条件。","source":{"type":"预印本","title":"AMoMo: The Future as a Query for World Motion Models","url":"https://arxiv.org/abs/2612.29449v1","evidence":"https://arxiv.org/html/2612.29449v1#S4.SS2.SSS0.Px3.p1.1","location":"表 1、§4.2"},"note":"不含深度估计","resource":"https://yubel426.github.io/AMoMo","topic_name":"轨迹与运动规划","heat":247,"after":"352 ms","prior":"3.91 s"},{"id":"19910","name":"Vec-DESPOT","field":"planning","topic":"search","route":"并行与内核优化","date":"2026-12-12","task":"为部分可见的家务场景选择下一步","scope":"单步","ms":100,"timing":"预算","baseline":"顺序 DESPOT 的决策预算","before_ms":10000,"setup":"Xeon CPU Max 9462，30 个任务，500 个情景，给定搜索预算","method":"把多个可能世界的状态按字段连续存放，利用 CPU 向量指令同时模拟行动后果。","caveat":"在 100 ms 预算下获得的折扣回报超过顺序算法用 10 s 的结果。对比的是预算下的解质量，未测相同解的到达时间。","source":{"type":"预印本","title":"Vec-DESPOT: Vectorized Belief-Tree Search on CPUs for Online POMDP Planning","url":"https://arxiv.org/abs/2612.19910v1","evidence":"https://arxiv.org/html/2612.19910v1#S4.SS2.SSS0.Px3.p1.1","location":"图 2、§4.2"},"note":"指定的不同时间预算","topic_name":"搜索与规划","heat":106,"after":"预算 100 ms","prior":"预算 10 s"},{"id":"00757","name":"FLINT","field":"planning","topic":"traj","route":"并行与内核优化","date":"2026-12-01","task":"求解机械臂绕开球形障碍的动态轨迹","scope":"任务","ms":41,"timing":"报告值","baseline":"acados","before_ms":3150,"setup":"Ryzen 9 5950X，Kinova Gen3，10 个场景，求解中位数","method":"沿热流连续改进整条路径，把终点、碰撞和力矩约束一起纳入求解。","caveat":"K2 与基线都解出 10/10，平均控制代价却从 382 增至 630。求解快也可能更费力。","source":{"type":"预印本","title":"FLINT: Finite-Time Heat-Flow Integration for Nonconvex Trajectory Optimization","url":"https://arxiv.org/abs/2612.00757v1","evidence":"https://arxiv.org/html/2612.00757v1#S7.T2","location":"表 II、附录 D"},"resource":"https://roahmlab.github.io/FLINT/","topic_name":"轨迹与运动规划","heat":247,"after":"41 ms","prior":"3.15 s"},{"id":"38771","name":"Fast-CogNav","field":"planning","topic":"nav","route":"减少搜索与重复计算","date":"2026-12-23","task":"在陌生房间寻找目标物时决定下一步","scope":"单步","ms":810,"timing":"报告值","baseline":"CogNav","before_ms":3030,"setup":"RTX 4090 D，HM3D，RGB-D 640 × 480，逐步平均","method":"用三维框融合感知结果，按置信度选择需要进一步推理的物体，场景图每两步更新一次。","caveat":"目标导航成功率 72.5% → 77.3%。把更新间隔拉到十步可降至 410 ms，但成功率也降到 43.3%。","source":{"type":"预印本","title":"Fast-CogNav: Efficient Cognitive Process Modeling for Object Goal Navigation with LLMs","url":"https://arxiv.org/abs/2612.38771v1","evidence":"https://arxiv.org/html/2612.38771v1#S4.T5","location":"表 V、§4.5"},"topic_name":"视觉导航","heat":100,"after":"810 ms","prior":"3.03 s"},{"id":"12066","name":"GemNav On-Board","field":"planning","topic":"nav","route":"减少搜索与重复计算","date":"2026-12-07","task":"完全在机器人上运行一次视觉导航决策","scope":"单步","ms":398,"timing":"报告值","baseline":"同模型自回归 TensorRT","before_ms":1499,"setup":"Jetson Orin，Gemma-4 导航策略，部署配置","method":"把逐 token 轨迹生成换成一次前向的离散读出，分模块选择推理精度。","caveat":"相对 PyTorch 参考轨迹误差在厘米量级。自回归 torch.compile 在 Orin 需 1373 ms，换 Thor 后新法为 261 ms。","source":{"type":"预印本","title":"Fully On-Board: Real-Time Multimodal VLA Navigation on Embedded Hardware","url":"https://arxiv.org/abs/2612.12066v1","evidence":"https://arxiv.org/html/2612.12066v1#S8.p1.1","location":"§VIII、图 9、§VI-F"},"topic_name":"视觉导航","heat":100,"after":"398 ms","prior":"1.499 s"},{"id":"13933","name":"SpecRender","field":"planning","topic":"drive","route":"调度与流水线","date":"2026-12-08","task":"驾驶闭环仿真推进一步并交付相机观测","scope":"单步","ms":138.91,"timing":"报告值","baseline":"原 SimEngine 路径","before_ms":364.48,"setup":"World Engine，GPU 工作进程中位时间，含渲染和帧写出","method":"提前渲染候选位姿，核对自车和周围车辆状态后决定是否沿用，同时把图像处理移到 GPU。","caveat":"这段测量里所有预测帧都通过校验。完整采样成本从 840 降到 488 H100 GPU 小时，PDMS 从 72.13 到 71.33。","source":{"type":"预印本","title":"Scalable Rollout Generation for Generative Driving Simulators","url":"https://arxiv.org/abs/2612.13933v1","evidence":"https://arxiv.org/html/2612.13933v1#A1.SS3.SSS0.Px7.p1.1","location":"附录 A.3、表 1"},"resource":"https://qualcomm-ai-research.github.io/speculative-rendering","topic_name":"自动驾驶与仿真","heat":254,"after":"138.91 ms","prior":"364.48 ms"},{"id":"43749","name":"PACT-TTS","field":"speech","topic":"tts","route":"并行与内核优化","date":"2026-12-27","task":"生成完整的长篇英文朗读音频","scope":"任务","ms":630,"timing":"报告值","baseline":"Piper","before_ms":6830,"setup":"单张 A100，LibriTTS 长段与 Gutenberg，两组中位时间的几何平均","method":"用词边界为所有音频帧和码本提供共同时间轴，让模型并行合成，并按读错的词局部训练。","caveat":"四套基准平均词错率 1.76% → 1.47%。较快的 FastSpeech 2 Conformer 长段为 830 ms。此处统计整段完成时间。","source":{"type":"预印本","title":"PACT-TTS: Learning to Coordinate Parallel Decisions for One-Pass Speech Synthesis","url":"https://arxiv.org/abs/2612.43749v1","evidence":"https://arxiv.org/html/2612.43749v1#S4.T1","location":"表 1、附录 B"},"topic_name":"语音合成","heat":97,"after":"630 ms","prior":"6.83 s"},{"id":"12517","name":"Sophon-Realtime v2","field":"speech","topic":"voice","route":"调度与流水线","date":"2026-12-08","task":"语音问答中从用户说完到助手开口","scope":"首响","ms":1220,"timing":"报告值","baseline":"先思考再说话","before_ms":5580,"setup":"同权重、同 GPU，Big Bench Audio 一千题，字符流式输出，中位数","method":"让说话、判断用户是否说完和私下推理并行，在结论可信前控制措辞与进度。","caveat":"口述准确率 98.1% → 97.6%。说出答案的时间反而从 5.6 s 增到 12.5 s，开口快和答完快是两件事。","source":{"type":"预印本","title":"Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model","url":"https://arxiv.org/abs/2612.12517v1","evidence":"https://arxiv.org/html/2612.12517v1#S8.T6","location":"表 6"},"note":"仅衡量第一次发声","resource":"https://github.com/adventists-ai/sophon-realtime","topic_name":"实时语音交互","heat":124,"after":"1.22 s","prior":"5.58 s"},{"id":"08475","name":"Spero-1","field":"speech","topic":"tts","route":"调度与流水线","date":"2026-12-05","task":"让客户端听到合成英语的首包","scope":"首响","ms":318,"timing":"报告值","baseline":"整文件合成后才返回","before_ms":2044,"setup":"Mac 到公网 API，spero-f1，客户端中位数","method":"因果合成先交付两帧，随后随播放进度逐渐增大分包，缩短首次等待。","caveat":"公网 P90 为 431 ms。单独的流式测试中女声过了词错率门槛，男声未过。不能据此推算整句完成时间。","source":{"type":"预印本","title":"Spero-1: An open-weight English text-to-speech system with zero-MOS post-training, defect-gated synthesis, and lossless Triton serving","url":"https://arxiv.org/abs/2612.08475v1","evidence":"https://arxiv.org/html/2612.08475v1#S10.T12","location":"表 12、图 14"},"resource":"https://github.com/0daycloud/spero-1","topic_name":"语音合成","heat":97,"after":"318 ms","prior":"2.044 s"},{"id":"07804","name":"VoXtream3","field":"speech","topic":"tts","route":"压缩表示","date":"2026-12-04","task":"输入第一个词后发出第一包合成语音","scope":"首响","ms":20,"timing":"报告值","baseline":"VoXtream2","before_ms":74,"setup":"RTX 3090，BF16，边读边说的全流式模式","method":"将 32 个音频码本的解码合为四步，剩下 28 个码本由连续表示一次预测。","caveat":"实时率 0.256 → 0.091。换到 M4 单核 INT8，输出流的首包为 204 ms，输入协议也不同。","source":{"type":"预印本","title":"VoXtream3: Efficient Streaming Multilingual TTS","url":"https://arxiv.org/abs/2612.07804v1","evidence":"https://arxiv.org/html/2612.07804v1#S4.T10","location":"表 10、§4.3"},"resource":"https://github.com/herimor/voxtream","topic_name":"语音合成","heat":97,"after":"20 ms","prior":"74 ms"},{"id":"28911","name":"Project Alicization","field":"speech","topic":"tts","route":"复用与预计算","date":"2026-12-17","task":"让双工助手第一轮输出英语合成语音块","scope":"阶段","ms":72.9,"timing":"报告值","baseline":"未预载参考音频","before_ms":2562,"setup":"B300，首轮英语，配置中提前指定参考音频","method":"在启动时加载已知参考素材，使第一个请求不必再等音色条件准备好。","caveat":"省下的等待转移到了启动阶段。临时更换音色不一定受益，整轮对话还要经过识别和回答。","source":{"type":"预印本","title":"Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech","url":"https://arxiv.org/abs/2612.28911v1","evidence":"https://arxiv.org/html/2612.28911v1#A5.SS0.SSS0.Px3.p1.1","location":"附录 E、表 E.1"},"topic_name":"语音合成","heat":97,"after":"72.9 ms","prior":"2.562 s"},{"id":"20795","name":"Hojo-TTS-Light V2","field":"speech","topic":"tts","route":"少步生成与蒸馏","date":"2026-12-13","task":"让零样本合成器输出第一段可播放音频","scope":"首响","ms":11.9,"timing":"报告值","baseline":"F5-TTS","before_ms":628.2,"setup":"RTX 4090，Seed-TTS，单次函数求值，首音均值","method":"直接预测连续语音潜变量，用蒸馏把扩散头降到一次求值。","caveat":"P95 为 12.3 ms，实时因子 0.032。CPU 首音均值另为 105.1 ms，首音快不表示整句已生成。","source":{"type":"预印本","title":"Hojo-TTS-Light V2 Technical Report","url":"https://arxiv.org/abs/2612.20795v1","evidence":"https://arxiv.org/html/2612.20795v1#S3.T5","location":"表 5、§3"},"resource":"https://github.com/HojoAI/Hojo-TTS-Light-V2","topic_name":"语音合成","heat":97,"after":"11.9 ms","prior":"628.2 ms"},{"id":"cohere-metal","name":"cohere-metal","field":"speech","topic":"asr","route":"并行与内核优化","date":"2026-12-08","task":"在 Mac 上把一段英语音频转成完整文字","scope":"任务","ms":16.1,"timing":"报告值","baseline":"Cohere 的 PyTorch MPS BF16","before_ms":92.3,"setup":"M5 Pro 24 GB，LibriSpeech test-clean 2620 段，逐条计时中位数","method":"用手写 Metal 内核和 4 位解码器转写，音频已在内存，单段长度中位数 5.8 s。","caveat":"词错率 1.78% → 1.77%，P95 为 34 ms。两种实现有 155 段文本不完全相同。","source":{"type":"代码库","title":"BradleyFarquharson/cohere-metal","url":"https://github.com/BradleyFarquharson/cohere-metal","evidence":"https://github.com/BradleyFarquharson/cohere-metal/blob/f48edd5f476d1e65d2cb652f2f1a6458dce51aec/README.md#L9-L29","location":"Results"},"topic_name":"语音识别","heat":176,"after":"16.1 ms","prior":"92.3 ms"},{"id":"04321","name":"Unwrite","field":"language","topic":"agentmem","route":"复用与预计算","date":"2026-12-02","task":"删除上下文中的一条记录，回答一个问题","scope":"任务","ms":370,"timing":"报告值","baseline":"从检查点重放并回答","before_ms":1420,"setup":"单张 H200，Gated DeltaNet 1.3B，记录后有 16K token，贪心回答 12 个 token","method":"读入时维护一个假设该记录不存在的状态差。删除时应用压缩差值，省下重读后文的时间。","caveat":"单算删除为 1055.6 → 1.43 ms。跟踪增加阅读成本，截断后仍有残差，不能据此承诺彻底遗忘。","source":{"type":"预印本","title":"Unwrite: Deleting Records from Linear Attention Memory without Replay","url":"https://arxiv.org/abs/2612.04321v1","evidence":"https://arxiv.org/pdf/2612.04321v1#page=54","location":"PDF 第 54 页表 28、图 6"},"resource":"https://github.com/yihao-qiao/Unwrite","topic_name":"智能体与模型记忆","heat":158,"after":"370 ms","prior":"1.42 s"},{"id":"13160","name":"IntentSum","field":"language","topic":"gui","route":"模型替代与直接预测","date":"2026-12-08","task":"从手机操作轨迹总结用户想做什么","scope":"任务","ms":1014,"timing":"报告值","baseline":"SummAct 7B + OCR","before_ms":2534,"setup":"单张 RTX A6000，AitZ，初始化后每条轨迹平均时间","method":"先把界面和操作转换成精简文本，再微调 2.47 亿参数的 FLAN-T5 做意图归纳。","caveat":"OCR 占去 679 ms，主模型已非主要瓶颈。训练时间另计，屏幕文字识别质量会影响摘要。","source":{"type":"预印本","title":"IntentSum: User Intent Summarization from GUI Trajectories with Lightweight Text Models","url":"https://arxiv.org/abs/2612.13160v1","evidence":"https://arxiv.org/html/2612.13160v1#S3.T1","location":"表 1、§3.3"},"resource":"https://github.com/marlcplhra/IntentSum","topic_name":"界面智能体与操作理解","heat":103,"after":"1.014 s","prior":"2.534 s"},{"id":"26032","name":"BlinkAgent","field":"language","topic":"gui","route":"压缩表示","date":"2026-12-16","task":"在手机本地看屏幕并决定下一次操作","scope":"单步","ms":2050,"timing":"报告值","baseline":"最快端侧基线，报告快 2.2 倍","before_ms":null,"setup":"Galaxy S26 Ultra，三个基准平均，单步模型推理","method":"把历史页面压成少量学习到的 token，直接从预填充预测操作，需要说话时才逐词生成。","caveat":"任务成功率 49.33%，比最准基线高 10.7 个百分点。连续做十项任务仍用时 347.97 s。","source":{"type":"预印本","title":"BlinkAgent: Rethinking On-Device VLM Inference for Low-Latency Mobile GUI Agents","url":"https://arxiv.org/abs/2612.26032v1","evidence":"https://arxiv.org/html/2612.26032v1#S5.SS2.p1.1","location":"§5.2、表 1"},"topic_name":"界面智能体与操作理解","heat":103,"after":"2.05 s","prior":"—"},{"id":"12439","name":"GuardMem","field":"language","topic":"agentmem","route":"调度与流水线","date":"2026-12-08","task":"记忆整理期间优先响应用户提问","scope":"首响","ms":637.1,"timing":"报告值","baseline":"同步阻塞式记忆维护","before_ms":1401.3,"setup":"Jetson AGX Orin 30 W，Qwen3.5-2B，120 次前台请求，TTFT P95","method":"把后台维护按 token 切成可暂停的小块，让前台请求在切换点插入。","caveat":"后台完成均值 2.59 → 9.58 s。相同调度在 Qwen2.5-1.5B 上 P95 仍为 1812.1 ms。","source":{"type":"预印本","title":"GuardMem: A Risk-Aware Gated Long-Term Memory System for IoT Edge Agents","url":"https://arxiv.org/abs/2612.12439v1","evidence":"https://arxiv.org/html/2612.12439v1#S4.T6","location":"表 VI"},"resource":"https://github.com/sungkites/GuardMem","topic_name":"智能体与模型记忆","heat":158,"after":"637.1 ms","prior":"1.4013 s"},{"id":"17924","name":"FABLoc","field":"language","topic":"agents","route":"减少搜索与重复计算","date":"2026-12-11","task":"多智能体每产生一步就检查并定位错误","scope":"单步","ms":14.7,"timing":"报告值","baseline":"Llama 3.2-3B 提示式审计","before_ms":5968.3,"setup":"RTX PRO 6000，AFTraj-2K，每个已观察步骤","method":"冻结编码器，前向比较实际状态和预测状态的偏差，触发告警后回溯最可能的错误起点。","caveat":"Exact-F1 为 74.33%，比 AgentForesight-7B 高 7.89 个百分点。一次审计不包含修正错误和重跑任务。","source":{"type":"预印本","title":"FABLoc: Forward Alarm Triggering and Backward Error Localization for Online Auditing of Multi-Agent Systems","url":"https://arxiv.org/abs/2612.17924v1","evidence":"https://arxiv.org/html/2612.17924v1#A5.T10","location":"表 10、表 1"},"resource":"https://github.com/taiyu-zhu/FABLoc","topic_name":"智能体系统","heat":2017,"after":"14.7 ms","prior":"5.9683 s"},{"id":"29160","name":"ESPA","field":"language","topic":"context","route":"复用与预计算","date":"2026-12-17","task":"在本地助手的后续对话中返回首个 token","scope":"首响","ms":80,"timing":"范围","baseline":"每轮重算前缀，约 3 秒","before_ms":3000,"setup":"MacBook Pro，Qwen3.6，跨轮保留 KV，区间取高端","method":"像追加日志一样组织上下文，把裁剪和折叠集中在少数回合，让大部分前缀可以原样复用。","caveat":"后续轮为 50–80 ms，输出一致。首次读取超长输入是另一组测试，无法靠复用消掉。","source":{"type":"预印本","title":"ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices","url":"https://arxiv.org/abs/2612.29160v1","evidence":"https://arxiv.org/html/2612.29160v1#S4.SS4.SSS0.Px2.p1.1","location":"§4.4、表 7"},"lower_ms":50,"resource":"https://github.com/DAGroup-PKU/ESPA","topic_name":"长上下文推理","heat":581,"after":"50–80 ms","prior":"≈ 3 s"},{"id":"03778","name":"ICL vs FT","field":"language","topic":"lora","route":"模型替代与直接预测","date":"2026-12-02","task":"给固定分类任务返回首个 token","scope":"首响","ms":380,"timing":"报告值","baseline":"云端模型 + 4k 规则手册","before_ms":1440,"setup":"M4 Max 128 GB 本地与远程 API 对比，978 条测试，TTFT 中位数","method":"用固定规则的示例离线微调 Llama-3.1-8B 的 LoRA 适配器，线上省掉长前缀。","caveat":"分类精确匹配 84.8% → 85.8%。设备和网络不同，训练约 6.1 小时，标签改动后容易沿用旧规则。","source":{"type":"预印本","title":"Where Self-Hosted Fine-Tuning Overtakes Frontier In-Context Learning: A Measured Crossover on a Bounded Classification Task","url":"https://arxiv.org/abs/2612.03778v1","evidence":"https://arxiv.org/html/2612.03778v1#S5.T2","location":"表 2、§4.5"},"note":"云端和本地设备不同","resource":"https://github.com/besanson/icl-vs-ft","topic_name":"微调与上下文学习","heat":463,"after":"380 ms","prior":"1.44 s"},{"id":"22760","name":"RelScan","field":"retrieval","topic":"3d","route":"复用与预计算","date":"2026-12-14","task":"在已索引的房间里查询物体间的空间关系","scope":"任务","ms":0.8,"timing":"报告值","baseline":"重新处理三维扫描","before_ms":8800,"setup":"S3DIS 房间，查询已存关系，单房间关系表 1.98 MB","method":"把关系和视觉信息提前写成可查询数据，反复询问哪些椅子靠近白板时直接查表。","caveat":"每个房间先花 2.3 s 编码和 6.6 s 构建关系。只问一次很难回本，已有索引和重复查询才是关键。","source":{"type":"预印本","title":"RelScan: Open-Vocabulary Object Relations for 3D Scans with Query-Time Semantic Cracking","url":"https://arxiv.org/abs/2612.22760v1","evidence":"https://arxiv.org/html/2612.22760v1#S7.SS4.p1.1","location":"图 10、§7.4"},"note":"依赖预构建的关系表","resource":"https://github.com/suhanpahari/RelScan","topic_name":"三维重建与场景理解","heat":315,"after":"0.8 ms","prior":"8.8 s"},{"id":"02064","name":"SFR","field":"retrieval","topic":"rag","route":"减少搜索与重复计算","date":"2026-12-01","task":"为一个多跳问题找齐所需的证据文档","scope":"任务","ms":41.9,"timing":"报告值","baseline":"Search-R1 + E5","before_ms":2706.6,"setup":"单张 L40S，批量 1，HotpotQA，从提问到候选集合","method":"先选第一轮文档中能补充信息的句子，再轻调查询向量做一次补检索，省去生成中间推理链。","caveat":"EM@70 从 84.58% 升至 87.27%。系统使用不同检索器。在 MuSiQue 上 Search-R1 更完整，后续生成答案另计。","source":{"type":"预印本","title":"Select Sentences, Not Reasoning Chains: Efficient Evidence Completion via Selective Feedback Retrieval","url":"https://arxiv.org/abs/2612.02064v1","evidence":"https://arxiv.org/html/2612.02064v1#S4.T1","location":"表 1、§4.1"},"note":"检索器不同","topic_name":"检索与多跳问答","heat":243,"after":"41.9 ms","prior":"2.7066 s"},{"id":"04573","name":"MARS","field":"retrieval","topic":"vector","route":"并行与内核优化","date":"2026-12-02","task":"在大规模文档库完成一次多向量检索","scope":"任务","ms":9.7,"timing":"报告值","baseline":"LEMUR","before_ms":222,"setup":"MS MARCO，索引全驻内存，48 个 CPU 核各一个并发查询，平均延迟","method":"在合并部分分数时分区归约，高成本的精排只留给少数文档，利用矩阵单元算 MaxSim。","caveat":"Recall@100 至少 0.95。图中另一条优化基线为 43 ms，换成固态硬盘后会受带宽影响。","source":{"type":"预印本","title":"MARS: Multi-Vector Retrieval with Fine-Grained Filtering on CPUs and SSDs","url":"https://arxiv.org/abs/2612.04573v1","evidence":"https://arxiv.org/html/2612.04573v1#S1.F1","location":"图 1、表 8"},"topic_name":"向量检索","heat":86,"after":"9.7 ms","prior":"222 ms"},{"id":"16618","name":"MAGNET","field":"retrieval","topic":"rag","route":"减少搜索与重复计算","date":"2026-12-10","task":"为多跳问答挑选有顺序的互补证据并作答","scope":"阶段","ms":2160,"timing":"报告值","baseline":"同方法的 Hugging Face 实现","before_ms":10780,"setup":"单张 H100 80 GB，多组设置平均在线耗时，排除问题分解","method":"用已选证据引导下一跳注意力，复用候选文档的 KV 状态，在 vLLM 上直接获取注意力统计量。","caveat":"平均 F1 从 0.4995 到 0.5035。同一推理引擎上的 ICR 仅用 2.10 s，精度较低。","source":{"type":"预印本","title":"MAGNET: Accurate and Efficient Multi-Hop Question Answering via Evidence-Conditioned State Tracking","url":"https://arxiv.org/abs/2612.16618v1","evidence":"https://arxiv.org/html/2612.16618v1#S4.p5.1","location":"图 3、§4"},"topic_name":"检索与多跳问答","heat":243,"after":"2.16 s","prior":"10.78 s"},{"id":"07423","name":"EdgeVDB","field":"retrieval","topic":"vector","route":"压缩表示","date":"2026-12-04","task":"在手机上检索本地知识库的十个近邻","scope":"任务","ms":0.48,"timing":"报告值","baseline":"hnswlib 同召回插值","before_ms":1.13,"setup":"骁龙 8 Gen 3，FiQA 的 57638 个向量，查询中位数","method":"维护 HNSW 邻接表时保留方向不同的远连边，控制小内存设备的查询开销。","caveat":"Recall@10 为 0.994。对照在相邻搜索宽度间插值。只计检索，未计问题编码和答案生成。","source":{"type":"预印本","title":"EdgeVDB: A 324 KB Vector Database for Sub-Millisecond On-Device RAG","url":"https://arxiv.org/abs/2612.07423v1","evidence":"https://arxiv.org/html/2612.07423v1#S6.T3","location":"表 3、表 1"},"note":"基线按召回率插值","resource":"https://github.com/XformAI/EDGEVDB","topic_name":"向量检索","heat":86,"after":"0.48 ms","prior":"1.13 ms"},{"id":"16518","name":"OneModel · MusicMind","field":"retrieval","topic":"rag","route":"模型替代与直接预测","date":"2026-12-10","task":"响应一句自然语言的音乐搜索请求","scope":"任务","ms":500,"timing":"约数","baseline":"外部大模型 1–2 秒，另加搜索检查","before_ms":null,"setup":"网易云音乐 MusicMind 线上流量，14 天 A/B，服务时延约数","method":"把关键词搜索与自然语言请求联合训练，替换多次提示调用和二次搜索校验。","caveat":"有效消费率从 28.37% 升至 33.81%。这是特定平台的线上口径，未提供通用检索基准或尾延迟。","source":{"type":"预印本","title":"One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music","url":"https://arxiv.org/abs/2612.16518v1","evidence":"https://arxiv.org/html/2612.16518v1#S4.SS5.p2.1","location":"§4.5"},"topic_name":"检索与多跳问答","heat":243,"after":"≈ 500 ms","prior":"—"},{"id":"gpucc","name":"gpucc","field":"dev","topic":"compile","route":"并行与内核优化","date":"2026-12-25","task":"编译 SQLite 3.47 的 C 源码生成目标文件","scope":"任务","ms":60,"timing":"约数","baseline":"GCC -O0","before_ms":3800,"setup":"RTX 3090 常驻编译进程，对照 31 vCPU EPYC 7H12，约 29.4 万行","method":"让 GPU 同时完成预处理、解析、寄存器分配和目标文件生成，主机只负责搬运数据。","caveat":"两侧耗时均为约数。作者报告测试 SQL 输出逐位一致，未计首次 CUDA 启动，不代表编译产物运行更快。","source":{"type":"代码库","title":"kklemon/gpucc","url":"https://github.com/kklemon/gpucc","evidence":"https://github.com/kklemon/gpucc/blob/15c7fcf6ddff818b627531815f4acb3fce88c94c/README.md#L26-L37","location":"What It Compiles"},"note":"GPU 与 CPU 对比","topic_name":"编译器与构建","heat":319,"after":"≈ 60 ms","prior":"≈ 3.8 s"},{"id":"gouri","name":"Gouri","field":"dev","topic":"compile","route":"复用与预计算","date":"2026-12-06","task":"修改一行后增量重建 OpenPencil 桌面应用","scope":"任务","ms":540,"timing":"报告值","baseline":"Rust Tauri v2","before_ms":3320,"setup":"Apple M4 Pro，12 核，macOS，已移植 57 条命令","method":"让纯 Go 壳直接调用系统 WebView，利用共享构建缓存缩小一次修改要重编的部分。","caveat":"前端源文件未改，但原生壳做了迁移。全新调试构建仍需 4.20 s，收益取决于缓存和改动范围。","source":{"type":"代码库","title":"choism4/gouri","url":"https://github.com/choism4/gouri","evidence":"https://github.com/choism4/gouri/blob/5d91e970c6f0a42b2e5b0d236069a75df58c14a7/README.md#L57-L70","location":"OpenPencil 增量构建"},"note":"重写应用外壳","topic_name":"编译器与构建","heat":319,"after":"540 ms","prior":"3.32 s"},{"id":"fastsh","name":"fastsh","field":"dev","topic":"coding","route":"并行与内核优化","date":"2026-12-06","task":"让编程助手完成仓库与日志检查的工具调用","scope":"阶段","ms":750,"timing":"报告值","baseline":"Claude Code CLI 原工具执行","before_ms":25200,"setup":"Windows 11，22 项检查，作者记录的一次 Claude Code CLI 运行","method":"用常驻 Rust 进程接收批量命令，复用文件遍历并及时回收子进程管道。","caveat":"22/22 通过，调用 11 → 2 次。计时包含工具执行部分，完整对话从 39.1 s 降至 21.3 s，单次演示受模型调度影响。","source":{"type":"代码库","title":"QwinkleTee/fastsh","url":"https://github.com/QwinkleTee/fastsh","evidence":"https://github.com/QwinkleTee/fastsh/blob/a7e48b6962de662028d938dd613a7c57643caae6/README.md#L49-L57","location":"22 项检查对照"},"note":"单次工具运行","topic_name":"智能编程与修复","heat":615,"after":"750 ms","prior":"25.2 s"},{"id":"26721","name":"Remask to Repair","field":"dev","topic":"coding","route":"减少搜索与重复计算","date":"2026-12-16","task":"给一段有错误的函数生成能通过测试的补丁","scope":"任务","ms":2100,"timing":"报告值","baseline":"Dream-Coder-7B 带测试重写","before_ms":2800,"setup":"单张 A100，HumanEvalFix，单例，含可见测试执行","method":"先局部遮盖和填补，再用测试决定是否值得整段重写，容易修的样例可以提前退出。","caveat":"Dream-Coder 修复率 75.0% → 82.3%。用 Qwen2.5-Coder-7B 时为 14.9 → 5.7 s，修复率 93.9%。","source":{"type":"预印本","title":"Remask to Repair: Efficient Test-Gated Edit-First Code Repair for Diffusion and Autoregressive Models","url":"https://arxiv.org/abs/2612.26721v1","evidence":"https://arxiv.org/html/2612.26721v1#S4.T7","location":"表 7"},"resource":"https://github.com/TalOved1/RtR","topic_name":"智能编程与修复","heat":615,"after":"2.1 s","prior":"2.8 s"},{"id":"deckard","name":"Deckard FFmpeg","field":"dev","topic":"video","route":"减少搜索与重复计算","date":"2026-12-13","task":"在缺少索引的 4K 视频中定位 20 秒处","scope":"阶段","ms":0.17,"timing":"报告值","baseline":"上游 FFmpeg","before_ms":11.94,"setup":"Xeon 6975P-C，4K60 HEVC MKV，单次 av_seek_frame","method":"按 Matroska 的 Cluster 边界二分查找，避开从头解析每个视频包。","caveat":"两者命中相同 PTS 20000。仅为定位调用，不能把它当成解码第一帧或完成视频导出的耗时。","source":{"type":"代码库","title":"timsoret/deckard-ffmpeg","url":"https://github.com/timsoret/deckard-ffmpeg","evidence":"https://github.com/timsoret/deckard-ffmpeg/blob/df646f7cc5a140c2ff6a4c798a4ec7f6f27aead3/README.md#L90-L96","location":"MKV seek 基准"},"topic_name":"视频编码与传输","heat":49,"after":"0.17 ms","prior":"11.94 ms"},{"id":"04258","name":"Superlog Photon","field":"dev","topic":"logs","route":"减少搜索与重复计算","date":"2026-12-02","task":"筛查一个含 100 行的系统日志窗口","scope":"任务","ms":0.084,"timing":"报告值","baseline":"LogMoE 三专家 LSTM 部分","before_ms":7.263,"setup":"单 CPU 核，四个未见系统，常规掩码与评分平均时间","method":"小型编码器只在新模板出现时参与工作，在线根据调查反馈调整窗口分数。","caveat":"最高 p99 为 0.163 ms。未见模板另需 9.2–12.3 ms 编码及哈希开销，不能与大模型每模板的调用延迟直接相除。","source":{"type":"预印本","title":"Superlog Photon 1.0: Matching Frontier LLM Accuracy in Log Anomaly Detection at 65,000x Lower Latency on CPU","url":"https://arxiv.org/abs/2612.04258v1","evidence":"https://arxiv.org/html/2612.04258v1#S5.SS5.p1.1","location":"§5.5、图 3"},"note":"基线只含 LSTM","topic_name":"日志与异常检测","heat":149,"after":"84 µs","prior":"7.263 ms"},{"id":"45769","name":"Moodist","field":"systems","topic":"distributed","route":"复用与预计算","date":"2026-12-29","task":"在两个机架间搬运并重排 671B 模型权重","scope":"任务","ms":496,"timing":"报告值","baseline":"PyTorch DTensor","before_ms":16080,"setup":"GB300 NVL72，训练端 32 卡到接收端 32 卡，BF16，1250 GiB，最慢进程中位数","method":"把源和目标的切分方式编译成通信操作，直接把所需分片送到目标设备。","caveat":"第一次编译另需 74.2 s，基于 NCCL 的定制收发用时 1.16 s。高频同步才值得摊这笔成本。","source":{"type":"预印本","title":"Moodist: GPU Collectives as CPU-Driven Compiled Plans","url":"https://arxiv.org/abs/2612.45769v1","evidence":"https://arxiv.org/html/2612.45769v1#S4.T3","location":"表 3、§4.3"},"note":"编译时间另计","resource":"https://github.com/facebookresearch/moodist","topic_name":"分布式训练与通信","heat":74,"after":"496 ms","prior":"16.08 s"},{"id":"05815","name":"RSInfer","field":"systems","topic":"serving","route":"调度与流水线","date":"2026-12-03","task":"让推理服务应用一处调度循环代码变更","scope":"任务","ms":1530,"timing":"报告值","baseline":"SGLang 热重启","before_ms":70890,"setup":"Qwen3.8，单卡 SM100，操作系统页缓存已热，禁用 CUDA Graph，五次中位数","method":"把常驻权重和运行逻辑分开，按依赖关系只重建变更影响到的组件。","caveat":"同项 vLLM 重启需 96.29 s。换磁盘权重则需 26.62 s，比 SGLang 的 24.83 s 还慢。","source":{"type":"预印本","title":"RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement","url":"https://arxiv.org/abs/2612.05815v1","evidence":"https://arxiv.org/html/2612.05815v1#A5.T6","location":"附录表 S6，A2 与 C1"},"resource":"https://github.com/open-agent-infra/RSInfer","topic_name":"大模型推理服务","heat":314,"after":"1.53 s","prior":"70.89 s"},{"id":"35218","name":"AgentENV","field":"systems","topic":"agents","route":"调度与流水线","date":"2026-12-21","task":"为编程智能体启动一个可执行沙箱","scope":"任务","ms":590,"timing":"报告值","baseline":"Docker 拉取并展开镜像","before_ms":3220,"setup":"DeepSWE 与 Terminal-Bench 轨迹回放，16 并发，中位数","method":"将文件和内存状态分层保存，启动时按需读取，避免每次先完整下载镜像。","caveat":"并发涨到 118 后增至 1.90 s。延后读取还可能把网络等待转移到第一次工具调用。","source":{"type":"预印本","title":"AgentENV: Scaling Execution Environments for AI Agents","url":"https://arxiv.org/abs/2612.35218v1","evidence":"https://arxiv.org/html/2612.35218v1#S8.SS2.SSS0.Px4.p1.1","location":"§8.2"},"topic_name":"智能体系统","heat":2017,"after":"590 ms","prior":"3.22 s"},{"id":"27524","name":"ESP · O₃","field":"systems","topic":"db","route":"减少搜索与重复计算","date":"2026-12-16","task":"为一千张表的分析查询制定半连接计划","scope":"阶段","ms":13.3,"timing":"报告值","baseline":"RPT+","before_ms":3100,"setup":"i9-13900K，随机树形查询，预载数据库，四次中位数","method":"借助连接树安排半连接顺序，避免建计划时反复扫描越来越大的关系集合。","caveat":"这是合成的千表查询。在百表时差距只有 3.3 对 0.43 ms，实际读取与计算仍要另计。","source":{"type":"预印本","title":"Optimal Optimization of Optimal Joins","url":"https://arxiv.org/abs/2612.27524v1","evidence":"https://arxiv.org/html/2612.27524v1#S8.SS2.p2.1","location":"图 11、§8.2"},"resource":"https://github.com/ucla-repl/o3","topic_name":"数据库查询","heat":47,"after":"13.3 ms","prior":"3.1 s"},{"id":"10445","name":"Anydev-Auto","field":"systems","topic":"gpu","route":"并行与内核优化","date":"2026-12-07","task":"让端侧机器人模型做一次推理","scope":"阶段","ms":920.9,"timing":"报告值","baseline":"LingBot-VA 原版 BF16","before_ms":9309.5,"setup":"Jetson AGX Thor，基于 FlashRT，自动调优在计时前完成","method":"让编程智能体改写推理路径，验收程序同时检查速度和正确性，再用历次结果更新验收提示。","caveat":"只有编程智能体时需要 2762.7 ms。设备端省下的时间需要用先期的代码搜索来换，不能外推到任务成功率。","source":{"type":"预印本","title":"Anydev-Auto: A Self-Improving System, from Human-in-the-Loop to Fully Automatic. Recursive Self-Improvement for AI Inference Infrastructure","url":"https://arxiv.org/abs/2612.10445v1","evidence":"https://arxiv.org/html/2612.10445v1#S4.SS1.p1.1","location":"表 4、§4.1"},"topic_name":"GPU 算子与推理优化","heat":131,"after":"920.9 ms","prior":"9.3095 s"},{"id":"02118","name":"ICC-AIRMap-CA","field":"systems","topic":"wireless","route":"模型替代与直接预测","date":"2026-12-01","task":"用 128 个测点校准整张无线电地图","scope":"任务","ms":56.6,"timing":"报告值","baseline":"ICC-AIRMap-GP","before_ms":1197.5,"setup":"200×200 网格，含地图生成、适配和不确定性估计，硬件未列","method":"把每次部署重新拟合高斯过程改成微调 12 个参数，再做一次交叉注意力前向。","caveat":"八个频段中，外推误差有六个占优。近测点插值仍常由高斯过程胜出。","source":{"type":"预印本","title":"In-Context Calibration of AI-Generated Radio Maps from Sparse Measurements","url":"https://arxiv.org/abs/2612.02118v1","evidence":"https://arxiv.org/html/2612.02118v1#S5.T2","location":"表 II、表 III"},"topic_name":"无线通信与网络","heat":154,"after":"56.6 ms","prior":"1.1975 s"},{"id":"13668","name":"B-LEgato","field":"systems","topic":"wireless","route":"调度与流水线","date":"2026-12-08","task":"走动时切换蓝牙广播音源","scope":"任务","ms":10,"timing":"报告值","baseline":"断开后重新扫描","before_ms":1000,"setup":"nRF54L15 广播系统，10 次步行，切换前后帧间隔中位数","method":"广播站同步时钟并预告相邻频道，接收端提前评估候选站，按时隙切换。","caveat":"74 次切换中 91% 没丢帧，最长间隔 30 ms。重扫组有 79 次切换，P90 为 3.44 s。","source":{"type":"预印本","title":"B-LEgato: Seamless Handover for Wide-Area Auracast","url":"https://arxiv.org/abs/2612.13668v1","evidence":"https://arxiv.org/html/2612.13668v1#A5.T4","location":"附表 4、§5"},"topic_name":"无线通信与网络","heat":154,"after":"10 ms","prior":"1 s"},{"id":"14394","name":"Yucca","field":"systems","topic":"agents","route":"调度与流水线","date":"2026-12-09","task":"把正在执行的智能体沙箱复制到另一台机器","scope":"任务","ms":90,"timing":"范围","baseline":"E2B + DFS，原文报告快 12.1–243.9 倍","before_ms":null,"setup":"真实 CXL 2.0 内存池，1–16 GB 沙箱，最多 16 个并发子实例，区间取高端","method":"把分支所需的内存页放在共享池，远端按需映射并在写入时复制，减少重传快照。","caveat":"分叉耗时 40–90 ms。纳入模型推理后，八种工作负载对 E2B 的端到端几何平均加速为 2.46 倍。","source":{"type":"预印本","title":"Life in the Fast Lane: Scaling Agent Sandboxes with Cross-Node Fan-Out","url":"https://arxiv.org/abs/2612.14394v1","evidence":"https://arxiv.org/html/2612.14394v1#S1.p11.1","location":"§1、图 12"},"lower_ms":40,"topic_name":"智能体系统","heat":2017,"after":"40–90 ms","prior":"—"},{"id":"32524","name":"SegLite-CT","field":"imaging","topic":"ct","route":"模型替代与直接预测","date":"2026-12-19","task":"分割一次全身 CT 中的 117 个结构","scope":"任务","ms":550,"timing":"报告值","baseline":"TotalSegmentator 3 mm","before_ms":13500,"setup":"单张 TITAN V 12 GB，89 例，3 mm 模型，每例端到端中位数","method":"用小型空洞卷积网络一次处理完整体积，减少重叠窗口反复计算。","caveat":"Dice 0.806 → 0.812，衡量边界的 NSD 从 0.933 降到 0.902。扩大扫描视野还会影响归一化。","source":{"type":"预印本","title":"SegLite-CT: Resource-Efficient Whole-Body CT Segmentation","url":"https://arxiv.org/abs/2612.32524v1","evidence":"https://arxiv.org/html/2612.32524v1#S3.T2","location":"表 2、附录 E10"},"resource":"https://github.com/uw-rad-mitrp/seglite-ct","topic_name":"CT 成像与分割","heat":113,"after":"550 ms","prior":"13.5 s"},{"id":"22206","name":"GenGR","field":"imaging","topic":"mri","route":"少步生成与蒸馏","date":"2026-12-14","task":"由稀疏心脏磁共振切片构建连续表示","scope":"任务","ms":270,"timing":"报告值","baseline":"逐人高斯拟合","before_ms":17000,"setup":"100 名测试对象，每隔一张短轴切片作为输入，推理卡未单列","method":"训练时学习高斯参数的条件分布，遇到新扫描直接采样，免去针对单个对象的优化。","caveat":"留出短轴 PSNR 15.67 → 21.88 dB。另一基线 CaLID 的 LPIPS 更低，视觉保真与失真指标没有同时最优。","source":{"type":"预印本","title":"From Fitting to Sampling: Fast and Controllable Generative Gaussian Representations for Sparse Cardiac MRI","url":"https://arxiv.org/abs/2612.22206v1","evidence":"https://arxiv.org/html/2612.22206v1#S4.T1","location":"表 1"},"topic_name":"磁共振成像","heat":221,"after":"270 ms","prior":"17 s"},{"id":"12525","name":"S-GRS","field":"imaging","topic":"ct","route":"少步生成与蒸馏","date":"2026-12-08","task":"将扇束 CT 的 90 个视角转换成平行束 180 视角","scope":"阶段","ms":69,"timing":"报告值","baseline":"CoIL + GRS 逐对象拟合","before_ms":637000,"setup":"RTX 4090，单张切片，Fan90 → Parallel180，仅投影估计","method":"离线学习几何间的投影变换，新对象一次前向就能得到目标正弦图。","caveat":"后续重建 PSNR 34.81 → 36.98 dB。计时只到投影变换结束，未涵盖扫描和最终重建。","source":{"type":"预印本","title":"Cross-Geometry Supervised Projection Learning for CT in Generalized Radon Space","url":"https://arxiv.org/abs/2612.12525v1","evidence":"https://arxiv.org/html/2612.12525v1#S4.T11","location":"表 XI、表 I"},"note":"离线训练与逐例拟合的区别","topic_name":"CT 成像与分割","heat":113,"after":"69 ms","prior":"637 s"},{"id":"43352","name":"DRF","field":"imaging","topic":"remote","route":"少步生成与蒸馏","date":"2026-12-27","task":"把卫星全色和多光谱观测融合为高清多波段图像","scope":"任务","ms":71,"timing":"报告值","baseline":"DDIF 的 500 步采样","before_ms":25490,"setup":"WV3，256 × 256，单 GPU，批量 1","method":"用确定性残差流直接预测缺失细节，把迭代扩散替换为一次网络调用。","caveat":"相同骨干的两步 ResShift 用 270 ms，光谱角 2.7596，DRF 为 2.7183。DDIF 改成两步也能到 142 ms。","source":{"type":"预印本","title":"DRF: Deterministic Residual Flow for Few-Step Pansharpening","url":"https://arxiv.org/abs/2612.43352v1","evidence":"https://arxiv.org/html/2612.43352v1#as1_A2.T1","location":"附录效率表 1"},"resource":"https://github.com/KonmaKanSinPack/DRF-Pansharpening","topic_name":"遥感影像与融合","heat":139,"after":"71 ms","prior":"25.49 s"},{"id":"38406","name":"Lensless Live","field":"imaging","topic":"inverse","route":"少步生成与蒸馏","date":"2026-12-23","task":"按下快门后让无镜头相机返回重建图像","scope":"任务","ms":738.52,"timing":"报告值","baseline":"旧迭代重建未列同设备对照","before_ms":null,"setup":"RTX 5080，取中心 512 × 512，159 帧，快门请求到服务器完成响应均值","method":"标定编码掩膜后先用维纳滤波反卷积，再用已蒸馏成一次前向的扩散模型修复图像。","caveat":"两步重建只占约 73 ms，拍摄与传输 JPEG 占 344 ms。响应终点在服务器，浏览器绘制另计。","source":{"type":"预印本","title":"Lensless Live: Real-Time Imaging with an Off-the-Shelf Camera","url":"https://arxiv.org/abs/2612.38406v1","evidence":"https://arxiv.org/html/2612.38406v1#S4.T1","location":"表 1、§4.1"},"note":"终点为服务端","topic_name":"计算成像与逆问题","heat":113,"after":"738.52 ms","prior":"—"},{"id":"08723","name":"ADAPT","field":"imaging","topic":"ct","route":"复用与预计算","date":"2026-12-05","task":"沿低剂量 CT 序列逐张去噪","scope":"单步","ms":472,"timing":"报告值","baseline":"ZS-N2N","before_ms":9860,"setup":"RTX 5090，AAPM-Mayo，连续切片中的后续目标，32 次更新","method":"迁移上一张的去噪与配准权重，依据对齐后的残差决定是否借用邻片信息。","caveat":"PSNR 36.63 dB。摊入中央切片的初始拟合后，每张平均 648 ms。更高质量的自适应停止需 11.07 s。","source":{"type":"预印本","title":"ADAPT: Adaptive Discrepancy Alignment for Pretraining-Free Test-Time Low-Dose CT Restoration","url":"https://arxiv.org/abs/2612.08723v1","evidence":"https://arxiv.org/html/2612.08723v1#A1.T3","location":"补表 S2、正文表 3"},"resource":"https://github.com/cv-cho/ADAPT","topic_name":"CT 成像与分割","heat":113,"after":"472 ms","prior":"9.86 s"},{"id":"26326","name":"KPSplat","field":"imaging","topic":"mri","route":"并行与内核优化","date":"2026-12-16","task":"从 13 条径向采样线重建一帧达到 32 dB 的 MRI","scope":"任务","ms":370,"timing":"报告值","baseline":"Toeplitz","before_ms":720,"setup":"RTX A6000，单帧，对齐 PSNR 门槛","method":"在投影域累加少量径向采样，避免每轮在整张过采样网格上做卷积。","caveat":"512 轮后几种径向算子都达到 34 dB。采样线变多时优势消失，若只要 30 dB，GROG 更早到达。","source":{"type":"预印本","title":"Projection-domain splatting for accelerating few-spoke radial MRI reconstruction","url":"https://arxiv.org/abs/2612.26326v1","evidence":"https://arxiv.org/html/2612.26326v1#S4.SS2.SSS1.p1.1","location":"图 3、§4.2"},"topic_name":"磁共振成像","heat":221,"after":"370 ms","prior":"720 ms"},{"id":"06445","name":"AmoRET","field":"science","topic":"astro","route":"模型替代与直接预测","date":"2026-12-03","task":"从热木星透射光谱反推大气参数分布","scope":"任务","ms":50,"timing":"报告值","baseline":"嵌套采样，约 30 分钟","before_ms":1800000,"setup":"单张 V100，同硬件逐条分析，先期生成样本和训练共 45 分钟","method":"摊掉反复模拟的成本，先用合成光谱训练后验估计器，再为每颗新行星直接推断。","caveat":"报告的边缘分布与采样结果相符。对弱信号参数仍难约束，换仪器与先验时须重新验证。","source":{"type":"预印本","title":"AmoRET: Amortised Multi-Target Retrievals of hot Jupiters with Simulation-Based Inference","url":"https://arxiv.org/abs/2612.06445v1","evidence":"https://arxiv.org/html/2612.06445v1#S3.SS3.SSS3.p3.1","location":"§3.3.3、§4.1"},"topic_name":"行星与光谱反演","heat":124,"after":"50 ms","prior":"≈ 30 min"},{"id":"23728","name":"Physics Dogma","field":"science","topic":"sim","route":"压缩表示","date":"2026-12-15","task":"模拟一个含五次碰撞的抓取与掉落实验","scope":"任务","ms":2915,"timing":"报告值","baseline":"完整坐标模型","before_ms":190820,"setup":"4.96 s 仿真时长，496 控制帧，附录单独测量","method":"从撞击过程的快照提取形变基，把 27783 个坐标压到 46 个，减少每帧要解的未知量。","caveat":"用撞击样本学到的基对初始挤压偏硬，刚度约为原来的 3.5 倍。若关注握力，需要把挤压也纳入训练。","source":{"type":"预印本","title":"Physics Dogma: Fast and High-Fidelity Multiphysics Simulation for Robotic Applications","url":"https://arxiv.org/abs/2612.23728v1","evidence":"https://arxiv.org/html/2612.23728v1#Sx1.SS7.SSS0.Px2.p1.1","location":"附录 G、§4.1"},"topic_name":"数值与物理仿真","heat":769,"after":"2.915 s","prior":"190.82 s"},{"id":"07658","name":"NG-RC","field":"science","topic":"forecast","route":"压缩表示","date":"2026-12-04","task":"每天重训次日电价预测器","scope":"任务","ms":720,"timing":"报告值","baseline":"LEAR","before_ms":86330,"setup":"单节点通用 CPU，德卢电力市场小时数据，10 次独立创建与训练均值","method":"把过去的观测组织成延迟特征，只对线性读出层做岭回归，避开迭代训练。","caveat":"留出年 MAE 从 17.94 降到 17.32 欧元/MWh。0.72 s 属于线性版，精度更高的集成版要 11.26 s。","source":{"type":"预印本","title":"Fast and accessible day-ahead electricity price forecasting with next-generation reservoir computing","url":"https://arxiv.org/abs/2612.07658v1","evidence":"https://arxiv.org/html/2612.07658v1#Sx2.T2","location":"表 2、训练耗时段"},"topic_name":"时序预测","heat":87,"after":"720 ms","prior":"86.33 s"},{"id":"33459","name":"Survey-anchored World Model","field":"science","topic":"sim","route":"模型替代与直接预测","date":"2026-12-20","task":"从一次勘测状态预测地下二氧化碳封存未来四年的变化","scope":"任务","ms":700,"timing":"报告值","baseline":"OPM Flow 全周期模拟 2.1–6.6 小时，跨度不同","before_ms":null,"setup":"RTX 2080 Ti，峰值 1.3 GB，含编码、四次状态更新、全网格解码和精修，未含读盘","method":"保持纵向地层，压缩横向状态。每次都从勘测锚点补回小尺度细节。","caveat":"基线覆盖 14.25 年，无法据此求同跨度加速比。训练还依赖 47 次模拟，适合反复尝试不同预测情景。","source":{"type":"预印本","title":"An autoregressive latent world model for forecasting three-dimensional CO2 storage states between monitoring surveys","url":"https://arxiv.org/abs/2612.33459v1","evidence":"https://arxiv.org/html/2612.33459v1#S3.SS4.p1.1","location":"§3.4、§5"},"note":"模拟时间跨度不同","topic_name":"数值与物理仿真","heat":769,"after":"700 ms","prior":"—"},{"id":"22657","name":"DABS","field":"science","topic":"sim","route":"并行与内核优化","date":"2026-12-14","task":"推演法国经济模型中企业、家庭和银行的 88 个季度","scope":"任务","ms":228,"timing":"报告值","baseline":"Wiese 等的单核模型，中位数","before_ms":39840,"setup":"38219 个智能体，同一服务器，H200 对 Xeon Platinum 8558 单核","method":"把多类主体与会计约束写进可微的 JAX 仿真器，批量更新状态，还能对可校准部分求导。","caveat":"单核版 DABS 为 1.072 s。这里对比单次模拟，包含多起点迭代的完整参数拟合远比一次模拟耗时。","source":{"type":"预印本","title":"Multi-Agent Differentiable Simulators","url":"https://arxiv.org/abs/2612.22657v1","evidence":"https://arxiv.org/html/2612.22657v1#S5.T4","location":"表 4、§5.1"},"note":"CPU 与 GPU 对比","topic_name":"数值与物理仿真","heat":769,"after":"228 ms","prior":"39.84 s"},{"id":"23256","name":"Hurricane Flood Emulator","field":"science","topic":"flood","route":"模型替代与直接预测","date":"2026-12-01","task":"生成一场飓风未来 18 小时的 109 幅社区水位图","scope":"摊销","ms":170,"timing":"均摊","baseline":"区域水动力模拟，约 7 小时","before_ms":25200000,"setup":"RTX 5090，模型已加载，单批 20 场均摊，含准备、解码和传输","method":"把水位场编码后递归预测，再解码回社区尺度，供批量筛选风暴情景。","caveat":"未见风暴的局部峰值相关系数 0.9935。训练需 9.5 小时，区域模拟覆盖更广，单独请求一次的延迟未知。","source":{"type":"预印本","title":"Deep learning for community-scale emulation of hurricane-driven coastal flooding with generalized stratified sampling","url":"https://arxiv.org/abs/2612.23256v1","evidence":"https://arxiv.org/html/2612.23256v1#S4.SS5.SSS1.p4.1","location":"§4.5、§5"},"note":"批量摊销且覆盖面积不同","topic_name":"洪涝与水文模拟","heat":87,"after":"均摊 170 ms","prior":"≈ 7 h"},{"id":"14447","name":"RF Field Surrogate","field":"science","topic":"sim","route":"模型替代与直接预测","date":"2026-12-09","task":"为一组 MRI 射频线圈参数预测三维场分布","scope":"任务","ms":3170,"timing":"报告值","baseline":"CST 全波仿真约 20–30 分钟","before_ms":1200000,"setup":"同一工作站，文中列 RTX 3070，20 个单线圈配置均值，基线取区间下端","method":"把线圈参数和空间坐标送入三维条件 U-Net，用仿真样本训练出可重复调用的代理模型。","caveat":"500 个测试案例全体积 RMSE 0.0955。双线圈强场区有低估，适合在已覆盖条件内做初筛。","source":{"type":"预印本","title":"CNN-Based Surrogate Prediction of MRI RF Field Maps from RF Coil Configuration Parameters: A Feasibility Study","url":"https://arxiv.org/abs/2612.14447v1","evidence":"https://arxiv.org/pdf/2612.14447v1#page=12","location":"PDF 第 12 页 §3.3"},"note":"旧耗时取区间下端","topic_name":"数值与物理仿真","heat":769,"after":"3.17 s","prior":"20–30 min"},{"id":"13770","name":"cuDSS × Chrono","field":"science","topic":"sim","route":"并行与内核优化","date":"2026-12-03","task":"求解柔性壳面模拟中的一次牛顿线性系统","scope":"阶段","ms":972.9,"timing":"报告值","baseline":"CPU Pardiso","before_ms":2460,"setup":"Threadripper PRO 7975WX 与 RTX PRO 6000 Max-Q，200×200 网格，冷求解中位数","method":"把 485817 维稀疏系统的分析、分解与回代放到 GPU，重复步骤还能复用结构分析。","caveat":"首次求解刚好跨过一秒。相同分辨率的十步模拟即使只分析一次，仍要 42 s。","source":{"type":"预印本","title":"GPU-Accelerated Linear Solvers for Implicit Multibody Dynamics","url":"https://arxiv.org/abs/2612.13770v1","evidence":"https://arxiv.org/html/2612.13770v1#S3.T1","location":"表 1、表 2"},"note":"GPU 与 CPU 对比","resource":"https://github.com/uwsbel/GPU-Linear-Systems","topic_name":"数值与物理仿真","heat":769,"after":"972.9 ms","prior":"2.46 s"},{"id":"04974","name":"Fit2Mix","field":"science","topic":"forecast","route":"模型替代与直接预测","date":"2026-12-03","task":"对一条新时间序列做零样本预测","scope":"任务","ms":66.8,"timing":"报告值","baseline":"TimesFM 2.5","before_ms":2233.6,"setup":"CPU 单线程，单序列请求，含即时拟合与三个起点的回测","method":"先拟合局部周期和残差，再让只有 2430 个共享参数的读出器根据可靠性混合预测。","caveat":"峰值常驻内存 57.2 MiB。同表 Chronos-2-small 为 153.5 ms。换到 GPU 后有多种基线能反超。","source":{"type":"预印本","title":"Fit2Mix: Zero-Shot Time Series Forecasting with 2k Parameters","url":"https://arxiv.org/abs/2612.04974v1","evidence":"https://arxiv.org/html/2612.04974v1#S6.SS3.p1.1","location":"§6.3、附录表 9"},"resource":"https://github.com/Oryxo/Fit2Mix","topic_name":"时序预测","heat":87,"after":"66.8 ms","prior":"2.2336 s"},{"id":"10976","name":"deblais","field":"compute","topic":"ot","route":"并行与内核优化","date":"2026-12-07","task":"求两组十万点之间的精确最优传输","scope":"任务","ms":662,"timing":"报告值","baseline":"Bonneel 单纯形阶段","before_ms":770000,"setup":"EPYC 9655，16 线程，两组独立二维随机点，三实例中位数","method":"网络单纯形按需寻找改进运输方案的边，避免显式保存全部点对代价。","caveat":"新法计完整求解，基线只计单纯形阶段。限定平方欧氏代价，不能把同一耗时推到任意代价矩阵。","source":{"type":"预印本","title":"deblais: A Network Simplex for Exact Optimal Transport in Linear Memory","url":"https://arxiv.org/abs/2612.10976v1","evidence":"https://arxiv.org/html/2612.10976v1#S12.T3","location":"表 3、§12"},"resource":"https://github.com/keckj/deblais","topic_name":"最优传输","heat":217,"after":"662 ms","prior":"770 s"},{"id":"07292","name":"FrugalCube","field":"compute","topic":"search","route":"减少搜索与重复计算","date":"2026-12-04","task":"为打乱的三阶魔方搜索尽可能短的解","scope":"任务","ms":890,"timing":"报告值","baseline":"CayleyPy 公开单网络复跑，200 例","before_ms":15900,"setup":"RTX A6000，DeepCubeA 一千题，带残局表，平均用时","method":"同时搜索魔方及其逆状态，接近目标八步时转入精确查表。","caveat":"千题最优解占 84.1%。同卡复跑的前 200 题上为 84.5% 对 77.5%。把时间放宽到 4.5 s，千题可到 92.5%。","source":{"type":"预印本","title":"FrugalCube: Compute-Efficient Learned Search from the Rubik's Cube to CNOT Synthesis","url":"https://arxiv.org/abs/2612.07292v1","evidence":"https://arxiv.org/html/2612.07292v1#A3.T10","location":"表 10、表 1、§4.2"},"note":"基线只复跑 200 例","resource":"https://github.com/Kiyogen24/FrugalCube","topic_name":"搜索与规划","heat":106,"after":"890 ms","prior":"15.9 s"},{"id":"08659","name":"ReCALL","field":"compute","topic":"grid","route":"复用与预计算","date":"2026-12-05","task":"快速筛出电网潮流中无法满足约束的负荷方案","scope":"阶段","ms":0.0197,"timing":"报告值","baseline":"每个场景独立运行 Clarabel","before_ms":2900,"setup":"单 CPU 核，pegase1354，3000 个测试场景，两个补充轮次","method":"先解少量样本，把不可行性条件存成半空间集合，新方案只需检查是否落入集合。","caveat":"离线共求解 248 次，在线识别 250 个不可行场景。筛查未命中的输入仍要交给求解器。","source":{"type":"预印本","title":"ReCALL: Re-Certified Affine Lagrangian Lower Bounds on ACOPF Across Load Profiles","url":"https://arxiv.org/abs/2612.08659v1","evidence":"https://arxiv.org/html/2612.08659v1#S5.T7","location":"表 VII、§V-F"},"note":"筛查与完整求解输出不同","resource":"https://github.com/srafiei95/OPFCertify.jl","topic_name":"电网与潮流优化","heat":119,"after":"19.7 µs","prior":"2.9 s"}]}</script>
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const {edition, items, fields, scopes, routes} = JSON.parse($('data').textContent);
+  const repo = edition.repository + '/blob/main/docs/';
+  const byId = new Map(items.map(r => [r.id, r]));
+  const index = new Map();
+  const pickOrder = new Map(edition.picks.map((id, i) => [id, i]));
+  const PAGE = 30;
+  const STORE = 'one-second:2026-12:stars';
+  const bookmarks = new Set();
+  try {
+    for (const i of JSON.parse(localStorage.getItem(STORE) || '[]')) {
+      if (byId.has(i)) bookmarks.add(i);
+    }
+  } catch {}
+  const clean = s => s.normalize('NFKC').toLowerCase().replace(/[-–_ ·\s]/g,'');
+  for (const r of items) {
+    index.set(r.id, clean([r.name, r.task, r.route, fields[r.field].label, fields[r.field].en, r.topic_name,
+      r.setup, r.method, r.caveat, r.baseline, r.date, r.after, r.prior, r.source.title, r.source.url, r.id === 'weng' ? 'Jiayi Weng WengJiayi Trinkle23897' : '',
+      r.resource || '', r.note || '', r.source.type, r.timing, scopes[r.scope]].join('\u0000')));
+  }
+  const initial = {q:'',field:'',route:'',scope:'',time:'',sort:'',base:false,saved:false,picks:false,id:''};
+  let state = {...initial}, limit = PAGE, timer;
+  const el = (tag, cls = '', content = '') => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (content !== '') n.textContent = content;
+    return n;
+  };
+  const link = (txt, href) => {
+    const n = el('a', '', txt + ' ↗');
+    n.href = href;
+    n.target = '_blank';
+    n.rel = 'noopener noreferrer';
+    return n;
+  };
+  const option = (id,key,text) => $(id).add(new Option(text,key));
+  function toast(message) {
+    clearTimeout(timer);
+    $('toast').textContent = message;
+    $('toast').hidden = false;
+    timer = setTimeout(() => $('toast').hidden = true, 2200);
+  }
+  function makeFilter(container, key, name, value, count) {
+    const btn = el('button', '', name);
+    btn.dataset.value = value;
+    if (count) btn.append(el('span','field-num',count));
+    btn.addEventListener('click', () => {
+      change(key, value);
+      if (key === 'field') $('catalog').scrollIntoView({block:'start'});
+    });
+    $(container).append(btn);
+  }
+  function saveURL() {
+    const params = new URLSearchParams();
+    for (const k of Object.keys(initial)) {
+      if (state[k]) params.set(k, state[k] === true ? '1' : state[k]);
+    }
+    const hash = params.toString();
+    try {
+      const url = new URL(location.href);
+      url.hash = hash;
+      history.replaceState(null, '', url.href);
+    } catch {}
+  }
+  function loadURL() {
+    const params = new URLSearchParams(location.hash.slice(1));
+    state = {...initial};
+    for (const k of ['field','route','sort','time']) {
+      const v = params.get(k);
+      if ([...$(k).options].some(o => o.value === v)) state[k] = v;
+    }
+    for (const k of ['base','saved','picks']) state[k] = params.get(k) === '1';
+    state.q = params.get('q') || '';
+    if (Object.hasOwn(scopes, params.get('scope') || '')) state.scope = params.get('scope');
+    const id = params.get('id');
+    if (byId.has(id)) state.id = id;
+    limit = PAGE;
+    render(true);
+    if (state.id) jumpToEntry();
+    else if (Object.keys(initial).some(k => state[k])) $('catalog').scrollIntoView();
+  }
+  function jumpToEntry() {
+    const n = $('p-' + state.id);
+    if (n) n.scrollIntoView({block:'start'});
+  }
+  function change(k, value) {
+    state[k] = value;
+    state.id = '';
+    limit = PAGE;
+    render();
+    saveURL();
+  }
+  function reset(jump) {
+    state = {...initial};
+    limit = PAGE;
+    render();
+    saveURL();
+    if (jump) $('catalog').scrollIntoView();
+  }
+  const press = (btn,v) => btn.setAttribute('aria-pressed',String(v));
+  function sync() {
+    for (const key of ['field','route','sort','time']) {
+      $(key).value = state[key];
+      $(key).classList.toggle('has',!!state[key]);
+    }
+    for (const k of ['saved','picks']) press($(k),state[k]);
+    for (const btn of $('fields').children) press(btn,btn.dataset.value === state.field);
+    for (const btn of $('scopes').children) press(btn,btn.dataset.value === state.scope);
+    $('base').checked = state.base;
+    if ($('search').value !== state.q) $('search').value = state.q;
+    $('saven').textContent = bookmarks.size;
+    $('clear').hidden = !Object.keys(initial).some(k => k !== 'id' && !!state[k]);
+  }
+  function results() {
+    const keywords = state.q.trim().split(/\s+/).map(clean).filter(Boolean);
+    return items.filter(r => {
+      if (state.field && r.field !== state.field) return false;
+      if (state.scope && r.scope !== state.scope) return false;
+      if (state.route && r.route !== state.route) return false;
+      if (state.base && r.before_ms == null) return false;
+      if (state.saved && !bookmarks.has(r.id)) return false;
+      if (state.picks && !pickOrder.has(r.id)) return false;
+      if (state.time === 'fast' && r.ms > 1000) return false;
+      if (state.time === 'cross' && !(r.before_ms > 1000 && r.ms <= 1000)) return false;
+      if (state.time === 'mid' && !(r.ms > 1000 && r.ms <= 3000)) return false;
+      if (state.time === 'long' && r.ms <= 3000) return false;
+      return keywords.every(word => index.get(r.id).includes(word));
+    }).sort((a,b) => {
+      if (state.sort === 'recent') return b.date.localeCompare(a.date);
+      if (state.sort === 'quick') return a.ms - b.ms;
+      if (state.sort === 'slow') return (b.before_ms || 0) - (a.before_ms || 0);
+      return (pickOrder.get(a.id) ?? 10000) - (pickOrder.get(b.id) ?? 10000);
+    });
+  }
+  function decorateStar(btn, r) {
+    const active = bookmarks.has(r.id);
+    press(btn,active);
+    btn.textContent = active ? '★' : '☆';
+    btn.title = (active ? '取消收藏 ' : '收藏 ') + r.name;
+    btn.setAttribute('aria-label',btn.title);
+  }
+  function star(btn, r) {
+    const removed = bookmarks.delete(r.id);
+    if (!removed) bookmarks.add(r.id);
+    decorateStar(btn, r);
+    $('saven').textContent = bookmarks.size;
+    try {
+      localStorage.setItem(STORE,JSON.stringify([...bookmarks]));
+      toast(removed ? '已取消收藏' : '已收藏到本机');
+    } catch {
+      toast('浏览器限制本地存储，收藏只在此页有效');
+    }
+    if (state.saved && removed) {
+      if (r.id === state.id) state.id = '';
+      render();
+      saveURL();
+    }
+  }
+  function detail(r) {
+    const box = el('div','detail');
+    box.id = 'details-' + r.id;
+    const line = el('div', 'meta');
+    const date = r.date + (r.updated ? ' · ' + r.updated.slice(5) + ' 增补' : '');
+    line.append(el('span','',date),el('span','',fields[r.field].label),el('span','',r.route),
+      link(r.topic_name + ' · 当月 ' + r.heat.toLocaleString('en') + ' 篇', repo + 'topics.md#t-' + r.topic));
+    const dl = el('dl');
+    for (const [name,text] of [['对照',r.baseline],['条件',r.setup],['做法',r.method],['边界',r.caveat]]) {
+      dl.append(el('dt','',name),el('dd','',text));
+    }
+    if (r.note) dl.append(el('dt','','注意'),el('dd','',r.note));
+    const links = el('div','links');
+    links.append(link(r.source.location,r.source.evidence),link(r.source.type,r.source.url));
+    if (r.resource) links.append(link('项目入口',r.resource));
+    if (['spansfm','weng'].includes(r.id)) {
+      links.append(link('复算记录',repo+'lab.md#'+(r.id === 'spansfm'?'span':'pen')));
+    }
+    const button = el('button','','复制条目链接');
+    button.addEventListener('click', async () => {
+      const base = edition.website || location.href.split('#')[0];
+      const url = base + '#id=' + encodeURIComponent(r.id);
+      try { await navigator.clipboard.writeText(url); toast('已复制条目链接'); }
+      catch { window.prompt('条目链接', url); }
+    });
+    links.append(button);
+    box.append(line,dl,el('p','pub',r.source.title),links);
+    return box;
+  }
+  function setExpanded(row, r, value) {
+    row.classList.toggle('open', value);
+    row.querySelector('.expand').setAttribute('aria-expanded',String(value));
+    row.querySelector('.fold').textContent = value ? '−' : '+';
+    let panel = row.querySelector('.detail');
+    if (value && !panel) {panel = detail(r); row.append(panel);}
+    if (panel) panel.hidden = !value;
+  }
+  function closeActive() {
+    if (!state.id) return;
+    const current = $('p-' + state.id);
+    if (current) setExpanded(current,byId.get(state.id),false);
+    state.id = '';
+  }
+  function rowFor(r,i) {
+    const row = el('article','entry');
+    row.id = 'p-' + r.id;
+    const main = el('div','entry-main');
+    const toggle = el('button','expand');
+    const headline = el('span','headline'), byline = el('span','byline');
+    byline.append(el('span','proj',r.name),el('span', ['阶段','摊销','首响'].includes(r.scope)?'tag warn':'tag',r.scope));
+    headline.append(byline,el('span','blurb',r.task));
+    const time = el('span','reading');
+    if (r.before_ms != null) time.append(el('span','prior',r.prior),el('span','arrow','→'));
+    time.append(el('span','val',r.after));
+    const sign = el('span','fold','+');
+    sign.setAttribute('aria-hidden','true');
+    toggle.append(el('span','seq',String(i+1).padStart(2,'0')),headline,time,sign);
+    const favorite = el('button','star');
+    decorateStar(favorite,r);
+    favorite.addEventListener('click',() => star(favorite,r));
+    toggle.addEventListener('click',() => {
+      const next = state.id !== r.id;
+      closeActive();
+      if (next) {state.id = r.id;setExpanded(row,r,true);}
+      saveURL();
+      if (row.getBoundingClientRect().top < 0) row.scrollIntoView({block:'start'});
+    });
+    main.append(toggle,favorite);
+    row.append(main);
+    setExpanded(row,r,state.id === r.id);
+    return row;
+  }
+  function render(fromUrl=false) {
+    const match = results();
+    const idx = match.findIndex(r => r.id === state.id);
+    if (idx < 0) state.id = '';
+    else if (fromUrl || idx >= limit) limit = Math.max(limit, Math.ceil((idx+1)/PAGE)*PAGE);
+    sync();
+    $('total').closest('.resultbar').classList.toggle('with-field', !!state.field);
+    $('total').textContent = match.length + ' 项工作' + (state.field ? ' · ' + fields[state.field].label : '');
+    $('items').replaceChildren(...match.slice(0,limit).map(rowFor));
+    $('empty').hidden = match.length > 0;
+    $('empty-title').textContent = state.saved && !bookmarks.size ? '收藏夹还是空的' : '没有符合条件的项目';
+    $('empty-note').textContent = state.saved && !bookmarks.size ? '点击项目旁的星号，就能在这里找到它。' : '换一个关键词，或减少筛选条件。';
+    const remaining = match.length - limit;
+    $('more').hidden = remaining <= 0;
+    if (remaining > 0) $('more').textContent = '再看 ' + Math.min(PAGE,remaining) + ' 项　↓　还有 ' + remaining + ' 项';
+  }
+  option('field','','全部领域');
+  makeFilter('fields','field','全部领域','',items.length);
+  for (const [k,f] of Object.entries(fields)) {
+    option('field',k,f.label);
+    makeFilter('fields','field',f.label,k,items.filter(r=>r.field===k).length);
+  }
+  makeFilter('scopes','scope','全部','');
+  for (const [key,name] of Object.entries(scopes)) makeFilter('scopes','scope',name,key);
+  option('route','','全部方法');
+  for (const route of routes) option('route',route,route);
+  $('pickn').textContent = edition.picks.length;
+  $('search').addEventListener('input', e=>change('q',e.target.value));
+  for (const k of ['field','route','time','sort']) $(k).addEventListener('change',e=>change(k,e.target.value));
+  for (const k of ['saved','picks']) $(k).addEventListener('click',()=>change(k,!state[k]));
+  $('base').addEventListener('change', e=>change('base',e.target.checked));
+  for (const k of ['restart','clear']) $(k).addEventListener('click',()=>reset(true));
+  $('more').addEventListener('click',()=>{
+    const firstNew = limit;
+    limit += PAGE;
+    render();
+    $('items').children[firstNew]?.querySelector('.expand').focus({preventScroll:true});
+  });
+  $('back').addEventListener('click',()=>window.scrollTo(0,0));
+  $('home').addEventListener('click',e=>{e.preventDefault();reset(false);window.scrollTo(0,0);});
+  document.querySelectorAll('[data-jump]').forEach(btn=>btn.addEventListener('click',()=>{
+    state = {...initial,id:btn.dataset.jump};
+    limit = PAGE;
+    render();
+    jumpToEntry();
+    saveURL();
+  }));
+  document.querySelector('.skip').addEventListener('click', e => {
+    e.preventDefault();
+    $('catalog').scrollIntoView();
+    $('search').focus({preventScroll:true});
+  });
+  window.addEventListener('hashchange',loadURL);
+  document.addEventListener('keydown',e=>{
+    if (e.key === 'Escape' && state.id) {closeActive(); saveURL();}
+    if (e.key === '/' && !e.altKey && !e.metaKey && !e.ctrlKey && !['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName)) {
+      e.preventDefault();
+      $('search').focus();
+      $('search').select();
+    }
+  });
+  loadURL();
+})();
+</script>
+</body>
+</html>

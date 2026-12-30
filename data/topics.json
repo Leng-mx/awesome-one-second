@@ -1,0 +1,297 @@
+{
+  "3d": {
+    "label": "三维重建与场景理解",
+    "pattern": "3d (?:scene understanding|reconstruction|scenes?|perception|shape reconstruction|object reconstruction|object detection|registration)|point cloud registration|surface reconstruction",
+    "count": 315
+  },
+  "3dgen": {
+    "label": "三维内容生成",
+    "pattern": "(?:image|text) to 3d|3d (?:object |shape |asset |content )?generation|3d generative",
+    "count": 64
+  },
+  "agentmem": {
+    "label": "智能体与模型记忆",
+    "pattern": "agent(?:ic)? memor(?:y|ies)|long term memor(?:y|ies)|linear attention|memory augmented (?:language|agent)|memory for (?:llm|agents)",
+    "count": 158
+  },
+  "agents": {
+    "label": "智能体系统",
+    "pattern": "(?:llm|ai|autonomous|language model|coding|software|task|multi) agents?|agentic (?:systems?|workflows?|reinforcement learning)",
+    "count": 2017
+  },
+  "animation": {
+    "label": "角色动画与运动生成",
+    "pattern": "(?:character|avatar|3d|2d|human|portrait|sprite|facial) animation|(?:human|character) motion generation|motion synthesis",
+    "count": 29
+  },
+  "asr": {
+    "label": "语音识别",
+    "pattern": "(?:automatic )?speech recognition|speech to text|asr",
+    "count": 176
+  },
+  "astro": {
+    "label": "行星与光谱反演",
+    "pattern": "exoplanets?|planetary atmospheres?|atmospheric retrievals?|transmission spectr(?:a|um)|spectral inversion",
+    "count": 124
+  },
+  "avatar": {
+    "label": "数字人与头像",
+    "pattern": "avatars?|digital humans?|human reconstruction|free viewpoint video",
+    "count": 47
+  },
+  "body": {
+    "label": "人体姿态与网格恢复",
+    "pattern": "human (?:pose|mesh|shape) (?:recovery|estimation|reconstruction)|3d pose estimation|human pose",
+    "count": 33
+  },
+  "coding": {
+    "label": "智能编程与修复",
+    "pattern": "code (?:agents?|generation|repair|editing|completion|llms?)|coding (?:assistants?|agents?)|program repair|swe bench",
+    "count": 615
+  },
+  "compile": {
+    "label": "编译器与构建",
+    "pattern": "compilers?|compilation|incremental build|program optimizations?|code optimization",
+    "count": 319
+  },
+  "context": {
+    "label": "长上下文推理",
+    "pattern": "long context|kv cach(?:e|es|ing)|context compression|prefill",
+    "count": 581
+  },
+  "ct": {
+    "label": "CT 成像与分割",
+    "pattern": "computed tomography|ct (?:reconstruction|denoising|images?|imaging|scans?|volumes?|segmentation)|low dose ct|ct based",
+    "count": 113
+  },
+  "db": {
+    "label": "数据库查询",
+    "pattern": "query (?:optimization|optimisation|execution|planning|processing)|join (?:order|optimization|planning)|database systems?|sql quer(?:y|ies)",
+    "count": 47
+  },
+  "depth": {
+    "label": "深度与立体匹配",
+    "pattern": "depth estimation|stereo matching|stereo vision|depth completion",
+    "count": 70
+  },
+  "det": {
+    "label": "目标检测",
+    "pattern": "object (?:detection|detectors?)|open vocabulary detection",
+    "count": 160
+  },
+  "dex": {
+    "label": "灵巧操作",
+    "pattern": "dexterous (?:hands?|manipulation|skills?|control|robots?)|in hand manipulation|robotic hands?",
+    "count": 131
+  },
+  "distributed": {
+    "label": "分布式训练与通信",
+    "pattern": "distributed (?:training|inference|deep learning)|collective communication|gpu clusters?|model parallelism|data parallelism|all reduce",
+    "count": 74
+  },
+  "drive": {
+    "label": "自动驾驶与仿真",
+    "pattern": "autonomous (?:driving|vehicles?)|driving simulators?|traffic (?:simulation|scene generation)|closed loop driving",
+    "count": 254
+  },
+  "editing": {
+    "label": "图像编辑与上色",
+    "pattern": "image (?:editing|manipulation|harmonization|colorization|colourization)|style transfer|image to image",
+    "count": 111
+  },
+  "flood": {
+    "label": "洪涝与水文模拟",
+    "pattern": "floods?|flooding|hydrodynamic (?:simulation|model)s?|hydrological (?:forecasts?|modeling|prediction)|storm surge",
+    "count": 87
+  },
+  "forecast": {
+    "label": "时序预测",
+    "pattern": "time series forecast(?:s|ing)?|time series prediction|temporal forecasting|electricity price forecasting|load forecasting",
+    "count": 87
+  },
+  "gpu": {
+    "label": "GPU 算子与推理优化",
+    "pattern": "gpu kernels?|kernel (?:generation|optimization|fusion)|cuda kernels?|inference (?:optimization|acceleration)|efficient inference",
+    "count": 131
+  },
+  "grasp": {
+    "label": "机器人抓取",
+    "pattern": "grasping|grasps|grasp (?:generation|detection|planning|synthesis)|pre grasp",
+    "count": 120
+  },
+  "grid": {
+    "label": "电网与潮流优化",
+    "pattern": "optimal power flow|power systems?|power grids?|electricity markets?|power flow",
+    "count": 119
+  },
+  "ground": {
+    "label": "视觉与空间定位",
+    "pattern": "visual grounding|spatial grounding|referring expression|object localization|phrase grounding",
+    "count": 116
+  },
+  "gs": {
+    "label": "高斯表示与渲染",
+    "pattern": "gaussian splatt?ing|[23]dgs|gaussian primitives|gaussian (?:scene |image )?representations?|gaussian rasterization",
+    "count": 250
+  },
+  "gui": {
+    "label": "界面智能体与操作理解",
+    "pattern": "gui agents?|computer use|mobile agents?|gui (?:automation|grounding|understanding)|screen understanding|web agents?",
+    "count": 103
+  },
+  "inverse": {
+    "label": "计算成像与逆问题",
+    "pattern": "lensless|computational imaging|image reconstruction|image restoration|inverse imaging",
+    "count": 113
+  },
+  "lidar": {
+    "label": "激光雷达与场景补全",
+    "pattern": "lidar|li dar|point cloud completion|scene completion",
+    "count": 181
+  },
+  "logs": {
+    "label": "日志与异常检测",
+    "pattern": "anomaly detection|log analysis|log parsing|log anomaly|log monitoring",
+    "count": 149
+  },
+  "lora": {
+    "label": "微调与上下文学习",
+    "pattern": "in context learning|low rank adaptation|lora|parameter efficient fine tuning",
+    "count": 463
+  },
+  "motion": {
+    "label": "人体运动生成",
+    "pattern": "human motion|motion generation|motion synthesis|motion capture|human scene interaction",
+    "count": 163
+  },
+  "mri": {
+    "label": "磁共振成像",
+    "pattern": "magnetic resonance imaging|mri|mr imaging|mr reconstruction",
+    "count": 221
+  },
+  "nav": {
+    "label": "视觉导航",
+    "pattern": "vision language navigation|object goal navigation|visual navigation|embodied navigation|robot navigation|objectnav",
+    "count": 100
+  },
+  "ocr": {
+    "label": "文字与公式识别",
+    "pattern": "ocr|optical character recognition|text recognition|formula recognition|handwriting recognition|document parsing",
+    "count": 91
+  },
+  "ot": {
+    "label": "最优传输",
+    "pattern": "optimal transport|wasserstein distance|optimal assignment|earth mover s distance",
+    "count": 217
+  },
+  "pose": {
+    "label": "相机与物体位姿",
+    "pattern": "(?:object|camera|6d|6 dof|relative) pose|camera localization|pose estimation",
+    "count": 175
+  },
+  "rag": {
+    "label": "检索与多跳问答",
+    "pattern": "information retrieval|retrieval augmented generation|multi hop (?:question|qa|retrieval|reasoning)|query rewriting|query understanding|document retrieval|semantic search",
+    "count": 243
+  },
+  "remote": {
+    "label": "遥感影像与融合",
+    "pattern": "remote sensing|pan sharpening|pansharpening|multispectral imaging|satellite imagery",
+    "count": 139
+  },
+  "rua": {
+    "label": "机器人智能体与操作",
+    "pattern": "robot use agents?|robot(?:ic)? manipulation|robot policies|robot learning|embodied agents?|embodied ai|robot control|robotic agents?",
+    "count": 711
+  },
+  "search": {
+    "label": "搜索与规划",
+    "pattern": "tree search|beam search|heuristic search|pomdps?|combinatorial search|search based planning",
+    "count": 106
+  },
+  "seg": {
+    "label": "图像分割",
+    "pattern": "image segmentation|instance segmentation|semantic segmentation|segmentation masks?",
+    "count": 197
+  },
+  "serving": {
+    "label": "大模型推理服务",
+    "pattern": "llm (?:serving|inference)|model serving|inference servers?|inference engines?|serving (?:systems?|llms)",
+    "count": 314
+  },
+  "sfm": {
+    "label": "多视图几何与位姿",
+    "pattern": "structure from motion|sfm|multi view (?:geometry|stereo|reconstruction)|bundle adjustment|camera pose|image matching",
+    "count": 127
+  },
+  "sim": {
+    "label": "数值与物理仿真",
+    "pattern": "numerical simulations?|physics (?:based )?(?:simulators?|simulations?)|finite elements?|agent based (?:models?|simulation)|multiphysics|surrogate model(?:s|ing)?",
+    "count": 769
+  },
+  "slam": {
+    "label": "建图与定位",
+    "pattern": "slam|simultaneous localization and mapping|semantic mapping|visual odometry",
+    "count": 80
+  },
+  "t2i": {
+    "label": "文生图",
+    "pattern": "text to image|image synthesis|image generation|t2i",
+    "count": 292
+  },
+  "traj": {
+    "label": "轨迹与运动规划",
+    "pattern": "motion planning|trajectory (?:planning|optimization|generation)|model predictive control|path planning",
+    "count": 247
+  },
+  "tts": {
+    "label": "语音合成",
+    "pattern": "text to speech|tts|speech synthesis|voice cloning",
+    "count": 97
+  },
+  "vector": {
+    "label": "向量检索",
+    "pattern": "vector (?:retrieval|search|databases?|index)|nearest neighbou?r search|dense retrieval|multi vector retrieval|ann search",
+    "count": 86
+  },
+  "video": {
+    "label": "视频编码与传输",
+    "pattern": "video (?:codec|codecs|coding|decoding|encoding|compression|streaming)|neural video compression|compressed video",
+    "count": 49
+  },
+  "videoedit": {
+    "label": "视频编辑",
+    "pattern": "video editing|video to video|video stylization|video manipulation|video translation|video reenactment",
+    "count": 41
+  },
+  "videogen": {
+    "label": "视频合成",
+    "pattern": "video (?:generation|synthesis|diffusion)|text to video|image to video|generative video",
+    "count": 420
+  },
+  "videoqa": {
+    "label": "视频理解与问答",
+    "pattern": "video (?:question answering|understanding|reasoning|qa)|videoqa|video language models?",
+    "count": 166
+  },
+  "vla": {
+    "label": "视觉语言动作模型",
+    "pattern": "vision language action|vlas?|language conditioned manipulation",
+    "count": 505
+  },
+  "voice": {
+    "label": "实时语音交互",
+    "pattern": "voice (?:agents?|assistants?)|spoken (?:dialogue|dialog|language understanding|question answering)|audio language models?|speech to speech|full duplex|audio question answering",
+    "count": 124
+  },
+  "wireless": {
+    "label": "无线通信与网络",
+    "pattern": "wireless (?:communications?|networks?|channels?|systems?)|bluetooth|radio maps?|wireless sensing",
+    "count": 154
+  },
+  "world": {
+    "label": "世界模型",
+    "pattern": "world (?:models?|modeling|action models?)|action conditioned video|interactive video generation",
+    "count": 777
+  }
+}
