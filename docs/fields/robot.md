@@ -1,372 +1,323 @@
-[一秒量级](../../README.md)　/　领域 06　/　Robotics
+[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Robot Manipulation
 
 <a id="overview"></a>
 
-# 机器人操作与具身智能
+# Robot Manipulation
 
-一次决策之后还有多少动作要执行？这里也记录换工具、换物体和失败后恢复所需的时间。
+Robot policies, action generation, failure detection and adaptation.
 
-**18 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=robot)
+**18 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=robot) · [Timing definitions](../method.md#clock)
 
-| 工作 | 交付结果 | 口径 | 之前 → 现在 |
-|---|---|---|---:|
-| [翁家翌 · Heuristic Learning](#p-weng) | 笔粗 10% 后重算灵巧手的握法 | 任务 | **1.3 s** |
-| [Lento 1.0](#p-18627) | 根据桌面观测生成下一条可执行指令 | 单步 | 2.53 s → **890 ms** |
-| [EdgeWAM](#p-08581) | 在边缘设备上生成一段双臂动作 | 单步 | 1.0444 s → **122 ms** |
-| [Spec-WAM](#p-29141) | 收到新观测后尽快给出机器人动作 | 单步 | 5.0095 s → **146.68 ms** |
-| [PyRUA-Coder 1.0](#p-17172) | 用一轮 Python 代码安排多条机械臂指令 | 单步 | 12.9 s → **910 ms** |
-| [ReFlex](#p-42731) | 判断机器人是否正在失败，需要接管 | 单步 | 2.4 s → **180 ms** |
-| [LongContextVLA](#p-03534) | 带百万视觉 token 的机器人决策 | 单步 | 370.6 s → **824 ms** |
-| [CoRe-WAM](#p-36925) | 同时预测下一段视频和机械臂动作 | 单步 | 5.4437 s → **281.38 ms** |
-| [FlashRobo](#p-36461) | 保留推理过程，缩短机器人策略每轮思考时间 | 阶段 | 4.3 s → **推算 1.3 s** |
-| [WM4VLA](#p-17132) | 预演机械臂稍后会看到的画面 | 阶段 | 4.1787 s → **31.3 ms** |
-| [SPAR-9B](#p-22941) | 从多相机观测输出一步机器人动作 | 单步 | 1.8229 s → **148.7 ms** |
-| [vla-hip](#p-13120) | 用一块集成显卡运行 π₀.₅ 策略 | 单步 | 1.586 s → **129.4 ms** |
-| [PodeRUA-2B](#p-45377) | 生成一次可执行的指点和操作代码 | 单步 | 1.17 s → **220 ms** |
-| [LiteVA](#p-07734) | 在边缘设备上输出一整块 50 个动作 | 单步 | 113.9 ms → **14.2 ms** |
-| [FAR](#p-07966) | 根据视觉世界模型生成一块机器人动作 | 单步 | 46.74 ms → **7.81 ms** |
-| [CUE-VLA](#p-01383) | 决定机械臂下一个控制动作 | 单步 | 35.74 ms → **11.18 ms** |
-| [FocalRoute](#p-16444) | 压缩双视角输入后生成操控指令 | 单步 | 27.39 ms → **16.76 ms** |
-| [Fast-RUA](#p-06021) | 根据机器人观测生成一条完整工具调用 | 单步 | **&lt; 1 s** |
-
-只有一个读数时，来源未列可并排的旧耗时。比较前请先核对输入与计时范围。
-
----
+[Pen Spinning (Jiayi Weng)](#p-weng) · [Lento 1.0](#p-18627) · [EdgeWAM](#p-08581) · [Spec-WAM](#p-29141) · [PyRUA-Coder 1.0](#p-17172) · [ReFlex](#p-42731) · [LongContextVLA](#p-03534) · [CoRe-WAM](#p-36925) · [FlashRobo](#p-36461) · [WM4VLA](#p-17132) · [SPAR-9B](#p-22941) · [vla-hip](#p-13120) · [PodeRUA-2B](#p-45377) · [LiteVA](#p-07734) · [FAR](#p-07966) · [CUE-VLA](#p-01383) · [FocalRoute](#p-16444) · [Fast-RUA](#p-06021)
 
 <a id="p-weng"></a>
 
-### 01　翁家翌 · Heuristic Learning
+## Pen Spinning (Jiayi Weng)
 
-**笔粗 10% 后重算灵巧手的握法**　·　**1.3 s**　·　整项任务
+[Beating Neural Nets with Code (Jiayi Weng)](https://trinkle23897.github.io/beating-neural-nets/) · 2026-12-24 · updated 2026-12-28
 
-**对照**　原握法直接迁移，未列重训时间。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Adapt a pen-spinning policy to a 10% thicker pen |
+| Time | [**1.3 s**](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-unitree) |
+| Baseline | Original grip transferred unchanged, no retraining time |
+| Setup | Simulation, eight seconds of recorded motion as input, joint-angle recomputation and code output, hardware unspecified |
+| Method | A 365-byte loop encodes the spinning motion. Changing the grip adapts it to a new diameter without trial drops on the new pen. |
+| Trade-offs | The author reports 84.9% to 90.1% success on 1,024 paired drops. The time excludes policy discovery, trajectory capture and the 60 s evaluation. |
+| Comparison | Jiayi Weng gives no time for a new search from scratch. |
 
-**条件**　仿真。读入旧笔 8 s 轨迹，计算关节角并写回代码，未列计时设备。
-
-**做法**　把已解决的转笔动作固化为 365 字节的循环程序，换直径时只改握姿，省掉在新笔上反复试投。
-
-**边界**　同一批 1024 次粗笔投放成功率从 84.9% 升至 90.1%。1.3 s 不含首次搜索策略、采集轨迹或 60 s 评测。
-
-**比较时注意**　未报告从头搜索时间。
-
-[博客 · 2026-12-24，12-28 增补](https://trinkle23897.github.io/beating-neural-nets/)　·　[12 月 28 日增补、附录 A.4](https://trinkle23897.github.io/beating-neural-nets/#zh-appendix-unitree)　·　[项目入口](https://github.com/Trinkle23897/beating-neural-nets/tree/bbf62bc062c414a93d293769867ca0a9adfae2ae/unitree)　·　[本地复算](../lab.md#pen)　·　[灵巧操作 · 131 篇](../topics.md#t-dex)　·　[回到目录](#overview)
-
----
+[Blog](https://trinkle23897.github.io/beating-neural-nets/) · [Repo](https://github.com/Trinkle23897/beating-neural-nets/tree/bbf62bc062c414a93d293769867ca0a9adfae2ae/unitree) · [Dec 28 update, Appendix A.4](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-unitree) · [Dexterous manipulation](../topics.md#t-dex) · [Reproduction](../lab.md#pen) · [↑ Index](#overview)
 
 <a id="p-18627"></a>
 
-### 02　Lento 1.0
+## Lento 1.0
 
-**根据桌面观测生成下一条可执行指令**　·　2.53 s → **890 ms**　·　单步决策
+[Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces](https://arxiv.org/abs/2612.18627v1) · 2026-12-11
 
-**对照**　Base Qwen。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Issue a robot command from a tabletop observation |
+| Time | 2.53 s → [**890 ms**](https://arxiv.org/html/2612.18627v1#S3.T3) |
+| Baseline | Base Qwen |
+| Setup | Physical Franka, 8 × H100 in the cloud, 40 trials, observation arrival to action packet |
+| Method | A compact semantic scene description lets the model invoke existing robot skills with short Python snippets. |
+| Trade-offs | Success rose from 30% to 82.5%. Timing excludes initial warmup and upload. A full episode took 70.8 s. |
 
-**条件**　Franka 实机，8 × H100 云端，40 次试验，观测到达至动作包就绪。
-
-**做法**　把场景压成紧凑的语义表示，让模型用短 Python 片段调用机器人已有的操作。
-
-**边界**　成功率 30% → 82.5%。计时剔除首次预热和网络上传，完整回合仍需 70.8 s。
-
-[预印本 · 2026-12-11](https://arxiv.org/abs/2612.18627v1)　·　[表 3、附录 14.1](https://arxiv.org/html/2612.18627v1#S3.T3)　·　[项目入口](https://lento-1.github.io)　·　[机器人智能体与操作 · 711 篇](../topics.md#t-rua)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.18627v1) · [Project](https://lento-1.github.io) · [Table 3, Appendix 14.1](https://arxiv.org/html/2612.18627v1#S3.T3) · [Robot agents and manipulation](../topics.md#t-rua) · [↑ Index](#overview)
 
 <a id="p-08581"></a>
 
-### 03　EdgeWAM
+## EdgeWAM
 
-**在边缘设备上生成一段双臂动作**　·　1.0444 s → **122 ms**　·　单步决策
+[EdgeWAM: An Efficient One-Step World Action Model for Low-Cost Edge Device Manipulation](https://arxiv.org/abs/2612.08581v1) · 2026-12-05
 
-**对照**　π₀.₅。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Generate bimanual actions on an edge device |
+| Time | 1.0444 s → [**122 ms**](https://arxiv.org/html/2612.08581v1#S4.T4) |
+| Baseline | π₀.₅ |
+| Setup | Jetson Orin NX 16 GB, three physical tasks, 200 runs after ten warmups |
+| Method | Grouped readouts from shallow video layers feed a one-step decoder that incorporates kinematics. |
+| Trade-offs | Memory fell from 8.1 to 6.0 GB. Mean success on the three tasks fell from 76.7% to 71.7% with a regression on pick-and-place. |
 
-**条件**　Jetson Orin NX 16 GB，实机三类操作，预热 10 次后测 200 次。
-
-**做法**　保留视频骨干的浅层表示，分组读出特征，再用考虑运动学的一步解码器替代迭代去噪。
-
-**边界**　内存 8.1 → 6.0 GB，三项实机平均成功率 76.7% → 71.7%。速度提升伴随抓放任务退步。
-
-[预印本 · 2026-12-05](https://arxiv.org/abs/2612.08581v1)　·　[表 4、附录表 A9](https://arxiv.org/html/2612.08581v1#S4.T4)　·　[世界模型 · 777 篇](../topics.md#t-world)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.08581v1) · [Table 4, Appendix Table A9](https://arxiv.org/html/2612.08581v1#S4.T4) · [World models](../topics.md#t-world) · [↑ Index](#overview)
 
 <a id="p-29141"></a>
 
-### 04　Spec-WAM
+## Spec-WAM
 
-**收到新观测后尽快给出机器人动作**　·　5.0095 s → **146.68 ms**　·　单步决策
+[Spec-WAM: Efficient World-Action Models with Feedback-Grounded Speculative Inference](https://arxiv.org/abs/2612.29141v1) · 2026-12-17
 
-**对照**　Next Forcing 原生推理。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Respond to a fresh robot observation |
+| Time | 5.0095 s → [**146.68 ms**](https://arxiv.org/html/2612.29141v1#S4.T2) |
+| Baseline | Native Next Forcing inference |
+| Setup | RoboTwin 2.0, one H100 for the baseline and two H100s for Spec-WAM, uncompiled mean |
+| Method | The model proposes future frames and actions in advance. Incoming observations trigger verification and recomputation only when needed. |
+| Trade-offs | Mean success moved from 93.46% to 93.23%. With one GPU, four video steps and batched action solving, Table 5 reports 328.08 to 157.85 ms. |
+| Comparison | GPU counts differ. |
 
-**条件**　RoboTwin 2.0，基线一张 H100，新配置两张 H100，未编译，平均时间。
-
-**做法**　提前生成候选未来视频与动作，观测到达后验证，失败时才重算。
-
-**边界**　平均成功率 93.46% → 93.23%。对齐四步视频、批处理动作解算和单卡后，表 5 的差距缩小为 328.08 → 157.85 ms。
-
-**比较时注意**　单卡与双卡对比。
-
-[预印本 · 2026-12-17](https://arxiv.org/abs/2612.29141v1)　·　[表 2、表 5、§5.1](https://arxiv.org/html/2612.29141v1#S4.T2)　·　[世界模型 · 777 篇](../topics.md#t-world)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.29141v1) · [Tables 2 and 5, §5.1](https://arxiv.org/html/2612.29141v1#S4.T2) · [World models](../topics.md#t-world) · [↑ Index](#overview)
 
 <a id="p-17172"></a>
 
-### 05　PyRUA-Coder 1.0
+## PyRUA-Coder 1.0
 
-**用一轮 Python 代码安排多条机械臂指令**　·　12.9 s → **910 ms**　·　单步决策
+[PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent](https://arxiv.org/abs/2612.17172v1) · 2026-12-10
 
-**对照**　PEAR，RTX 5090，引用值。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Plan multiple arm commands in one Python turn |
+| Time | 12.9 s → [**910 ms**](https://arxiv.org/html/2612.17172v1#S5.SS1.p3.1) |
+| Baseline | Published PEAR figure on RTX 5090 |
+| Setup | LIBERO, 48 GB RTX 4090 shared with segmentation and stereo depth |
+| Method | Short programs replace verbose reasoning. A multi-token head trained on robot code proposes blocks for verification. |
+| Trade-offs | Mean output dropped from 2,850 to 154 tokens per turn. The arm still needs to execute the program. |
+| Comparison | Cross-device comparison. |
 
-**条件**　LIBERO，48 GB RTX 4090，与分割和立体深度共用显卡。
-
-**做法**　将自然语言推理改写成短程序，用机器人代码训练多 token 预测头，再成块验收草稿。
-
-**边界**　每轮平均输出从 2850 减到 154 个 token。硬件不同，生成一轮代码后，实体机械臂还要执行。
-
-**比较时注意**　跨设备引用。
-
-[预印本 · 2026-12-10](https://arxiv.org/abs/2612.17172v1)　·　[图 8、§5.1](https://arxiv.org/html/2612.17172v1#S5.SS1.p3.1)　·　[项目入口](https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder)　·　[机器人智能体与操作 · 711 篇](../topics.md#t-rua)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.17172v1) · [Repo](https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder) · [Figure 8, §5.1](https://arxiv.org/html/2612.17172v1#S5.SS1.p3.1) · [Robot agents and manipulation](../topics.md#t-rua) · [↑ Index](#overview)
 
 <a id="p-42731"></a>
 
-### 06　ReFlex
+## ReFlex
 
-**判断机器人是否正在失败，需要接管**　·　2.4 s → **180 ms**　·　单步决策
+[ReFlex: Real-Time Failure Monitoring and Pose-Adaptive Recovery Across Tasks](https://arxiv.org/abs/2612.42731v1) · 2026-12-26
 
-**对照**　去除网络开销的 VLM 监视器。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Detect robot failure and request intervention |
+| Time | 2.4 s → [**180 ms**](https://arxiv.org/html/2612.42731v1#S3.T2) |
+| Baseline | VLM monitor excluding network overhead |
+| Setup | RTX 5090, LIBERO-Object, 60 episodes measured three times each, matched false alarms |
+| Method | A risk monitor learns from failures and calibrates on a few demonstrations. Recovery adapts to current object positions. |
+| Trade-offs | Both methods raised 3 false alarms in 20 trials. Failures detected rose from 25/40 to 27/40. Detection still lagged actual failure by 1.4 s on average. |
 
-**条件**　RTX 5090，LIBERO-Object，60 回合各测三次，匹配误报数。
-
-**做法**　从既有失败示例学习风险监视器，使用少量演示校准，触发后再按当前物体位置调整恢复动作。
-
-**边界**　两者都误报 3/20，识别失败从 25/40 升到 27/40。实际发现失败仍平均滞后 1.4 s。
-
-[预印本 · 2026-12-26](https://arxiv.org/abs/2612.42731v1)　·　[表 II、§III-B](https://arxiv.org/html/2612.42731v1#S3.T2)　·　[机器人智能体与操作 · 711 篇](../topics.md#t-rua)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.42731v1) · [Table II, §III-B](https://arxiv.org/html/2612.42731v1#S3.T2) · [Robot agents and manipulation](../topics.md#t-rua) · [↑ Index](#overview)
 
 <a id="p-03534"></a>
 
-### 07　LongContextVLA
+## LongContextVLA
 
-**带百万视觉 token 的机器人决策**　·　370.6 s → **824 ms**　·　单步决策
+[LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning](https://arxiv.org/abs/2612.03534v1) · 2026-12-02
 
-**对照**　全量重算历史。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Choose an action with a million visual tokens |
+| Time | 370.6 s → [**824 ms**](https://arxiv.org/html/2612.03534v1#S5.SS0.SSS0.Px2.p1.1) |
+| Baseline | Full history recomputation |
+| Setup | One H100, about 13,900 historical images, cached prefix |
+| Method | Incremental visual and state updates preserve history while grouped decoding runs reasoning and action generation in parallel. |
+| Trade-offs | The initial cache fill is separate. Mean success on two physical memory tasks was 74.4%. This does not establish that the policy uses every token. |
 
-**条件**　单张 H100，约 1.39 万张历史图像，缓存已有前缀。
-
-**做法**　保留视觉历史和模型状态，新观测只做增量更新，推理与动作分组并行解码。
-
-**边界**　单次决策计时不含首次填满缓存。另测两类真机记忆任务平均成功率 74.4%，未证明百万 token 都被有效利用。
-
-[预印本 · 2026-12-02](https://arxiv.org/abs/2612.03534v1)　·　[§5 Q2、图 6](https://arxiv.org/html/2612.03534v1#S5.SS0.SSS0.Px2.p1.1)　·　[项目入口](https://jwbkim.github.io/longcontextvla/)　·　[视觉语言动作模型 · 505 篇](../topics.md#t-vla)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.03534v1) · [Project](https://jwbkim.github.io/longcontextvla/) · [§5 Q2, Figure 6](https://arxiv.org/html/2612.03534v1#S5.SS0.SSS0.Px2.p1.1) · [Vision-language-action models](../topics.md#t-vla) · [↑ Index](#overview)
 
 <a id="p-36925"></a>
 
-### 08　CoRe-WAM
+## CoRe-WAM
 
-**同时预测下一段视频和机械臂动作**　·　5.4437 s → **281.38 ms**　·　单步决策
+[CoRe-WAM: Condition-Aligned Distillation and Recurrent Action Refinement for Efficient World-Action Models](https://arxiv.org/abs/2612.36925v1) · 2026-12-22
 
-**对照**　LingBot-VA 教师模型。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Predict video and arm actions together |
+| Time | 5.4437 s → [**281.38 ms**](https://arxiv.org/html/2612.36925v1#S4.T4) |
+| Baseline | LingBot-VA teacher |
+| Setup | NVIDIA PRO 6000, RoboTwin 2.0, mean per recurrent chunk after initialization |
+| Method | Training aligns conditioning between video and action branches so a single action evaluation can use predicted visual information. |
+| Trade-offs | Video and action took 143.81 and 137.58 ms. Table 1 reports 83.39% success for the one-step setting and 91.25% for the teacher. |
 
-**条件**　NVIDIA PRO 6000，RoboTwin 2.0，循环阶段每块均值，排除初始化。
-
-**做法**　在训练中让视频与动作分支的条件对齐，让动作只求值一次也能使用预测的视觉信息。
-
-**边界**　视频与动作分别用 143.81 和 137.58 ms。表 1 的单步档成功率 83.39%，低于教师报告的 91.25%。
-
-[预印本 · 2026-12-22](https://arxiv.org/abs/2612.36925v1)　·　[表 4、表 1](https://arxiv.org/html/2612.36925v1#S4.T4)　·　[项目入口](https://github.com/feiyangfu/CoRe-WAM)　·　[世界模型 · 777 篇](../topics.md#t-world)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.36925v1) · [Repo](https://github.com/feiyangfu/CoRe-WAM) · [Tables 4 and 1](https://arxiv.org/html/2612.36925v1#S4.T4) · [World models](../topics.md#t-world) · [↑ Index](#overview)
 
 <a id="p-36461"></a>
 
-### 09　FlashRobo
+## FlashRobo
 
-**保留推理过程，缩短机器人策略每轮思考时间**　·　4.3 s → **推算 1.3 s**　·　局部阶段
+[FlashRobo: Your VLM is a Robot Policy via Real-Time Reasoning](https://arxiv.org/abs/2612.36461v1) · 2026-12-22
 
-**对照**　PEAR-27B 已部署版本。
+| Metric | Benchmark |
+|:---|:---|
+| Stage | Shorten the reasoning phase of a robot policy |
+| Time | 4.3 s → [**est. 1.3 s**](https://arxiv.org/html/2612.36461v1#S4.SS0.SSS0.Px1.p1.1) |
+| Baseline | Deployed PEAR-27B |
+| Setup | LIBERO, 27B, 15k context, estimate from measured throughput and mean output length |
+| Method | Shorter reasoning, a draft model with higher token acceptance and fused decoding kernels reduce the cost per turn. |
+| Trade-offs | The 1.3 s figure combines component measurements. The 18.2 s figure elsewhere refers to unoptimized autoregressive decoding. Motion time is separate. |
+| Comparison | Estimated from component measurements. |
 
-**条件**　LIBERO，27B，15k 上下文，按实测吞吐与平均输出长度估算。
-
-**做法**　先把推理缩短，再训练能多接受几个 token 的草稿模型，最后融合解码内核。
-
-**边界**　1.3 s 由分项测量合成。常见的 18.2 s 基线是未经加速的自回归版本，不含机器人的动作时间。
-
-**比较时注意**　按分项测量估计。
-
-[预印本 · 2026-12-22](https://arxiv.org/abs/2612.36461v1)　·　[图 6、§4](https://arxiv.org/html/2612.36461v1#S4.SS0.SSS0.Px1.p1.1)　·　[项目入口](https://github.com/xiyuanyang45/FlashRobo)　·　[机器人智能体与操作 · 711 篇](../topics.md#t-rua)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.36461v1) · [Repo](https://github.com/xiyuanyang45/FlashRobo) · [Figure 6, §4](https://arxiv.org/html/2612.36461v1#S4.SS0.SSS0.Px1.p1.1) · [Robot agents and manipulation](../topics.md#t-rua) · [↑ Index](#overview)
 
 <a id="p-17132"></a>
 
-### 10　WM4VLA
+## WM4VLA
 
-**预演机械臂稍后会看到的画面**　·　4.1787 s → **31.3 ms**　·　局部阶段
+[Real-Time VLAs with World Model Foresight](https://arxiv.org/abs/2612.17132v1) · 2026-12-10
 
-**对照**　基础世界模型。
+| Metric | Benchmark |
+|:---|:---|
+| Stage | Predict a future frame for a robot policy |
+| Time | 4.1787 s → [**31.3 ms**](https://arxiv.org/html/2612.17132v1#S5.T4) |
+| Baseline | Base world model |
+| Setup | RTX 4090, visual prediction before policy inference |
+| Method | DMD2 distills denoising to one step. A lightweight VAE decodes only the future frame needed for the decision. |
+| Trade-offs | PSNR against actual future frames rose from 34.43 to 37.33 dB. A separate conveyor grasp test reached 62% success with 18.04 s mean completion time. |
 
-**条件**　RTX 4090，机器人策略前的视觉预测模块。
-
-**做法**　用 DMD2 蒸馏到一步去噪，改用轻量 VAE，只解码决策需要的未来帧。
-
-**边界**　相对真实未来帧的 PSNR 34.43 → 37.33 dB。传送带抓取另测成功率 62%，完成任务平均 18.04 s。
-
-[预印本 · 2026-12-10](https://arxiv.org/abs/2612.17132v1)　·　[表 4、表 3](https://arxiv.org/html/2612.17132v1#S5.T4)　·　[世界模型 · 777 篇](../topics.md#t-world)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.17132v1) · [Tables 4 and 3](https://arxiv.org/html/2612.17132v1#S5.T4) · [World models](../topics.md#t-world) · [↑ Index](#overview)
 
 <a id="p-22941"></a>
 
-### 11　SPAR-9B
+## SPAR-9B
 
-**从多相机观测输出一步机器人动作**　·　1.8229 s → **148.7 ms**　·　单步决策
+[Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment](https://arxiv.org/abs/2612.22941v1) · 2026-12-14
 
-**对照**　双卡 BF16 HTTP 服务。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Infer a robot action from multiple cameras |
+| Time | 1.8229 s → [**148.7 ms**](https://arxiv.org/html/2612.22941v1#S5.T10) |
+| Baseline | Dual-GPU BF16 HTTP service |
+| Setup | One RTX 5090D, batch 1, reasoning disabled, aggregate over three suites |
+| Method | Prefix caching, speculative decoding of the action suffix and persistent fused kernels reduce work while retaining precision in recurrent state. |
+| Trade-offs | The two-camera LIBERO subset alone took 92 ms. In a closed-loop audit the quantized setting reached 97.8% success versus 98.7% with cached BF16. |
+| Comparison | The baseline uses two GPUs. |
 
-**条件**　单张 RTX 5090D，批量 1，关闭思维链，三个任务套件汇总。
-
-**做法**　缓存公共前缀，推测解码动作后缀，保护递归状态精度并将算子融合到常驻内核。
-
-**边界**　三套件均值与双相机 LIBERO 的 92 ms 不同。实际闭环审计中该量化档成功率 97.8%，缓存 BF16 为 98.7%。
-
-**比较时注意**　基线使用两张卡。
-
-[预印本 · 2026-12-14](https://arxiv.org/abs/2612.22941v1)　·　[表 10、图 14](https://arxiv.org/html/2612.22941v1#S5.T10)　·　[项目入口](https://github.com/manyuan97/spar)　·　[视觉语言动作模型 · 505 篇](../topics.md#t-vla)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.22941v1) · [Repo](https://github.com/manyuan97/spar) · [Table 10, Figure 14](https://arxiv.org/html/2612.22941v1#S5.T10) · [Vision-language-action models](../topics.md#t-vla) · [↑ Index](#overview)
 
 <a id="p-13120"></a>
 
-### 12　vla-hip
+## vla-hip
 
-**用一块集成显卡运行 π₀.₅ 策略**　·　1.586 s → **129.4 ms**　·　单步决策
+[vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics](https://arxiv.org/abs/2612.13120v1) · 2026-12-08
 
-**对照**　vla.cpp 的 16 线程 CPU 路径。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Run a π₀.₅ policy on integrated graphics |
+| Time | 1.586 s → [**129.4 ms**](https://arxiv.org/html/2612.13120v1#S6.T3) |
+| Baseline | vla.cpp on 16 CPU threads |
+| Setup | Ryzen AI Max+ 395, Radeon 8060S, BF16, two views and 50 actions |
+| Method | Specialized HIP kernels fuse policy operations. An independent CPU implementation checks numerical agreement per model. |
+| Trade-offs | Mean success across four LIBERO suites rose from 71.9% to 72.8%. PyTorch on the same integrated GPU took 442 ms. |
+| Comparison | GPU versus CPU. |
 
-**条件**　Ryzen AI Max+ 395，Radeon 8060S，BF16，双视角 50 个动作。
-
-**做法**　把策略算子融合进专用 HIP 内核，逐模型对照独立 CPU 实现检查数值。
-
-**边界**　LIBERO 四套任务平均成功率 71.9% → 72.8%。同芯片 GPU 上 PyTorch 对照为 442 ms。
-
-**比较时注意**　GPU 与 CPU 对比。
-
-[预印本 · 2026-12-08](https://arxiv.org/abs/2612.13120v1)　·　[表 3、表 4](https://arxiv.org/html/2612.13120v1#S6.T3)　·　[项目入口](https://github.com/rocPAI-Forge/vla-hip)　·　[视觉语言动作模型 · 505 篇](../topics.md#t-vla)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.13120v1) · [Repo](https://github.com/rocPAI-Forge/vla-hip) · [Tables 3 and 4](https://arxiv.org/html/2612.13120v1#S6.T3) · [Vision-language-action models](../topics.md#t-vla) · [↑ Index](#overview)
 
 <a id="p-45377"></a>
 
-### 13　PodeRUA-2B
+## PodeRUA-2B
 
-**生成一次可执行的指点和操作代码**　·　1.17 s → **220 ms**　·　单步决策
+[PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents](https://arxiv.org/abs/2612.45377v1) · 2026-12-28
 
-**对照**　同一模型的 16 位权重。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Generate executable pointing and manipulation code |
+| Time | 1.17 s → [**220 ms**](https://arxiv.org/html/2612.45377v1#S5.T4) |
+| Baseline | Same model with 16-bit weights |
+| Setup | RTX A6000, batch 1, greedy vLLM decoding, per replayed turn |
+| Method | A smaller vocabulary and quantized weights reduce cost. Repeated program templates guide speculative decoding. |
+| Trade-offs | LIBERO-PRO success moved from 58.5% to 58.3%. Successful LIBERO tasks accumulated about 600 ms of model time plus physical execution. |
 
-**条件**　RTX A6000，批量 1，vLLM 贪心解码，回放每轮用时。
-
-**做法**　缩小词表并量化权重，用重复出现的程序模板做推测解码。
-
-**边界**　LIBERO-PRO 成功率 58.5% → 58.3%。成功完成一次 LIBERO 任务累计模型耗时约 600 ms，物理执行另计。
-
-[预印本 · 2026-12-28](https://arxiv.org/abs/2612.45377v1)　·　[表 4、图 6](https://arxiv.org/html/2612.45377v1#S5.T4)　·　[机器人智能体与操作 · 711 篇](../topics.md#t-rua)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.45377v1) · [Table 4, Figure 6](https://arxiv.org/html/2612.45377v1#S5.T4) · [Robot agents and manipulation](../topics.md#t-rua) · [↑ Index](#overview)
 
 <a id="p-07734"></a>
 
-### 14　LiteVA
+## LiteVA
 
-**在边缘设备上输出一整块 50 个动作**　·　113.9 ms → **14.2 ms**　·　单步决策
+[LiteVA: A Compact Task-Conditioned Vision-Action Policy for Real-Time Industrial Manipulation](https://arxiv.org/abs/2612.07734v1) · 2026-12-04
 
-**对照**　SmolVLA BF16。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Produce a 50-action chunk on a Jetson |
+| Time | 113.9 ms → [**14.2 ms**](https://arxiv.org/html/2612.07734v1#A7.p10.1) |
+| Baseline | SmolVLA BF16 |
+| Setup | Jetson AGX Orin, MAXN, TensorRT BF16, batch 1 |
+| Method | A compact vision network uses task IDs from a production scheduler to predict whole action chunks. |
+| Trade-offs | Includes about 6.45 ms of preprocessing. A separate 500-case RoboTwin comparison reports 78.5% versus 30.3% success. Requires a predefined task set. |
 
-**条件**　Jetson AGX Orin，MAXN，TensorRT BF16，批量 1。
-
-**做法**　用生产调度器已有的任务编号代替开放文本，紧凑视觉网络直接生成动作块。
-
-**边界**　含约 6.45 ms 预处理。另测 RoboTwin 500 案例成功率 78.5% 对 30.3%。依赖预先定义的任务集。
-
-[预印本 · 2026-12-04](https://arxiv.org/abs/2612.07734v1)　·　[附录 G 表 15–17、图 1](https://arxiv.org/html/2612.07734v1#A7.p10.1)　·　[项目入口](https://github.com/aitu-tech/LiteVA)　·　[视觉语言动作模型 · 505 篇](../topics.md#t-vla)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.07734v1) · [Repo](https://github.com/aitu-tech/LiteVA) · [Appendix G, Tables 15–17, Figure 1](https://arxiv.org/html/2612.07734v1#A7.p10.1) · [Vision-language-action models](../topics.md#t-vla) · [↑ Index](#overview)
 
 <a id="p-07966"></a>
 
-### 15　FAR
+## FAR
 
-**根据视觉世界模型生成一块机器人动作**　·　46.74 ms → **7.81 ms**　·　单步决策
+[A Simple World Action Model](https://arxiv.org/abs/2612.07966v1) · 2026-12-04
 
-**对照**　原生 eager 执行。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Generate an action chunk from a visual world model |
+| Time | 46.74 ms → [**7.81 ms**](https://arxiv.org/html/2612.07966v1#S4.T5) |
+| Baseline | Native eager execution |
+| Setup | H100, LIBERO, I-JEPA-H, single example, end-to-end median |
+| Method | CUDA Graphs and selective compilation reduce dispatch overhead. Fixed task conditioning moves offline. |
+| Trade-offs | The model retains the original numerical precision. The lower 5.70 ms figure omits external preprocessing and postprocessing, which are included here. |
 
-**条件**　H100，LIBERO，I-JEPA-H，单样本，端到端中位数。
-
-**做法**　用 CUDA Graphs 和选择性编译消除调度开销，固定任务条件提前计算。
-
-**边界**　保持原始计算精度。常被引用的 5.70 ms 还去掉了外部预处理和后处理，这里保留二者。
-
-[预印本 · 2026-12-04](https://arxiv.org/abs/2612.07966v1)　·　[表 5](https://arxiv.org/html/2612.07966v1#S4.T5)　·　[项目入口](https://haodong2000.github.io/FAR)　·　[世界模型 · 777 篇](../topics.md#t-world)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.07966v1) · [Project](https://haodong2000.github.io/FAR) · [Table 5](https://arxiv.org/html/2612.07966v1#S4.T5) · [World models](../topics.md#t-world) · [↑ Index](#overview)
 
 <a id="p-01383"></a>
 
-### 16　CUE-VLA
+## CUE-VLA
 
-**决定机械臂下一个控制动作**　·　35.74 ms → **11.18 ms**　·　单步决策
+[CUE-VLA: Adaptive Reuse and Grounded Refinement for Efficient and Reliable Manipulation](https://arxiv.org/abs/2612.01383v1) · 2026-12-01
 
-**对照**　TurboVLA 密集查询。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Select the next robot control action |
+| Time | 35.74 ms → [**11.18 ms**](https://arxiv.org/html/2612.01383v1#S4.T2) |
+| Baseline | TurboVLA with dense queries |
+| Setup | RTX 4090, single example, 9,600 steps across 50 RoboTwin 2.0 tasks |
+| Method | A gate requests full inference only when a new action may diverge from a corrected cached action. |
+| Trade-offs | Mean success reached 91.00%, up 2.94 percentage points. The average includes skipped queries. A full query alone took 27.19 ms. |
 
-**条件**　RTX 4090，单样本，RoboTwin 2.0 的 50 项任务共 9600 步。
-
-**做法**　门控器在新动作与缓存动作可能分歧时才查询整网，其余步骤沿用并纠偏。
-
-**边界**　平均成功率 91.00%，提升 2.94 个百分点。11.18 ms 计入跳过的步骤，独立完整查询实测 27.19 ms。
-
-[预印本 · 2026-12-01](https://arxiv.org/abs/2612.01383v1)　·　[表 2、摘要](https://arxiv.org/html/2612.01383v1#S4.T2)　·　[项目入口](https://github.com/chelseaalex/CUEVLA)　·　[视觉语言动作模型 · 505 篇](../topics.md#t-vla)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.01383v1) · [Repo](https://github.com/chelseaalex/CUEVLA) · [Table 2, abstract](https://arxiv.org/html/2612.01383v1#S4.T2) · [Vision-language-action models](../topics.md#t-vla) · [↑ Index](#overview)
 
 <a id="p-16444"></a>
 
-### 17　FocalRoute
+## FocalRoute
 
-**压缩双视角输入后生成操控指令**　·　27.39 ms → **16.76 ms**　·　单步决策
+[FocalRoute: Where to Focus, What to Preserve for Visual Token Compression in Vision-Language-Action Models](https://arxiv.org/abs/2612.16444v1) · 2026-12-10
 
-**对照**　π₀.₅ 全部 512 个视觉 token。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Infer manipulation commands from two views |
+| Time | 27.39 ms → [**16.76 ms**](https://arxiv.org/html/2612.16444v1#S4.T1) |
+| Baseline | π₀.₅ with all 512 visual tokens |
+| Setup | RTX 4090, LIBERO, 128 visual tokens, full policy inference |
+| Method | Routing keeps the 96 most relevant tokens and summarizes remaining context in 32 more. |
+| Trade-offs | Mean success rose from 97.00% to 97.05%. Using 64 tokens took 15.57 ms with success falling to 95.60%. |
 
-**条件**　RTX 4090，LIBERO，128 个视觉 token，完整策略推理。
-
-**做法**　保留最关键的 96 个 token，同时把其余上下文汇成 32 个摘要，避免背景信息消失。
-
-**边界**　平均成功率 97.00% → 97.05%。改用 64 个 token 可到 15.57 ms，但成功率会降至 95.60%。
-
-[预印本 · 2026-12-10](https://arxiv.org/abs/2612.16444v1)　·　[表 1](https://arxiv.org/html/2612.16444v1#S4.T1)　·　[项目入口](https://github.com/leoboynju/focalroute)　·　[视觉语言动作模型 · 505 篇](../topics.md#t-vla)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.16444v1) · [Repo](https://github.com/leoboynju/focalroute) · [Table 1](https://arxiv.org/html/2612.16444v1#S4.T1) · [Vision-language-action models](../topics.md#t-vla) · [↑ Index](#overview)
 
 <a id="p-06021"></a>
 
-### 18　Fast-RUA
+## Fast-RUA
 
-**根据机器人观测生成一条完整工具调用**　·　**&lt; 1 s**　·　单步决策
+[Fast-RUA: Post-Training a Real-Time Robot-Use Agent](https://arxiv.org/abs/2612.06021v1) · 2026-12-03
 
-**对照**　PEAR 与远程模型，正文未列精确对照。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Return a complete tool call from a robot observation |
+| Time | [**&lt; 1 s**](https://arxiv.org/html/2612.06021v1#S4.SS2.p2.1) |
+| Baseline | PEAR and remote models, no precise matched time |
+| Setup | Qwen3.8-27B, observation submission to tool call, device unspecified |
+| Method | Resident Python tools handle geometry and kinematics. Post-training teaches the model to produce concise plans and tool calls. |
+| Trade-offs | Held-out RoboLab success rose from 20.0% with the base model and tools to 50.8%. The upper bound excludes arm execution. |
 
-**条件**　Qwen3.8-27B，观测提交到调用返回，推理设备未明确。
-
-**做法**　用常驻 Python 工具处理空间几何与运动学，让模型输出短计划，再对工具使用做后训练。
-
-**边界**　RoboLab 留出集成功率从基础模型加工具的 20.0% 升至 50.8%。原文只报一秒以内，不含机械臂动作执行。
-
-[预印本 · 2026-12-03](https://arxiv.org/abs/2612.06021v1)　·　[§4.2、图 5d](https://arxiv.org/html/2612.06021v1#S4.SS2.p2.1)　·　[项目入口](https://github.com/roboterax/Fast-RUA)　·　[机器人智能体与操作 · 711 篇](../topics.md#t-rua)　·　[回到目录](#overview)
-
----
-
-[全部领域](../../README.md#fields)　·　下一篇　[规划、导航与自动驾驶 →](planning.md)
+[Paper](https://arxiv.org/abs/2612.06021v1) · [Repo](https://github.com/roboterax/Fast-RUA) · [§4.2, Figure 5d](https://arxiv.org/html/2612.06021v1#S4.SS2.p2.1) · [Robot agents and manipulation](../topics.md#t-rua) · [↑ Index](#overview)

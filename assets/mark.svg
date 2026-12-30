@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img"><title>One Second</title>
+<circle cx="50.00" cy="50.00" r="47" fill="#234cda" stroke="none" stroke-width="0"/>
+<line x1="50.00" y1="21.00" x2="50.00" y2="12.00" stroke="#f5f3ec" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="67.00" y1="20.56" x2="69.00" y2="17.09" stroke="#f5f3ec" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="79.44" y1="33.00" x2="82.91" y2="31.00" stroke="#f5f3ec" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="79.00" y1="50.00" x2="88.00" y2="50.00" stroke="#f5f3ec" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="79.44" y1="67.00" x2="82.91" y2="69.00" stroke="#f5f3ec" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="67.00" y1="79.44" x2="69.00" y2="82.91" stroke="#f5f3ec" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="50.00" y1="79.00" x2="50.00" y2="88.00" stroke="#f5f3ec" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="33.00" y1="79.44" x2="31.00" y2="82.91" stroke="#f5f3ec" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="20.56" y1="67.00" x2="17.09" y2="69.00" stroke="#f5f3ec" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="21.00" y1="50.00" x2="12.00" y2="50.00" stroke="#f5f3ec" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="20.56" y1="33.00" x2="17.09" y2="31.00" stroke="#f5f3ec" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="33.00" y1="20.56" x2="31.00" y2="17.09" stroke="#f5f3ec" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="50.00" y1="50.00" x2="50.00" y2="25.00" stroke="#f5f3ec" stroke-width="5" stroke-linecap="round"/>
+<line x1="40.00" y1="58.00" x2="84.00" y2="22.00" stroke="#ff8a51" stroke-width="5" stroke-linecap="round"/>
+<circle cx="50.00" cy="50.00" r="5" fill="#f5f3ec" stroke="none" stroke-width="0"/>
+</svg>

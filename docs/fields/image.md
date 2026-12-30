@@ -1,174 +1,149 @@
-[一秒量级](../../README.md)　/　领域 02　/　Image
+[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Image Generation and Editing
 
 <a id="overview"></a>
 
-# 图像生成与编辑
+# Image Generation and Editing
 
-从高斯拟合、图像合成到手机生图。对比时先对齐分辨率、参考图数量和优化步数。
+Synthesis, style transfer, colorization and image fitting.
 
-**8 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=image)
+**8 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=image) · [Timing definitions](../method.md#clock)
 
-| 工作 | 交付结果 | 口径 | 之前 → 现在 |
-|---|---|---|---:|
-| [FoldGI](#p-22691) | 将一张图片拟合成二维高斯集合 | 任务 | 2.6 s → **220 ms** |
-| [DreamLite2](#p-12225) | 在手机本地从文字生成一张 1024 像素方图 | 任务 | **1.926 s** |
-| [RnV](#p-12476) | 把参考人像的妆容迁移到另一张照片 | 任务 | 5.92 s → **630 ms** |
-| [One-Step Inversion](#p-17929) | 把异风格前景融进指定背景 | 任务 | 8.28 s → **980 ms** |
-| [PixelPrism](#p-27478) | 生成一张与低分辨率预览一致的 1K 图像 | 任务 | 3.91 s → **1.89 s** |
-| [ColorMF](#p-46793) | 给黑白图片采样一种可能的彩色版本 | 摊销 | 2.72 s → **均摊 2.5 ms** |
-| [ML-2DGS](#p-05695) | 给新图像拟合五万个二维高斯 | 任务 | 1.0014 s → **73.7 ms** |
-| [GaussLM](#p-03592) | 把单张图拟合为三万个二维高斯 | 任务 | 预算 1 s → **17 ms** |
-
-只有一个读数时，来源未列可并排的旧耗时。比较前请先核对输入与计时范围。
-
----
+[FoldGI](#p-22691) · [DreamLite2](#p-12225) · [RnV](#p-12476) · [One-Step Inversion](#p-17929) · [PixelPrism](#p-27478) · [ColorMF](#p-46793) · [ML-2DGS](#p-05695) · [GaussLM](#p-03592)
 
 <a id="p-22691"></a>
 
-### 01　FoldGI
+## FoldGI
 
-**将一张图片拟合成二维高斯集合**　·　2.6 s → **220 ms**　·　整项任务
+[FoldGI: Folding Iterative Optimization into Feedforward Prediction and Learned Refinement for Fast 2D Gaussian Image Representation](https://arxiv.org/abs/2612.22691v1) · 2026-12-14
 
-**对照**　GaussianImage-RS，1250 次迭代。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Fit 2D Gaussians to an image |
+| Time | 2.6 s → [**220 ms**](https://arxiv.org/html/2612.22691v1#S4.T2) |
+| Baseline | GaussianImage-RS, 1,250 iterations |
+| Setup | RTX 4090, 24 Kodak images at 768 × 512, K = 8 |
+| Method | A feed-forward model initializes the Gaussians and a learned update rule refines them in eight rounds. |
+| Trade-offs | PSNR moved from 35.01 to 35.00 dB and LPIPS from 0.056 to 0.033. On CLIC images with a 2,048-pixel long edge, time rose to 840 ms. |
 
-**条件**　RTX 4090，Kodak 24 张 768 × 512 图片，K = 8。
-
-**做法**　前馈网络给出初值，学到的更新器只精修八轮，替代逐图长时间优化。
-
-**边界**　PSNR 35.01 → 35.00 dB，LPIPS 0.056 → 0.033。换到长边 2048 像素的 CLIC，耗时增至 840 ms。
-
-[预印本 · 2026-12-14](https://arxiv.org/abs/2612.22691v1)　·　[表 2、§4.3](https://arxiv.org/html/2612.22691v1#S4.T2)　·　[高斯表示与渲染 · 250 篇](../topics.md#t-gs)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.22691v1) · [Table 2, §4.3](https://arxiv.org/html/2612.22691v1#S4.T2) · [Gaussian splatting and rendering](../topics.md#t-gs) · [↑ Index](#overview)
 
 <a id="p-12225"></a>
 
-### 02　DreamLite2
+## DreamLite2
 
-**在手机本地从文字生成一张 1024 像素方图**　·　**1.926 s**　·　整项任务
+[DreamLite2: Efficient On-Device Image Generation and Editing with Hybrid Diffusion Transformer](https://arxiv.org/abs/2612.12225v1) · 2026-12-08
 
-**对照**　同设备未列完整旧模型耗时。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Generate a 1024 × 1024 image on an iPhone |
+| Time | [**1.926 s**](https://arxiv.org/html/2612.12225v1#S5.T6) |
+| Baseline | No complete prior-model time on the same device |
+| Setup | iPhone 17 Pro, four steps, end to end, 1,791 MiB peak memory |
+| Method | A 390M-parameter hybrid attention backbone supports generation and editing with fewer denoising steps and a cheaper decoder. |
+| Trade-offs | Denoising alone took 953 ms. Editing with one reference took 2.782 s and with four references took 5.333 s. |
 
-**条件**　iPhone 17 Pro，四步推理，端到端，峰值内存 1791 MiB。
-
-**做法**　用 3.9 亿参数的混合注意力主干兼顾生成和编辑，压缩去噪步数与解码成本。
-
-**边界**　仅四步去噪为 953 ms，加上其余环节接近两秒。单参考图编辑 2.782 s，四张参考图增至 5.333 s。
-
-[预印本 · 2026-12-08](https://arxiv.org/abs/2612.12225v1)　·　[表 6](https://arxiv.org/html/2612.12225v1#S5.T6)　·　[项目入口](https://echrao.github.io/DreamLite2/)　·　[文生图 · 292 篇](../topics.md#t-t2i)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.12225v1) · [Project](https://echrao.github.io/DreamLite2/) · [Table 6](https://arxiv.org/html/2612.12225v1#S5.T6) · [Text-to-image generation](../topics.md#t-t2i) · [↑ Index](#overview)
 
 <a id="p-12476"></a>
 
-### 03　RnV
+## RnV
 
-**把参考人像的妆容迁移到另一张照片**　·　5.92 s → **630 ms**　·　整项任务
+[Reconstruct and Verify: One-Step Diffusion for High-Fidelity Makeup Transfer](https://arxiv.org/abs/2612.12476v1) · 2026-12-08
 
-**对照**　同骨干 ART-Qwen。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Transfer makeup between portraits |
+| Time | 5.92 s → [**630 ms**](https://arxiv.org/html/2612.12476v1#S4.T3) |
+| Baseline | ART-Qwen on the same backbone |
+| Setup | A800 80 GB, 512 × 512, one pair at a time, warm mean over ten pairs |
+| Method | Separate constraints on makeup detail and identity allow a single Qwen-Image evaluation to replace 40. |
+| Trade-offs | MSim-G increased from 7.10 to 9.28 while IDSim-G fell from 9.47 to 9.32. At 1024 × 1024, inference took 2.37 s. |
 
-**条件**　A800 80 GB，512×512，单对输入，预热后 10 对均值。
-
-**做法**　训练时分别约束妆容细节和人物身份，让 Qwen-Image 从 40 次网络求值压到一次。
-
-**边界**　妆容相似度 MSim-G 从 7.10 升到 9.28，身份相似度 IDSim-G 从 9.47 降至 9.32。1024² 仍需 2.37 s。
-
-[预印本 · 2026-12-08](https://arxiv.org/abs/2612.12476v1)　·　[表 3、附表 B](https://arxiv.org/html/2612.12476v1#S4.T3)　·　[项目入口](https://csbowei.github.io/RnV)　·　[图像编辑与上色 · 111 篇](../topics.md#t-editing)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.12476v1) · [Project](https://csbowei.github.io/RnV) · [Table 3, Appendix B](https://arxiv.org/html/2612.12476v1#S4.T3) · [Image editing and colorization](../topics.md#t-editing) · [↑ Index](#overview)
 
 <a id="p-17929"></a>
 
-### 04　One-Step Inversion
+## One-Step Inversion
 
-**把异风格前景融进指定背景**　·　8.28 s → **980 ms**　·　整项任务
+[Fast Cross-Domain Image Composition via One-Step Inversion](https://arxiv.org/abs/2612.17929v1) · 2026-12-11
 
-**对照**　AIComposer。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Blend a foreground into a different visual style |
+| Time | 8.28 s → [**980 ms**](https://arxiv.org/html/2612.17929v1#S3.T1) |
+| Baseline | AIComposer |
+| Setup | RTX 3090, 1024 × 1024, mean per image on the extended cross-domain test set |
+| Method | A learned one-step inverter aligns content and style before a frozen SANA-Sprint model composes the image. |
+| Trade-offs | CLIP-T rose from 29.08 to 29.70 and PSNR fell from 29.32 to 28.51 dB. The mean gives no tail-latency guarantee. |
 
-**条件**　RTX 3090，1024×1024，扩展跨域测试集单图均值。
-
-**做法**　用学习到的一步反演器对齐内容与风格，再交给冻结的 SANA-Sprint 合成。
-
-**边界**　扩展集上 CLIP-T 29.08 → 29.70，但 PSNR 从 29.32 降至 28.51 dB。均值贴近一秒，没有尾延迟保证。
-
-[预印本 · 2026-12-11](https://arxiv.org/abs/2612.17929v1)　·　[表 1、§4.1](https://arxiv.org/html/2612.17929v1#S3.T1)　·　[图像编辑与上色 · 111 篇](../topics.md#t-editing)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.17929v1) · [Table 1, §4.1](https://arxiv.org/html/2612.17929v1#S3.T1) · [Image editing and colorization](../topics.md#t-editing) · [↑ Index](#overview)
 
 <a id="p-27478"></a>
 
-### 05　PixelPrism
+## PixelPrism
 
-**生成一张与低分辨率预览一致的 1K 图像**　·　3.91 s → **1.89 s**　·　整项任务
+[PixelPrism: Efficient High-Res Pixel Diffusion with High-Fidelity Preview](https://arxiv.org/abs/2612.27478v1) · 2026-12-16
 
-**对照**　直接运行 DeCo@1024。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Generate a 1K image consistent with its preview |
+| Time | 3.91 s → [**1.89 s**](https://arxiv.org/html/2612.27478v1#S4.T1) |
+| Baseline | DeCo at 1024 × 1024 |
+| Setup | A100, batch 1, G10k, 1024 × 1024 |
+| Method | The backbone stays on a 512 grid. A small branch adds high-frequency detail at each step and reuses the preview. |
+| Trade-offs | Preview consistency rose from 14.89 to 36.99 dB. Running the branch for only the last seven steps took 1.33 s at some cost to local detail. |
 
-**条件**　A100，批量 1，G10k，1024 × 1024。
-
-**做法**　主干始终在 512 网格上生成，小分支随每步补充高频细节，预览可直接复用。
-
-**边界**　与预览的一致性从 14.89 提升到 36.99 dB。只在最后七步开分支可降至 1.33 s，局部细节有损失。
-
-[预印本 · 2026-12-16](https://arxiv.org/abs/2612.27478v1)　·　[表 1、图 6](https://arxiv.org/html/2612.27478v1#S4.T1)　·　[文生图 · 292 篇](../topics.md#t-t2i)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.27478v1) · [Table 1, Figure 6](https://arxiv.org/html/2612.27478v1#S4.T1) · [Text-to-image generation](../topics.md#t-t2i) · [↑ Index](#overview)
 
 <a id="p-46793"></a>
 
-### 06　ColorMF
+## ColorMF
 
-**给黑白图片采样一种可能的彩色版本**　·　2.72 s → **均摊 2.5 ms**　·　批量均摊
+[One Step, Many Colors: Pixel Mean Flows for Diverse Image Colorization](https://arxiv.org/abs/2612.46793v1) · 2026-12-29
 
-**对照**　CtrlColor 20 步，批量 8。
+| Metric | Benchmark |
+|:---|:---|
+| Amortized | Colorize a grayscale image |
+| Time | 2.72 s → [**2.5 ms**](https://arxiv.org/html/2612.46793v1#A3.T13) |
+| Baseline | CtrlColor, 20 steps, batch 8 |
+| Setup | RTX 4090, 256 × 256, ColorMF-B+D, BF16, per image in a batch of 64 |
+| Method | A single pass maps luminance and random noise to chrominance. Changing the noise produces alternative colorizations. |
+| Trade-offs | CLIP distance approaches deterministic DDColor. Inception FID trails by 0.42. Single-image latency requires a separate measurement. |
+| Comparison | Batch sizes differ, 8 versus 64. |
 
-**条件**　RTX 4090，256 × 256，ColorMF-B+D，BF16，批量 64 的每图均摊。
-
-**做法**　把亮度和随机噪声映射到色度，一次前向就能获得一种配色，换噪声还能探索其他答案。
-
-**边界**　两侧批量不同。CLIP 特征距离接近确定性的 DDColor，Inception FID 落后 0.42。单张响应需另测。
-
-**比较时注意**　批量 8 与 64 不同。
-
-[预印本 · 2026-12-29](https://arxiv.org/abs/2612.46793v1)　·　[表 13、摘要](https://arxiv.org/html/2612.46793v1#A3.T13)　·　[项目入口](https://github.com/AdelZakirov/ColorMF)　·　[图像编辑与上色 · 111 篇](../topics.md#t-editing)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.46793v1) · [Repo](https://github.com/AdelZakirov/ColorMF) · [Table 13, abstract](https://arxiv.org/html/2612.46793v1#A3.T13) · [Image editing and colorization](../topics.md#t-editing) · [↑ Index](#overview)
 
 <a id="p-05695"></a>
 
-### 07　ML-2DGS
+## ML-2DGS
 
-**给新图像拟合五万个二维高斯**　·　1.0014 s → **73.7 ms**　·　整项任务
+[ML-2DGS: Real-Time 2D Gaussian Image Fitting for Individual Targets via Learned Gradient Dynamics](https://arxiv.org/abs/2612.05695v1) · 2026-12-03
 
-**对照**　Fast-2DGS 微调与渲染。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Fit 50,000 2D Gaussians to a new image |
+| Time | 1.0014 s → [**73.7 ms**](https://arxiv.org/html/2612.05695v1#S5.T3) |
+| Baseline | Fast-2DGS refinement and rendering |
+| Setup | RTX 4090, all 44 Image-GS images at 512 × 512, eight rounds |
+| Method | After content-aware initialization, a shared network uses rendering gradients to predict Gaussian parameter updates. |
+| Trade-offs | PSNR changed from 35.396 to 34.639 dB and LPIPS-A from 0.0250 to 0.0206. The baseline excludes its prior network. A 50-round variant took 895.1 ms. |
 
-**条件**　RTX 4090，Image-GS 全部 44 张 512×512 图，8 轮。
-
-**做法**　内容感知初始化后，用共享网络读取每轮渲染的梯度，直接预测高斯参数更新。
-
-**边界**　PSNR 35.396 → 34.639 dB，LPIPS-A 0.0250 → 0.0206。对照未计先验网络。50 轮扩展版为 895.1 ms。
-
-[预印本 · 2026-12-03](https://arxiv.org/abs/2612.05695v1)　·　[表 III](https://arxiv.org/html/2612.05695v1#S5.T3)　·　[高斯表示与渲染 · 250 篇](../topics.md#t-gs)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.05695v1) · [Table III](https://arxiv.org/html/2612.05695v1#S5.T3) · [Gaussian splatting and rendering](../topics.md#t-gs) · [↑ Index](#overview)
 
 <a id="p-03592"></a>
 
-### 08　GaussLM
+## GaussLM
 
-**把单张图拟合为三万个二维高斯**　·　预算 1 s → **17 ms**　·　整项任务
+[GaussLM: Real-Time 2D Gaussian Image Fitting by Learned Levenberg-Marquardt Steps on Exact Per-Gaussian Curvature](https://arxiv.org/abs/2612.03592v1) · 2026-12-02
 
-**对照**　Fast 2DGS 的计时预算。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Fit 30,000 2D Gaussians to a single image |
+| Time | budget 1 s → [**17 ms**](https://arxiv.org/html/2612.03592v1#S5.T2) |
+| Baseline | Fast 2DGS optimization budget |
+| Setup | RTX 4090, 512 × 512 Kodak crops, five steps measured at 16–17 ms |
+| Method | Per-Gaussian curvature, learned damping and step sizes prioritize regions with large residuals. |
+| Trade-offs | Kodak PSNR reached 37.47 dB versus 33.79 dB under a 1 s budget. Only the new timing includes initialization and rendering. |
+| Comparison | The baseline is a time budget. |
 
-**条件**　RTX 4090，Kodak 512×512 裁剪，5 步实测 16–17 ms。
-
-**做法**　为每个高斯计算曲率，学习阻尼和步长，优先修正误差大的区域。
-
-**边界**　Kodak PSNR 37.47 dB，对照给 1 s 预算得 33.79 dB。新法含初始化和渲染，基线预算不含，不能直接算等质倍数。
-
-**比较时注意**　对照为优化时间预算。
-
-[预印本 · 2026-12-02](https://arxiv.org/abs/2612.03592v1)　·　[表 II](https://arxiv.org/html/2612.03592v1#S5.T2)　·　[高斯表示与渲染 · 250 篇](../topics.md#t-gs)　·　[回到目录](#overview)
-
----
-
-[全部领域](../../README.md#fields)　·　下一篇　[视频、动画与世界模型 →](video.md)
+[Paper](https://arxiv.org/abs/2612.03592v1) · [Table II](https://arxiv.org/html/2612.03592v1#S5.T2) · [Gaussian splatting and rendering](../topics.md#t-gs) · [↑ Index](#overview)

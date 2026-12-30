@@ -1,77 +1,87 @@
 {
   "space": {
-    "label": "三维重建与空间理解",
-    "en": "3D & Geometry",
-    "intro": "一组照片进去，先问拿到的是相机、点云、几何表示，还是已经能换视角的场景。"
+    "label": "3D Reconstruction",
+    "group": "Vision",
+    "description": "Camera pose, Gaussian splatting, mapping and 3D geometry"
   },
   "image": {
-    "label": "图像生成与编辑",
-    "en": "Image",
-    "intro": "从高斯拟合、图像合成到手机生图。对比时先对齐分辨率、参考图数量和优化步数。"
+    "label": "Image Generation and Editing",
+    "group": "Vision",
+    "description": "Synthesis, style transfer, colorization and image fitting"
   },
   "video": {
-    "label": "视频、动画与世界模型",
-    "en": "Video",
-    "intro": "一段短片、一帧直播和一次操控反馈，对等待的定义各不相同。"
+    "label": "Video and World Models",
+    "group": "Vision",
+    "description": "Video generation, streaming, interactive worlds and codecs"
   },
   "vision": {
-    "label": "视觉识别与视频理解",
-    "en": "Perception",
-    "intro": "理解一页古籍、一张图片或一段视频。看看哪些计算能从第一次提问留到下一次。"
+    "label": "Vision and OCR",
+    "group": "Vision",
+    "description": "Recognition, document processing, video QA and stereo"
   },
   "motion": {
-    "label": "人体与动作生成",
-    "en": "Human Motion",
-    "intro": "恢复单帧姿态和生成一段连贯动作有不同的输入要求，尤其要看前置条件来自哪里。"
+    "label": "Human Motion",
+    "group": "Robotics",
+    "description": "Human pose, mesh refinement and motion synthesis"
   },
   "robot": {
-    "label": "机器人操作与具身智能",
-    "en": "Robotics",
-    "intro": "一次决策之后还有多少动作要执行？这里也记录换工具、换物体和失败后恢复所需的时间。"
+    "label": "Robot Manipulation",
+    "group": "Robotics",
+    "description": "Robot policies, action generation, failure detection and adaptation"
   },
   "planning": {
-    "label": "规划、导航与自动驾驶",
-    "en": "Planning",
-    "intro": "同样是一秒，可以用于轨迹优化、导航决策、推演未来或生成可控的驾驶场景。"
+    "label": "Planning and Navigation",
+    "group": "Robotics",
+    "description": "Motion planning, navigation and driving simulation"
   },
   "speech": {
-    "label": "语音合成与交互",
-    "en": "Speech",
-    "intro": "开口早、说完快、转写准是三个目标。首个音频包、完整音频和回答里的结论需要分开看。"
+    "label": "Speech and Audio",
+    "group": "Language",
+    "description": "Speech recognition, synthesis and voice assistants"
   },
   "language": {
-    "label": "语言模型与智能体",
-    "en": "Language",
-    "intro": "从整段历史到一个读出结果，时间常花在反复读入信息、整理记忆和生成动作上。"
+    "label": "Language Models and Agents",
+    "group": "Language",
+    "description": "Context, memory, user interfaces and agent evaluation"
   },
   "retrieval": {
-    "label": "检索与问答",
-    "en": "Retrieval",
-    "intro": "离线建好索引后能省下什么？并列阅读向量检索、空间关系、音乐搜索与证据补全。"
+    "label": "Search and Retrieval",
+    "group": "Language",
+    "description": "Document retrieval, vector search and question answering"
   },
   "dev": {
-    "label": "编译与开发工具",
-    "en": "Developer Tools",
-    "intro": "一次保存、一次测试、一次工具调用。热点缓存、工作进程和工具外的等待都影响使用感受。"
+    "label": "Developer Tools",
+    "group": "Engineering",
+    "description": "Compilation, builds, code repair and diagnostics"
   },
   "systems": {
-    "label": "推理服务与计算系统",
-    "en": "Systems",
-    "intro": "让训练机架、推理服务、沙箱和无线设备更快切换状态。留意一次性编译与首次访问。"
+    "label": "Systems and Inference",
+    "group": "Engineering",
+    "description": "Model serving, distributed workloads, agent sandboxes and databases"
+  },
+  "eda": {
+    "label": "Electronic Design",
+    "group": "Engineering",
+    "description": "Circuit simulation, parasitic extraction and hardware design tools"
+  },
+  "networks": {
+    "label": "Networking",
+    "group": "Engineering",
+    "description": "Network routing, wireless coverage and low-latency handover"
   },
   "imaging": {
-    "label": "医学与计算成像",
-    "en": "Imaging",
-    "intro": "从扫描数据重建、分割或融合影像。单次实验的误差指标不能直接证明实际场景可用。"
+    "label": "Computational Imaging",
+    "group": "Science",
+    "description": "Medical imaging, reconstruction and remote sensing"
   },
   "science": {
-    "label": "科学模拟与时间序列",
-    "en": "Science",
-    "intro": "从一条光谱到一场风暴，代理模型能把哪些等待留在训练阶段，又需要重新收集哪些数据？"
+    "label": "Scientific Computing",
+    "group": "Science",
+    "description": "Physical simulation, inverse problems and forecasting"
   },
   "compute": {
-    "label": "数值优化与组合搜索",
-    "en": "Optimization",
-    "intro": "先看结果要求。精确求解、筛出不可行输入和尽量找到最优解，应当用不同的尺度评价。"
+    "label": "Optimization",
+    "group": "Science",
+    "description": "Optimal transport, combinatorial search and feasibility"
   }
 }

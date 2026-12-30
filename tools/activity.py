@@ -22,7 +22,7 @@ def main():
     cli.add_argument("--write", action="store_true", help="replace the committed activity data")
     args = cli.parse_args()
     topics = json.loads((DATA / "topics.json").read_text(encoding="utf-8"))
-    rules = {k: re.compile(r"\b(?:" + t["pattern"] + r")\b") for k, t in topics.items()}
+    rules = {k: re.compile(r"\b(?:" + t["pattern"] + r")\b") for k, t in topics.items() if "pattern" in t}
     seen, rows = set(), []
     with args.source.open(encoding="utf-8") as records:
         for line in records:
@@ -41,7 +41,12 @@ def main():
     rows.sort()
     print("Papers", len(seen), "Matched", len(rows))
     for k, t in topics.items():
-        t["count"] = sum(k in terms.split() for _, terms in rows)
+        if k not in rules:
+            continue
+        count = sum(k in terms.split() for _, terms in rows)
+        if not args.write and count != t["count"]:
+            raise SystemExit(f"Topic count mismatch for {k}")
+        t["count"] = count
         print(k, t["label"], t["count"])
     if args.write:
         with (DATA / "matches.csv").open("w", encoding="utf-8", newline="") as handle:

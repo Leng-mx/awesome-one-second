@@ -30,6 +30,7 @@ arxiv_id,topics
 2612.00695,world
 2612.00700,compile
 2612.00706,vector
+2612.00709,satcom
 2612.00711,world
 2612.00716,drive lidar world
 2612.00725,rua
@@ -136,12 +137,13 @@ arxiv_id,topics
 2612.01076,agents
 2612.01078,context
 2612.01083,logs
-2612.01084,agents coding
+2612.01084,agents coding electronics
 2612.01086,world
 2612.01088,grid lora
 2612.01089,ground
 2612.01093,rag
 2612.01099,agents coding
+2612.01104,electronics
 2612.01105,context
 2612.01109,agents coding rua
 2612.01113,compile
@@ -325,7 +327,7 @@ arxiv_id,topics
 2612.01770,det
 2612.01780,asr t2i
 2612.01782,context serving
-2612.01783,agents
+2612.01783,agents electronics
 2612.01787,inverse
 2612.01788,agents
 2612.01792,depth videogen
@@ -374,6 +376,7 @@ arxiv_id,topics
 2612.01982,rag vector
 2612.01985,t2i
 2612.01987,agents
+2612.01989,electronics
 2612.01998,videogen
 2612.01999,sim
 2612.02001,drive
@@ -421,6 +424,7 @@ arxiv_id,topics
 2612.02144,sim
 2612.02146,astro
 2612.02148,body det pose seg
+2612.02161,satcom
 2612.02171,ct seg
 2612.02172,compile
 2612.02179,rua
@@ -438,7 +442,7 @@ arxiv_id,topics
 2612.02234,3d animation ground motion
 2612.02243,depth seg
 2612.02247,sim
-2612.02258,wireless
+2612.02258,satcom wireless
 2612.02259,lora
 2612.02260,logs
 2612.02264,compile
@@ -505,7 +509,7 @@ arxiv_id,topics
 2612.02664,rua
 2612.02668,rag
 2612.02676,depth seg
-2612.02678,agents
+2612.02678,agents electronics
 2612.02679,context
 2612.02683,agents
 2612.02684,videogen
@@ -521,6 +525,7 @@ arxiv_id,topics
 2612.02742,lidar
 2612.02744,astro
 2612.02749,distributed
+2612.02750,satcom
 2612.02752,astro
 2612.02757,astro
 2612.02758,context
@@ -682,6 +687,7 @@ arxiv_id,topics
 2612.03354,astro
 2612.03355,agents
 2612.03356,videogen
+2612.03364,satcom
 2612.03366,agents
 2612.03374,dex rua world
 2612.03380,sim
@@ -698,7 +704,7 @@ arxiv_id,topics
 2612.03426,rua world
 2612.03427,rua
 2612.03430,sim
-2612.03431,agents compile
+2612.03431,agents compile electronics
 2612.03433,gs
 2612.03437,traj
 2612.03441,compile
@@ -708,6 +714,7 @@ arxiv_id,topics
 2612.03462,3d
 2612.03464,wireless
 2612.03465,grid
+2612.03466,satcom
 2612.03469,3d det seg
 2612.03471,videogen
 2612.03472,rua vla world
@@ -874,6 +881,7 @@ arxiv_id,topics
 2612.04228,world
 2612.04234,agents coding
 2612.04244,videogen
+2612.04249,satcom
 2612.04253,astro
 2612.04257,sim
 2612.04258,agents logs
@@ -907,6 +915,7 @@ arxiv_id,topics
 2612.04361,lidar
 2612.04363,context
 2612.04372,agents
+2612.04389,electronics
 2612.04408,sim
 2612.04415,vla
 2612.04420,agents
@@ -996,6 +1005,7 @@ arxiv_id,topics
 2612.04801,agents
 2612.04802,astro
 2612.04803,agents
+2612.04805,satcom
 2612.04809,remote
 2612.04811,editing
 2612.04814,context serving
@@ -1109,6 +1119,7 @@ arxiv_id,topics
 2612.05156,ot seg
 2612.05158,videogen
 2612.05159,lora
+2612.05161,electronics
 2612.05163,agents rua
 2612.05167,compile
 2612.05173,search
@@ -1377,6 +1388,7 @@ arxiv_id,topics
 2612.06143,db
 2612.06147,rua
 2612.06151,astro
+2612.06152,satcom
 2612.06153,world
 2612.06154,ot
 2612.06155,det
@@ -1538,6 +1550,7 @@ arxiv_id,topics
 2612.06835,traj
 2612.06836,rua world
 2612.06840,world
+2612.06844,satcom
 2612.06849,sim
 2612.06850,vla
 2612.06851,agents
@@ -1594,7 +1607,7 @@ arxiv_id,topics
 2612.07009,agents coding rua sim world
 2612.07010,lora
 2612.07016,lidar rua world
-2612.07030,voice
+2612.07030,satcom voice
 2612.07032,drive
 2612.07033,vla
 2612.07039,remote
@@ -1647,7 +1660,7 @@ arxiv_id,topics
 2612.07254,t2i
 2612.07257,ot
 2612.07258,sim
-2612.07261,agents
+2612.07261,agents electronics
 2612.07265,gui
 2612.07269,sim
 2612.07273,agents
@@ -1667,6 +1680,7 @@ arxiv_id,topics
 2612.07343,world
 2612.07347,dex
 2612.07348,drive
+2612.07349,electronics
 2612.07352,lora
 2612.07355,sim
 2612.07356,grasp pose
@@ -1703,6 +1717,7 @@ arxiv_id,topics
 2612.07503,agents
 2612.07505,compile
 2612.07506,agents coding
+2612.07507,satcom
 2612.07508,mri
 2612.07516,gs
 2612.07521,sim
@@ -1845,6 +1860,7 @@ arxiv_id,topics
 2612.08248,gui
 2612.08250,lora
 2612.08264,sim
+2612.08277,electronics
 2612.08280,rua
 2612.08282,pose sfm
 2612.08286,3d gs pose sfm
@@ -1950,6 +1966,7 @@ arxiv_id,topics
 2612.08659,grid
 2612.08663,rua vla
 2612.08665,wireless
+2612.08669,electronics
 2612.08676,videoqa
 2612.08678,agents coding
 2612.08683,agents coding context
@@ -1974,6 +1991,7 @@ arxiv_id,topics
 2612.08770,dex motion vla
 2612.08779,gui
 2612.08782,drive videogen world
+2612.08783,satcom
 2612.08790,3d gs world
 2612.08793,lidar pose
 2612.08801,logs
@@ -1990,6 +2008,7 @@ arxiv_id,topics
 2612.08858,gs
 2612.08859,sim
 2612.08860,gui
+2612.08861,satcom
 2612.08874,context
 2612.08881,videogen
 2612.08883,agents
@@ -2095,7 +2114,7 @@ arxiv_id,topics
 2612.09377,sim
 2612.09378,3d vla
 2612.09380,sim
-2612.09384,coding
+2612.09384,coding electronics
 2612.09386,3d motion rua slam
 2612.09387,ot
 2612.09388,agents
@@ -2130,6 +2149,7 @@ arxiv_id,topics
 2612.09488,agents
 2612.09494,context serving
 2612.09495,3d depth gs
+2612.09499,satcom
 2612.09502,agents coding compile video
 2612.09504,distributed
 2612.09505,gpu t2i
@@ -2203,7 +2223,7 @@ arxiv_id,topics
 2612.09763,grid
 2612.09775,rag
 2612.09783,mri
-2612.09785,grid
+2612.09785,electronics grid
 2612.09786,lora
 2612.09787,lidar
 2612.09789,videoqa
@@ -2236,6 +2256,7 @@ arxiv_id,topics
 2612.09924,sim
 2612.09925,vla
 2612.09931,ocr
+2612.09938,satcom
 2612.09949,coding forecast
 2612.09957,rua
 2612.09961,vla
@@ -2420,6 +2441,7 @@ arxiv_id,topics
 2612.10611,logs
 2612.10615,dex
 2612.10616,videoqa
+2612.10619,electronics
 2612.10624,agents
 2612.10625,t2i tts
 2612.10628,videogen
@@ -2464,6 +2486,7 @@ arxiv_id,topics
 2612.10799,sim
 2612.10801,sim
 2612.10802,sim
+2612.10813,satcom
 2612.10817,compile
 2612.10819,sfm slam
 2612.10820,t2i
@@ -2472,6 +2495,7 @@ arxiv_id,topics
 2612.10825,sim
 2612.10826,serving
 2612.10827,world
+2612.10835,electronics
 2612.10836,rua
 2612.10841,gpu lidar
 2612.10844,lora
@@ -2503,7 +2527,7 @@ arxiv_id,topics
 2612.10959,3d
 2612.10961,nav
 2612.10967,rua
-2612.10971,agents
+2612.10971,agents electronics
 2612.10974,lidar lora remote
 2612.10975,lora
 2612.10976,ot
@@ -2522,9 +2546,10 @@ arxiv_id,topics
 2612.11007,agents coding grasp rua
 2612.11008,agents
 2612.11015,vla world
-2612.11018,sim
+2612.11018,electronics sim
 2612.11019,agents context
 2612.11021,depth
+2612.11023,satcom
 2612.11024,rua
 2612.11025,lidar
 2612.11034,3d
@@ -2573,7 +2598,7 @@ arxiv_id,topics
 2612.11277,agents
 2612.11280,agents coding
 2612.11292,t2i
-2612.11301,agents
+2612.11301,agents satcom
 2612.11304,det
 2612.11310,agents coding
 2612.11315,lora
@@ -2603,6 +2628,7 @@ arxiv_id,topics
 2612.11456,agents
 2612.11458,agents nav
 2612.11463,context videoqa
+2612.11467,electronics
 2612.11470,db
 2612.11483,world
 2612.11484,context
@@ -2749,7 +2775,7 @@ arxiv_id,topics
 2612.12245,rua
 2612.12248,gs
 2612.12250,astro
-2612.12256,logs
+2612.12256,logs satcom
 2612.12264,videogen
 2612.12269,nav
 2612.12277,lora
@@ -2847,7 +2873,7 @@ arxiv_id,topics
 2612.12567,vla
 2612.12569,gs
 2612.12574,sim
-2612.12579,lidar
+2612.12579,lidar satcom
 2612.12580,agentmem
 2612.12581,videoqa
 2612.12582,agents
@@ -2896,6 +2922,7 @@ arxiv_id,topics
 2612.12745,asr tts voice
 2612.12748,asr tts
 2612.12749,lora
+2612.12751,electronics
 2612.12753,ot
 2612.12760,dex pose rua
 2612.12768,grid
@@ -2909,6 +2936,7 @@ arxiv_id,topics
 2612.12809,inverse
 2612.12811,t2i
 2612.12812,rua world
+2612.12814,electronics
 2612.12818,rua vla world
 2612.12822,sim
 2612.12827,sim
@@ -2917,6 +2945,7 @@ arxiv_id,topics
 2612.12852,ground
 2612.12853,wireless
 2612.12854,agents
+2612.12856,satcom
 2612.12859,gs videogen
 2612.12861,agents
 2612.12868,det remote
@@ -3011,6 +3040,7 @@ arxiv_id,topics
 2612.13258,videogen vla world
 2612.13264,rua world
 2612.13273,gpu
+2612.13294,satcom
 2612.13296,vla
 2612.13298,world
 2612.13308,agents
@@ -3065,7 +3095,9 @@ arxiv_id,topics
 2612.13533,slam
 2612.13541,context serving
 2612.13543,lora voice
+2612.13547,electronics
 2612.13552,agents
+2612.13553,satcom
 2612.13565,lora
 2612.13566,ct pose
 2612.13580,rua vla
@@ -3087,6 +3119,7 @@ arxiv_id,topics
 2612.13658,mri
 2612.13668,wireless
 2612.13673,agents
+2612.13674,satcom
 2612.13675,world
 2612.13678,agents compile videogen
 2612.13683,coding
@@ -3117,9 +3150,10 @@ arxiv_id,topics
 2612.13865,drive rua
 2612.13873,inverse
 2612.13876,astro
+2612.13877,satcom
 2612.13878,context gpu
 2612.13879,sim
-2612.13880,compile
+2612.13880,compile electronics
 2612.13884,rua
 2612.13894,agents coding
 2612.13899,agents coding vla
@@ -3385,6 +3419,7 @@ arxiv_id,topics
 2612.14756,logs
 2612.14764,rua
 2612.14768,inverse
+2612.14772,satcom
 2612.14773,gui
 2612.14775,compile
 2612.14777,videogen
@@ -3398,6 +3433,7 @@ arxiv_id,topics
 2612.14821,lora t2i
 2612.14823,video
 2612.14827,agents
+2612.14828,satcom
 2612.14829,voice
 2612.14830,world
 2612.14832,coding
@@ -3429,7 +3465,7 @@ arxiv_id,topics
 2612.14929,rua
 2612.14932,3d motion
 2612.14933,agents
-2612.14934,coding
+2612.14934,coding electronics
 2612.14936,inverse
 2612.14939,pose sfm
 2612.14941,videogen
@@ -3592,7 +3628,7 @@ arxiv_id,topics
 2612.15817,depth pose
 2612.15818,context
 2612.15836,vla
-2612.15841,coding
+2612.15841,coding electronics
 2612.15846,lora
 2612.15861,agents
 2612.15864,agents
@@ -3673,6 +3709,7 @@ arxiv_id,topics
 2612.16174,context lora videoqa
 2612.16177,videoedit
 2612.16178,context serving
+2612.16181,electronics
 2612.16188,agents
 2612.16195,compile
 2612.16196,context serving
@@ -3805,6 +3842,7 @@ arxiv_id,topics
 2612.16671,lidar
 2612.16680,sim
 2612.16687,editing gs
+2612.16696,satcom
 2612.16703,context
 2612.16706,agents lora vla
 2612.16709,sim
@@ -3816,7 +3854,9 @@ arxiv_id,topics
 2612.16742,lora
 2612.16745,sim
 2612.16751,rag
+2612.16756,satcom
 2612.16764,sim
+2612.16766,satcom
 2612.16771,search
 2612.16782,3d 3dgen sfm
 2612.16789,search
@@ -3899,11 +3939,14 @@ arxiv_id,topics
 2612.17130,ct
 2612.17132,rua vla world
 2612.17137,serving
+2612.17145,electronics
+2612.17157,electronics
 2612.17158,motion
 2612.17162,videogen world
 2612.17168,inverse
 2612.17171,agents
 2612.17172,rua vla world
+2612.17179,electronics
 2612.17180,videoqa
 2612.17181,3dgen agents coding drive rua world
 2612.17182,wireless
@@ -3926,6 +3969,7 @@ arxiv_id,topics
 2612.17281,sim
 2612.17282,agents coding
 2612.17284,video world
+2612.17286,electronics
 2612.17287,agents asr
 2612.17289,editing
 2612.17311,astro
@@ -3974,6 +4018,7 @@ arxiv_id,topics
 2612.17633,sim
 2612.17637,agents search
 2612.17638,compile
+2612.17653,electronics
 2612.17654,grid
 2612.17656,3d 3dgen
 2612.17664,vector
@@ -4069,10 +4114,12 @@ arxiv_id,topics
 2612.18027,compile
 2612.18032,agents rag
 2612.18033,3d gs
+2612.18034,satcom
 2612.18035,forecast
 2612.18040,rua traj
 2612.18043,agents coding
 2612.18044,ot
+2612.18052,satcom
 2612.18054,agents compile
 2612.18055,det
 2612.18058,forecast
@@ -4152,7 +4199,7 @@ arxiv_id,topics
 2612.18323,gui
 2612.18324,tts voice
 2612.18327,logs
-2612.18329,grid
+2612.18329,electronics grid
 2612.18331,sim
 2612.18337,agents coding
 2612.18338,world
@@ -4198,6 +4245,7 @@ arxiv_id,topics
 2612.18518,search
 2612.18527,astro
 2612.18534,agents
+2612.18536,electronics
 2612.18543,ot
 2612.18550,gs rua sim
 2612.18552,logs
@@ -4206,6 +4254,7 @@ arxiv_id,topics
 2612.18574,flood
 2612.18577,agents grid
 2612.18578,ot
+2612.18592,electronics
 2612.18611,asr
 2612.18615,videogen world
 2612.18616,context
@@ -4234,6 +4283,7 @@ arxiv_id,topics
 2612.18708,sim
 2612.18709,agents coding context
 2612.18712,lora
+2612.18714,satcom
 2612.18727,sim
 2612.18731,pose sfm
 2612.18736,sim
@@ -4279,6 +4329,7 @@ arxiv_id,topics
 2612.19031,agents
 2612.19032,lora rua vla
 2612.19034,rua vla
+2612.19037,electronics
 2612.19038,vla
 2612.19054,coding traj
 2612.19079,asr context ocr
@@ -4325,8 +4376,10 @@ arxiv_id,topics
 2612.19225,sim
 2612.19227,sim
 2612.19228,context
+2612.19229,electronics
 2612.19230,asr
 2612.19233,agents
+2612.19244,electronics
 2612.19250,sim
 2612.19254,astro
 2612.19271,motion slam
@@ -4386,8 +4439,10 @@ arxiv_id,topics
 2612.19520,drive
 2612.19529,traj
 2612.19531,dex
+2612.19534,satcom
 2612.19536,sim
 2612.19538,sim
+2612.19545,electronics
 2612.19550,agents coding grasp
 2612.19555,agents
 2612.19557,agents
@@ -4439,6 +4494,7 @@ arxiv_id,topics
 2612.19738,agents coding
 2612.19742,grasp
 2612.19745,rag
+2612.19746,satcom
 2612.19747,editing lora world
 2612.19749,world
 2612.19756,lora rua
@@ -4600,6 +4656,7 @@ arxiv_id,topics
 2612.20507,serving
 2612.20509,traj
 2612.20517,agents
+2612.20526,electronics
 2612.20533,3d
 2612.20534,agents
 2612.20535,coding
@@ -4619,6 +4676,7 @@ arxiv_id,topics
 2612.20615,context
 2612.20618,lora
 2612.20623,agents
+2612.20625,satcom
 2612.20635,3dgen agents rua sim
 2612.20643,ocr videogen
 2612.20651,search
@@ -4659,6 +4717,7 @@ arxiv_id,topics
 2612.20806,editing t2i videogen
 2612.20811,agents
 2612.20816,agents
+2612.20823,satcom
 2612.20824,agents
 2612.20826,rua videogen world
 2612.20834,rag
@@ -4701,7 +4760,7 @@ arxiv_id,topics
 2612.21012,3d lidar
 2612.21014,3d agentmem videogen
 2612.21016,agents coding
-2612.21017,remote
+2612.21017,remote satcom
 2612.21020,agents
 2612.21024,world
 2612.21026,vla
@@ -4711,7 +4770,7 @@ arxiv_id,topics
 2612.21044,vla
 2612.21047,agents coding
 2612.21069,grid
-2612.21080,agents
+2612.21080,agents electronics
 2612.21082,agents
 2612.21084,sim
 2612.21091,agents
@@ -4893,6 +4952,7 @@ arxiv_id,topics
 2612.21904,sim
 2612.21905,agents
 2612.21906,vector
+2612.21910,electronics
 2612.21921,voice
 2612.21923,det remote t2i
 2612.21925,vla
@@ -4900,6 +4960,7 @@ arxiv_id,topics
 2612.21930,agents coding rua vla world
 2612.21936,rua
 2612.21940,ct
+2612.21945,satcom
 2612.21946,agents coding
 2612.21949,agents
 2612.21958,remote
@@ -5087,6 +5148,7 @@ arxiv_id,topics
 2612.22854,tts
 2612.22881,compile
 2612.22890,sim
+2612.22897,electronics
 2612.22905,rua world
 2612.22909,grid
 2612.22915,ct
@@ -5113,6 +5175,7 @@ arxiv_id,topics
 2612.23061,compile
 2612.23065,lidar
 2612.23069,agents t2i
+2612.23075,electronics
 2612.23076,context
 2612.23079,ot
 2612.23083,agents rua world
@@ -5169,6 +5232,7 @@ arxiv_id,topics
 2612.23397,flood sim
 2612.23401,astro
 2612.23402,astro
+2612.23405,electronics
 2612.23407,drive
 2612.23417,ot
 2612.23421,sim
@@ -5220,6 +5284,7 @@ arxiv_id,topics
 2612.23651,context serving
 2612.23653,context
 2612.23658,3d pose sfm
+2612.23670,electronics
 2612.23678,videogen
 2612.23679,agentmem
 2612.23680,videoqa
@@ -5253,6 +5318,7 @@ arxiv_id,topics
 2612.23813,t2i
 2612.23817,sim
 2612.23819,agents
+2612.23820,satcom
 2612.23821,traj
 2612.23824,lora videogen
 2612.23826,ot
@@ -5287,7 +5353,7 @@ arxiv_id,topics
 2612.23933,editing
 2612.23936,agents drive
 2612.23940,context
-2612.23942,agents coding
+2612.23942,agents coding electronics
 2612.23943,agents coding wireless
 2612.23952,agents
 2612.23953,context
@@ -5342,6 +5408,7 @@ arxiv_id,topics
 2612.24166,agents
 2612.24169,agents
 2612.24176,vla
+2612.24177,satcom
 2612.24182,agents
 2612.24184,lora seg
 2612.24190,remote seg
@@ -5359,7 +5426,7 @@ arxiv_id,topics
 2612.24234,t2i
 2612.24235,rua
 2612.24242,sim
-2612.24250,compile
+2612.24250,compile electronics
 2612.24257,vla
 2612.24258,context
 2612.24259,ot
@@ -5389,7 +5456,7 @@ arxiv_id,topics
 2612.24374,lora
 2612.24377,context
 2612.24386,lora
-2612.24413,remote
+2612.24413,remote satcom
 2612.24414,sim
 2612.24421,compile rag
 2612.24422,world
@@ -5507,6 +5574,7 @@ arxiv_id,topics
 2612.25069,agentmem
 2612.25077,rag
 2612.25078,serving
+2612.25079,satcom
 2612.25095,lora
 2612.25099,agents
 2612.25117,agents search world
@@ -5562,6 +5630,7 @@ arxiv_id,topics
 2612.25447,t2i
 2612.25449,agents
 2612.25451,agents
+2612.25453,satcom
 2612.25465,agents
 2612.25474,grasp world
 2612.25475,agents
@@ -5573,7 +5642,7 @@ arxiv_id,topics
 2612.25535,logs
 2612.25543,remote
 2612.25546,serving
-2612.25559,drive nav
+2612.25559,drive nav satcom
 2612.25563,asr lora
 2612.25566,asr lora
 2612.25568,sim
@@ -5630,6 +5699,7 @@ arxiv_id,topics
 2612.25837,agents rag
 2612.25847,agents coding
 2612.25850,sim
+2612.25867,electronics
 2612.25868,inverse
 2612.25869,world
 2612.25872,agents
@@ -6005,6 +6075,7 @@ arxiv_id,topics
 2612.27725,inverse
 2612.27726,astro
 2612.27727,lidar pose sfm
+2612.27735,electronics
 2612.27736,search
 2612.27739,agents
 2612.27748,mri
@@ -6058,6 +6129,7 @@ arxiv_id,topics
 2612.27968,inverse remote
 2612.27969,lidar
 2612.27974,asr
+2612.27976,electronics
 2612.27978,agentmem context
 2612.27979,context
 2612.27983,context serving
@@ -6175,6 +6247,7 @@ arxiv_id,topics
 2612.28387,rua world
 2612.28391,sim
 2612.28392,depth
+2612.28393,electronics
 2612.28403,agents coding
 2612.28405,drive
 2612.28410,lidar remote
@@ -6306,6 +6379,7 @@ arxiv_id,topics
 2612.29009,gs
 2612.29010,ot
 2612.29028,agentmem agents
+2612.29033,satcom
 2612.29037,vla world
 2612.29040,sim
 2612.29041,serving
@@ -6459,6 +6533,7 @@ arxiv_id,topics
 2612.29764,lora
 2612.29769,pose
 2612.29770,coding
+2612.29771,electronics
 2612.29776,agents
 2612.29777,astro
 2612.29779,lidar slam traj
@@ -6641,6 +6716,7 @@ arxiv_id,topics
 2612.30439,forecast
 2612.30441,lora
 2612.30445,agents
+2612.30447,satcom
 2612.30448,editing t2i
 2612.30451,sim
 2612.30452,context
@@ -6662,7 +6738,7 @@ arxiv_id,topics
 2612.30539,agents coding
 2612.30545,ct t2i
 2612.30546,agents coding
-2612.30548,agents coding rag
+2612.30548,agents coding electronics rag
 2612.30551,det t2i
 2612.30558,agents
 2612.30564,rua vla
@@ -6726,7 +6802,7 @@ arxiv_id,topics
 2612.30861,rua traj
 2612.30865,grasp
 2612.30867,sim
-2612.30879,agents
+2612.30879,agents electronics
 2612.30884,agentmem
 2612.30896,compile
 2612.30897,search
@@ -6796,7 +6872,7 @@ arxiv_id,topics
 2612.31243,agents
 2612.31244,lora
 2612.31255,lidar sfm
-2612.31262,agents
+2612.31262,agents electronics
 2612.31263,sim
 2612.31264,drive videoqa
 2612.31265,agents coding
@@ -6831,6 +6907,7 @@ arxiv_id,topics
 2612.31482,context videogen videoqa
 2612.31483,astro
 2612.31513,rua
+2612.31518,electronics
 2612.31520,seg
 2612.31523,agents
 2612.31526,inverse
@@ -6844,6 +6921,7 @@ arxiv_id,topics
 2612.31556,sim
 2612.31559,lora
 2612.31562,agents
+2612.31575,electronics
 2612.31577,rua
 2612.31579,videogen
 2612.31581,vector
@@ -6963,10 +7041,11 @@ arxiv_id,topics
 2612.32104,mri
 2612.32110,nav
 2612.32113,ot
+2612.32115,electronics
 2612.32128,rua vla
 2612.32134,agents coding motion
 2612.32148,rag
-2612.32163,sim
+2612.32163,electronics sim
 2612.32176,asr
 2612.32178,distributed
 2612.32184,vla
@@ -6988,6 +7067,7 @@ arxiv_id,topics
 2612.32253,agents coding
 2612.32257,agents coding
 2612.32260,asr
+2612.32261,satcom
 2612.32263,mri
 2612.32268,forecast
 2612.32275,3d
@@ -7004,6 +7084,7 @@ arxiv_id,topics
 2612.32310,ground
 2612.32316,ocr
 2612.32317,lora t2i
+2612.32320,satcom
 2612.32322,depth
 2612.32323,gpu
 2612.32326,agents coding
@@ -7030,13 +7111,14 @@ arxiv_id,topics
 2612.32406,lora
 2612.32415,lidar
 2612.32416,gui voice
+2612.32419,satcom
 2612.32424,rua
 2612.32425,ocr
 2612.32426,motion
 2612.32429,lora
 2612.32430,agents
 2612.32434,ot
-2612.32439,agents
+2612.32439,agents electronics
 2612.32443,context serving
 2612.32452,t2i
 2612.32455,context
@@ -7107,7 +7189,7 @@ arxiv_id,topics
 2612.32729,traj
 2612.32732,ot
 2612.32733,seg world
-2612.32734,coding
+2612.32734,coding electronics
 2612.32745,gs lidar sfm
 2612.32755,world
 2612.32763,agents
@@ -7162,7 +7244,7 @@ arxiv_id,topics
 2612.32946,lora
 2612.32947,agents
 2612.32950,videoqa
-2612.32951,agents coding
+2612.32951,agents coding electronics
 2612.32952,grid
 2612.32962,rag
 2612.32963,coding
@@ -7174,6 +7256,7 @@ arxiv_id,topics
 2612.32974,ground rua
 2612.32977,vla
 2612.32980,motion
+2612.32981,electronics
 2612.32982,world
 2612.32988,drive
 2612.32997,ct
@@ -7219,14 +7302,17 @@ arxiv_id,topics
 2612.33173,agents
 2612.33182,lora
 2612.33194,t2i
-2612.33196,drive
+2612.33196,drive satcom
 2612.33199,ground
 2612.33203,asr lora
 2612.33213,voice
 2612.33228,agents
 2612.33231,context
+2612.33238,satcom
+2612.33241,satcom
 2612.33250,gs
 2612.33253,vla
+2612.33259,satcom
 2612.33260,compile
 2612.33261,agents
 2612.33266,coding context
@@ -7247,7 +7333,7 @@ arxiv_id,topics
 2612.33328,rag
 2612.33332,vla
 2612.33333,t2i
-2612.33334,remote
+2612.33334,remote satcom
 2612.33336,ot t2i
 2612.33343,context
 2612.33345,agents coding
@@ -7297,14 +7383,17 @@ arxiv_id,topics
 2612.33628,context
 2612.33631,det
 2612.33639,flood
+2612.33650,electronics
 2612.33685,agents coding
 2612.33693,sim
 2612.33696,gs sfm slam
+2612.33698,satcom
 2612.33701,asr tts
 2612.33715,agents
 2612.33717,agents
 2612.33723,gui
 2612.33724,pose
+2612.33737,electronics
 2612.33738,ocr
 2612.33740,gpu videogen
 2612.33742,sim
@@ -7341,6 +7430,7 @@ arxiv_id,topics
 2612.33868,agents coding sim
 2612.33869,context serving
 2612.33872,mri
+2612.33876,electronics
 2612.33881,videoqa
 2612.33888,nav
 2612.33889,rag
@@ -7379,6 +7469,7 @@ arxiv_id,topics
 2612.33988,agents
 2612.33990,sim
 2612.33991,animation editing motion videogen
+2612.33994,satcom
 2612.33997,agents
 2612.33998,rua world
 2612.33999,agents traj
@@ -7404,7 +7495,7 @@ arxiv_id,topics
 2612.34071,3d rua videogen
 2612.34075,forecast
 2612.34078,videogen
-2612.34082,agents compile
+2612.34082,agents compile electronics
 2612.34086,logs
 2612.34087,agents
 2612.34088,drive rua
@@ -7430,7 +7521,7 @@ arxiv_id,topics
 2612.34164,agents coding
 2612.34167,coding
 2612.34169,agentmem agents
-2612.34170,rua
+2612.34170,rua satcom
 2612.34172,flood
 2612.34174,search
 2612.34176,traj
@@ -7472,6 +7563,7 @@ arxiv_id,topics
 2612.34319,sim
 2612.34325,3d
 2612.34327,asr
+2612.34335,electronics
 2612.34336,3d rua vla
 2612.34338,grid
 2612.34342,agents gui
@@ -7492,13 +7584,15 @@ arxiv_id,topics
 2612.34405,traj
 2612.34406,lidar
 2612.34407,asr
+2612.34410,electronics
 2612.34411,mri
-2612.34414,search
+2612.34414,electronics search
 2612.34417,world
 2612.34418,vla
 2612.34419,videogen
 2612.34423,agents
-2612.34426,agents
+2612.34426,agents satcom
+2612.34427,electronics
 2612.34431,agents coding
 2612.34436,rag
 2612.34437,agents serving
@@ -7564,6 +7658,7 @@ arxiv_id,topics
 2612.34721,context
 2612.34728,3dgen agents coding rua
 2612.34741,t2i
+2612.34742,electronics
 2612.34744,context rag
 2612.34746,rua world
 2612.34760,world
@@ -7631,7 +7726,7 @@ arxiv_id,topics
 2612.35112,agents
 2612.35119,agents coding
 2612.35121,agentmem agents
-2612.35130,agents
+2612.35130,agents electronics
 2612.35131,world
 2612.35134,motion
 2612.35137,rua
@@ -7660,7 +7755,7 @@ arxiv_id,topics
 2612.35237,rua videogen vla world
 2612.35238,lidar motion world
 2612.35240,context serving
-2612.35246,agents
+2612.35246,agents electronics
 2612.35248,coding gui
 2612.35255,world
 2612.35256,world
@@ -7687,7 +7782,7 @@ arxiv_id,topics
 2612.35384,sim
 2612.35395,traj wireless
 2612.35396,ct
-2612.35410,agents
+2612.35410,agents electronics
 2612.35415,videoqa
 2612.35420,agents compile
 2612.35444,world
@@ -7699,7 +7794,7 @@ arxiv_id,topics
 2612.35473,agents
 2612.35477,pose video
 2612.35478,3d pose sfm slam
-2612.35488,agents
+2612.35488,agents electronics
 2612.35497,avatar videogen
 2612.35508,context
 2612.35510,traj
@@ -7748,6 +7843,7 @@ arxiv_id,topics
 2612.35741,sim
 2612.35756,agents coding context gpu serving
 2612.35757,sim
+2612.35759,satcom
 2612.35768,avatar context voice
 2612.35772,context
 2612.35777,world
@@ -7850,6 +7946,7 @@ arxiv_id,topics
 2612.36251,context serving
 2612.36254,depth drive
 2612.36259,3d
+2612.36263,satcom
 2612.36264,det
 2612.36269,grid
 2612.36277,compile
@@ -7875,6 +7972,7 @@ arxiv_id,topics
 2612.36368,agents
 2612.36371,agents rag
 2612.36376,remote
+2612.36377,electronics
 2612.36388,dex grasp
 2612.36391,rua voice
 2612.36401,ocr
@@ -7934,6 +8032,7 @@ arxiv_id,topics
 2612.36607,asr ground gui voice
 2612.36613,seg
 2612.36617,3d
+2612.36620,electronics
 2612.36621,nav
 2612.36624,3d det
 2612.36625,gs
@@ -8013,6 +8112,7 @@ arxiv_id,topics
 2612.36953,context videoqa
 2612.36972,world
 2612.36973,wireless
+2612.36995,electronics
 2612.37003,coding search
 2612.37008,remote
 2612.37010,sim
@@ -8022,6 +8122,7 @@ arxiv_id,topics
 2612.37032,dex motion
 2612.37035,lora rua
 2612.37042,flood
+2612.37044,satcom
 2612.37049,gui
 2612.37051,gs
 2612.37053,forecast
@@ -8077,7 +8178,7 @@ arxiv_id,topics
 2612.37310,sim
 2612.37311,seg
 2612.37314,drive
-2612.37316,wireless
+2612.37316,satcom wireless
 2612.37322,rag
 2612.37328,agents coding grasp
 2612.37340,sim
@@ -8089,6 +8190,7 @@ arxiv_id,topics
 2612.37373,videogen
 2612.37377,rag
 2612.37408,3d
+2612.37414,electronics
 2612.37418,gs
 2612.37424,coding
 2612.37426,context rag
@@ -8223,6 +8325,7 @@ arxiv_id,topics
 2612.38051,agents
 2612.38056,agents compile
 2612.38059,agents
+2612.38061,electronics
 2612.38062,agents
 2612.38064,agents
 2612.38068,rua world
@@ -8325,6 +8428,7 @@ arxiv_id,topics
 2612.38495,lora
 2612.38503,db
 2612.38514,t2i
+2612.38515,electronics
 2612.38516,rag
 2612.38524,agents coding
 2612.38526,agents
@@ -8349,6 +8453,7 @@ arxiv_id,topics
 2612.38590,agents
 2612.38593,agents
 2612.38596,context gpu
+2612.38602,satcom
 2612.38609,vector
 2612.38617,forecast
 2612.38628,mri
@@ -8383,6 +8488,7 @@ arxiv_id,topics
 2612.38731,traj
 2612.38741,gpu
 2612.38755,tts
+2612.38761,electronics
 2612.38765,agents
 2612.38769,sim
 2612.38770,coding
@@ -8498,6 +8604,7 @@ arxiv_id,topics
 2612.39353,gui
 2612.39360,ocr
 2612.39364,lora
+2612.39372,electronics
 2612.39379,agents
 2612.39391,drive
 2612.39393,sim
@@ -8664,11 +8771,12 @@ arxiv_id,topics
 2612.40254,context
 2612.40256,ground
 2612.40263,agents
+2612.40264,electronics
 2612.40270,compile
 2612.40273,sim
 2612.40277,agents search
 2612.40282,drive vla
-2612.40285,logs
+2612.40285,logs satcom
 2612.40290,context
 2612.40291,traj
 2612.40294,pose
@@ -8793,6 +8901,7 @@ arxiv_id,topics
 2612.40855,seg
 2612.40857,3d gs
 2612.40858,ground
+2612.40859,satcom
 2612.40860,inverse
 2612.40863,logs
 2612.40864,gs sfm
@@ -8865,7 +8974,7 @@ arxiv_id,topics
 2612.41216,sim
 2612.41217,agents coding
 2612.41227,coding
-2612.41230,sim
+2612.41230,electronics sim
 2612.41243,grasp
 2612.41245,context
 2612.41247,rua traj
@@ -8919,6 +9028,7 @@ arxiv_id,topics
 2612.41478,asr
 2612.41482,context
 2612.41485,asr tts voice
+2612.41488,electronics
 2612.41490,serving
 2612.41495,agents
 2612.41504,ot
@@ -8932,7 +9042,7 @@ arxiv_id,topics
 2612.41525,traj world
 2612.41532,mri
 2612.41533,lora
-2612.41538,det
+2612.41538,det electronics
 2612.41560,drive traj
 2612.41562,sim
 2612.41563,serving
@@ -9125,6 +9235,7 @@ arxiv_id,topics
 2612.42367,world
 2612.42375,ct
 2612.42382,asr
+2612.42385,electronics
 2612.42393,agents coding lora
 2612.42403,det
 2612.42431,lora
@@ -9346,11 +9457,13 @@ arxiv_id,topics
 2612.43379,agents
 2612.43389,world
 2612.43396,serving
+2612.43404,satcom
 2612.43410,motion
 2612.43411,rua vla world
 2612.43416,sim
 2612.43419,3d
 2612.43420,context
+2612.43438,electronics
 2612.43440,vector
 2612.43443,agents
 2612.43451,agents
@@ -9398,6 +9511,7 @@ arxiv_id,topics
 2612.43683,logs
 2612.43692,context videogen
 2612.43697,logs
+2612.43698,electronics
 2612.43705,sfm
 2612.43730,drive
 2612.43735,agents coding
@@ -9442,7 +9556,7 @@ arxiv_id,topics
 2612.43975,agents
 2612.43997,agents
 2612.44000,search
-2612.44003,agents
+2612.44003,agents electronics
 2612.44011,agents
 2612.44012,compile
 2612.44019,ct gs
@@ -9454,7 +9568,7 @@ arxiv_id,topics
 2612.44044,videogen
 2612.44045,traj
 2612.44052,grid
-2612.44058,wireless
+2612.44058,satcom wireless
 2612.44061,rag vector
 2612.44062,context serving
 2612.44065,traj
@@ -9523,10 +9637,11 @@ arxiv_id,topics
 2612.44349,mri
 2612.44350,vla
 2612.44355,asr
-2612.44357,remote
+2612.44357,remote satcom
 2612.44358,forecast sim
 2612.44359,agents coding
 2612.44360,agents
+2612.44367,electronics
 2612.44375,agents coding
 2612.44379,ot
 2612.44380,compile
@@ -9550,6 +9665,7 @@ arxiv_id,topics
 2612.44449,coding
 2612.44450,videogen
 2612.44455,editing
+2612.44460,satcom
 2612.44465,vla
 2612.44466,3d det
 2612.44469,context
@@ -9592,9 +9708,10 @@ arxiv_id,topics
 2612.44637,sim
 2612.44641,videoqa
 2612.44652,drive lidar
-2612.44654,remote
+2612.44654,remote satcom
 2612.44661,db
 2612.44674,tts
+2612.44678,satcom
 2612.44684,agents
 2612.44685,agents world
 2612.44687,sim
@@ -9670,6 +9787,7 @@ arxiv_id,topics
 2612.44977,seg
 2612.44984,agents coding videogen
 2612.44986,videoqa
+2612.44997,satcom
 2612.44999,agents
 2612.45006,drive world
 2612.45010,inverse
@@ -9761,7 +9879,7 @@ arxiv_id,topics
 2612.45480,lora sim
 2612.45484,agents rag
 2612.45496,world
-2612.45497,context serving
+2612.45497,context satcom serving
 2612.45502,agents
 2612.45514,lora
 2612.45516,sfm sim
@@ -9781,6 +9899,7 @@ arxiv_id,topics
 2612.45611,context serving
 2612.45615,det
 2612.45617,forecast
+2612.45622,satcom
 2612.45632,agents coding
 2612.45637,traj
 2612.45641,agents
@@ -9935,6 +10054,7 @@ arxiv_id,topics
 2612.46362,editing
 2612.46389,agents
 2612.46391,agents coding
+2612.46393,electronics
 2612.46398,sim
 2612.46404,context
 2612.46406,agents
@@ -9947,7 +10067,7 @@ arxiv_id,topics
 2612.46436,sim
 2612.46444,lora serving
 2612.46454,ot
-2612.46456,logs
+2612.46456,logs satcom
 2612.46458,sim
 2612.46460,sim
 2612.46468,agents
@@ -9959,6 +10079,7 @@ arxiv_id,topics
 2612.46524,sim
 2612.46525,drive lidar world
 2612.46540,pose rua
+2612.46542,electronics
 2612.46551,context gpu
 2612.46553,agentmem agents
 2612.46556,coding
@@ -10035,6 +10156,7 @@ arxiv_id,topics
 2612.46980,editing
 2612.46986,agents coding
 2612.46987,3d det lidar
+2612.46988,satcom
 2612.46993,ot
 2612.46997,videogen
 2612.47005,body t2i

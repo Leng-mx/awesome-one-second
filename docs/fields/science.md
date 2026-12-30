@@ -1,199 +1,169 @@
-[一秒量级](../../README.md)　/　领域 14　/　Science
+[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Scientific Computing
 
 <a id="overview"></a>
 
-# 科学模拟与时间序列
+# Scientific Computing
 
-从一条光谱到一场风暴，代理模型能把哪些等待留在训练阶段，又需要重新收集哪些数据？
+Physical simulation, inverse problems and forecasting.
 
-**9 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=science)
+**9 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=science) · [Timing definitions](../method.md#clock)
 
-| 工作 | 交付结果 | 口径 | 之前 → 现在 |
-|---|---|---|---:|
-| [AmoRET](#p-06445) | 从热木星透射光谱反推大气参数分布 | 任务 | ≈ 30 min → **50 ms** |
-| [Physics Dogma](#p-23728) | 模拟一个含五次碰撞的抓取与掉落实验 | 任务 | 190.82 s → **2.915 s** |
-| [NG-RC](#p-07658) | 每天重训次日电价预测器 | 任务 | 86.33 s → **720 ms** |
-| [Survey-anchored World Model](#p-33459) | 从一次勘测状态预测地下二氧化碳封存未来四年的变化 | 任务 | **700 ms** |
-| [DABS](#p-22657) | 推演法国经济模型中企业、家庭和银行的 88 个季度 | 任务 | 39.84 s → **228 ms** |
-| [Hurricane Flood Emulator](#p-23256) | 生成一场飓风未来 18 小时的 109 幅社区水位图 | 摊销 | ≈ 7 h → **均摊 170 ms** |
-| [RF Field Surrogate](#p-14447) | 为一组 MRI 射频线圈参数预测三维场分布 | 任务 | 20–30 min → **3.17 s** |
-| [cuDSS × Chrono](#p-13770) | 求解柔性壳面模拟中的一次牛顿线性系统 | 阶段 | 2.46 s → **972.9 ms** |
-| [Fit2Mix](#p-04974) | 对一条新时间序列做零样本预测 | 任务 | 2.2336 s → **66.8 ms** |
-
-只有一个读数时，来源未列可并排的旧耗时。比较前请先核对输入与计时范围。
-
----
+[AmoRET](#p-06445) · [Physics Dogma](#p-23728) · [NG-RC](#p-07658) · [Survey-Anchored World Model](#p-33459) · [DABS](#p-22657) · [Hurricane Flood Emulator](#p-23256) · [RF Field Surrogate](#p-14447) · [cuDSS × Chrono](#p-13770) · [Fit2Mix](#p-04974)
 
 <a id="p-06445"></a>
 
-### 01　AmoRET
+## AmoRET
 
-**从热木星透射光谱反推大气参数分布**　·　≈ 30 min → **50 ms**　·　整项任务
+[AmoRET: Amortised Multi-Target Retrievals of hot Jupiters with Simulation-Based Inference](https://arxiv.org/abs/2612.06445v1) · 2026-12-03
 
-**对照**　嵌套采样，约 30 分钟。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Infer a hot Jupiter’s atmosphere from a spectrum |
+| Time | ≈ 30 min → [**50 ms**](https://arxiv.org/html/2612.06445v1#S3.SS3.SSS3.p3.1) |
+| Baseline | Nested sampling, roughly 30 min |
+| Setup | One V100, same hardware per spectrum, 45 min for prior simulation and training |
+| Method | A posterior estimator trained on synthetic spectra amortizes repeated simulations across new planets. |
+| Trade-offs | The reported marginals agree with sampling. Weak signals still leave some parameters unconstrained. New instruments and priors require validation. |
 
-**条件**　单张 V100，同硬件逐条分析，先期生成样本和训练共 45 分钟。
-
-**做法**　摊掉反复模拟的成本，先用合成光谱训练后验估计器，再为每颗新行星直接推断。
-
-**边界**　报告的边缘分布与采样结果相符。对弱信号参数仍难约束，换仪器与先验时须重新验证。
-
-[预印本 · 2026-12-03](https://arxiv.org/abs/2612.06445v1)　·　[§3.3.3、§4.1](https://arxiv.org/html/2612.06445v1#S3.SS3.SSS3.p3.1)　·　[行星与光谱反演 · 124 篇](../topics.md#t-astro)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.06445v1) · [§3.3.3, §4.1](https://arxiv.org/html/2612.06445v1#S3.SS3.SSS3.p3.1) · [Planetary and spectral retrieval](../topics.md#t-astro) · [↑ Index](#overview)
 
 <a id="p-23728"></a>
 
-### 02　Physics Dogma
+## Physics Dogma
 
-**模拟一个含五次碰撞的抓取与掉落实验**　·　190.82 s → **2.915 s**　·　整项任务
+[Physics Dogma: Fast and High-Fidelity Multiphysics Simulation for Robotic Applications](https://arxiv.org/abs/2612.23728v1) · 2026-12-15
 
-**对照**　完整坐标模型。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Simulate a grasp and drop with five impacts |
+| Time | 190.82 s → [**2.915 s**](https://arxiv.org/html/2612.23728v1#Sx1.SS7.SSS0.Px2.p1.1) |
+| Baseline | Full-coordinate model |
+| Setup | 4.96 s of simulated time, 496 control frames, separate appendix measurement |
+| Method | A deformation basis learned from impact snapshots reduces the system from 27,783 coordinates to 46. |
+| Trade-offs | The impact-trained basis overestimates initial squeeze stiffness by about 3.5×. Grip-force studies would need compression examples as well. |
 
-**条件**　4.96 s 仿真时长，496 控制帧，附录单独测量。
-
-**做法**　从撞击过程的快照提取形变基，把 27783 个坐标压到 46 个，减少每帧要解的未知量。
-
-**边界**　用撞击样本学到的基对初始挤压偏硬，刚度约为原来的 3.5 倍。若关注握力，需要把挤压也纳入训练。
-
-[预印本 · 2026-12-15](https://arxiv.org/abs/2612.23728v1)　·　[附录 G、§4.1](https://arxiv.org/html/2612.23728v1#Sx1.SS7.SSS0.Px2.p1.1)　·　[数值与物理仿真 · 769 篇](../topics.md#t-sim)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.23728v1) · [Appendix G, §4.1](https://arxiv.org/html/2612.23728v1#Sx1.SS7.SSS0.Px2.p1.1) · [Numerical and physical simulation](../topics.md#t-sim) · [↑ Index](#overview)
 
 <a id="p-07658"></a>
 
-### 03　NG-RC
+## NG-RC
 
-**每天重训次日电价预测器**　·　86.33 s → **720 ms**　·　整项任务
+[Fast and accessible day-ahead electricity price forecasting with next-generation reservoir computing](https://arxiv.org/abs/2612.07658v1) · 2026-12-04
 
-**对照**　LEAR。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Retrain a day-ahead electricity price forecaster |
+| Time | 86.33 s → [**720 ms**](https://arxiv.org/html/2612.07658v1#Sx2.T2) |
+| Baseline | LEAR |
+| Setup | Single CPU node, hourly German-Luxembourg market data, mean of ten independent builds and fits |
+| Method | Lagged observations form features for a linear readout trained with ridge regression, avoiding iterative fitting. |
+| Trade-offs | Held-out year MAE fell from 17.94 to 17.32 EUR/MWh. The timing is for the linear model. The more accurate ensemble took 11.26 s. |
 
-**条件**　单节点通用 CPU，德卢电力市场小时数据，10 次独立创建与训练均值。
-
-**做法**　把过去的观测组织成延迟特征，只对线性读出层做岭回归，避开迭代训练。
-
-**边界**　留出年 MAE 从 17.94 降到 17.32 欧元/MWh。0.72 s 属于线性版，精度更高的集成版要 11.26 s。
-
-[预印本 · 2026-12-04](https://arxiv.org/abs/2612.07658v1)　·　[表 2、训练耗时段](https://arxiv.org/html/2612.07658v1#Sx2.T2)　·　[时序预测 · 87 篇](../topics.md#t-forecast)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.07658v1) · [Table 2, training time](https://arxiv.org/html/2612.07658v1#Sx2.T2) · [Time series forecasting](../topics.md#t-forecast) · [↑ Index](#overview)
 
 <a id="p-33459"></a>
 
-### 04　Survey-anchored World Model
+## Survey-Anchored World Model
 
-**从一次勘测状态预测地下二氧化碳封存未来四年的变化**　·　**700 ms**　·　整项任务
+[An autoregressive latent world model for forecasting three-dimensional CO2 storage states between monitoring surveys](https://arxiv.org/abs/2612.33459v1) · 2026-12-20
 
-**对照**　OPM Flow 全周期模拟 2.1–6.6 小时，跨度不同。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Predict four years of subsurface CO₂ storage |
+| Time | [**700 ms**](https://arxiv.org/html/2612.33459v1#S3.SS4.p1.1) |
+| Baseline | OPM Flow full-cycle simulation, 2.1–6.6 hours over a longer horizon |
+| Setup | RTX 2080 Ti, 1.3 GB peak, encoding, four updates, full-grid decoding and refinement, excluding disk I/O |
+| Method | The model compresses horizontal state while preserving vertical strata. Each update restores fine detail from the survey state. |
+| Trade-offs | The baseline spans 14.25 years, precluding a matched speedup. Training uses 47 simulations. Repeated scenarios can reuse the trained model. |
+| Comparison | Forecast horizons differ. |
 
-**条件**　RTX 2080 Ti，峰值 1.3 GB，含编码、四次状态更新、全网格解码和精修，未含读盘。
-
-**做法**　保持纵向地层，压缩横向状态。每次都从勘测锚点补回小尺度细节。
-
-**边界**　基线覆盖 14.25 年，无法据此求同跨度加速比。训练还依赖 47 次模拟，适合反复尝试不同预测情景。
-
-**比较时注意**　模拟时间跨度不同。
-
-[预印本 · 2026-12-20](https://arxiv.org/abs/2612.33459v1)　·　[§3.4、§5](https://arxiv.org/html/2612.33459v1#S3.SS4.p1.1)　·　[数值与物理仿真 · 769 篇](../topics.md#t-sim)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.33459v1) · [§§3.4 and 5](https://arxiv.org/html/2612.33459v1#S3.SS4.p1.1) · [Numerical and physical simulation](../topics.md#t-sim) · [↑ Index](#overview)
 
 <a id="p-22657"></a>
 
-### 05　DABS
+## DABS
 
-**推演法国经济模型中企业、家庭和银行的 88 个季度**　·　39.84 s → **228 ms**　·　整项任务
+[Multi-Agent Differentiable Simulators](https://arxiv.org/abs/2612.22657v1) · 2026-12-14
 
-**对照**　Wiese 等的单核模型，中位数。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Simulate 88 quarters of the French economy |
+| Time | 39.84 s → [**228 ms**](https://arxiv.org/html/2612.22657v1#S5.T4) |
+| Baseline | Wiese et al. single-core model, median |
+| Setup | 38,219 agents, same server, H200 versus one Xeon Platinum 8558 core |
+| Method | A differentiable JAX simulator batches state updates for firms, households and banks while enforcing accounting constraints. |
+| Trade-offs | Single-core DABS took 1.072 s. This measures one simulation. Full calibration involves repeated iterations from multiple starting points. |
+| Comparison | CPU versus GPU. |
 
-**条件**　38219 个智能体，同一服务器，H200 对 Xeon Platinum 8558 单核。
-
-**做法**　把多类主体与会计约束写进可微的 JAX 仿真器，批量更新状态，还能对可校准部分求导。
-
-**边界**　单核版 DABS 为 1.072 s。这里对比单次模拟，包含多起点迭代的完整参数拟合远比一次模拟耗时。
-
-**比较时注意**　CPU 与 GPU 对比。
-
-[预印本 · 2026-12-14](https://arxiv.org/abs/2612.22657v1)　·　[表 4、§5.1](https://arxiv.org/html/2612.22657v1#S5.T4)　·　[数值与物理仿真 · 769 篇](../topics.md#t-sim)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.22657v1) · [Table 4, §5.1](https://arxiv.org/html/2612.22657v1#S5.T4) · [Numerical and physical simulation](../topics.md#t-sim) · [↑ Index](#overview)
 
 <a id="p-23256"></a>
 
-### 06　Hurricane Flood Emulator
+## Hurricane Flood Emulator
 
-**生成一场飓风未来 18 小时的 109 幅社区水位图**　·　≈ 7 h → **均摊 170 ms**　·　批量均摊
+[Deep learning for community-scale emulation of hurricane-driven coastal flooding with generalized stratified sampling](https://arxiv.org/abs/2612.23256v1) · 2026-12-01
 
-**对照**　区域水动力模拟，约 7 小时。
+| Metric | Benchmark |
+|:---|:---|
+| Amortized | Predict 109 neighborhood flood maps per hurricane |
+| Time | ≈ 7 h → [**170 ms**](https://arxiv.org/html/2612.23256v1#S4.SS5.SSS1.p4.1) |
+| Baseline | Regional hydrodynamics simulation, roughly 7 hours |
+| Setup | RTX 5090, loaded model, batch of 20 storms, includes preparation, decoding and transfer |
+| Method | The model encodes water levels, predicts recurrently and decodes neighborhood maps over an 18-hour horizon. |
+| Trade-offs | Local peak correlation on unseen storms reached 0.9935. Training took 9.5 hours. The reference covers a larger area. Single-request latency is unknown. |
+| Comparison | Per-storm batch average with different spatial coverage. |
 
-**条件**　RTX 5090，模型已加载，单批 20 场均摊，含准备、解码和传输。
-
-**做法**　把水位场编码后递归预测，再解码回社区尺度，供批量筛选风暴情景。
-
-**边界**　未见风暴的局部峰值相关系数 0.9935。训练需 9.5 小时，区域模拟覆盖更广，单独请求一次的延迟未知。
-
-**比较时注意**　批量摊销且覆盖面积不同。
-
-[预印本 · 2026-12-01](https://arxiv.org/abs/2612.23256v1)　·　[§4.5、§5](https://arxiv.org/html/2612.23256v1#S4.SS5.SSS1.p4.1)　·　[洪涝与水文模拟 · 87 篇](../topics.md#t-flood)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.23256v1) · [§§4.5 and 5](https://arxiv.org/html/2612.23256v1#S4.SS5.SSS1.p4.1) · [Flood and hydrology simulation](../topics.md#t-flood) · [↑ Index](#overview)
 
 <a id="p-14447"></a>
 
-### 07　RF Field Surrogate
+## RF Field Surrogate
 
-**为一组 MRI 射频线圈参数预测三维场分布**　·　20–30 min → **3.17 s**　·　整项任务
+[CNN-Based Surrogate Prediction of MRI RF Field Maps from RF Coil Configuration Parameters: A Feasibility Study](https://arxiv.org/abs/2612.14447v1) · 2026-12-09
 
-**对照**　CST 全波仿真约 20–30 分钟。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Predict the 3D field of an MRI RF coil |
+| Time | 20–30 min → [**3.17 s**](https://arxiv.org/pdf/2612.14447v1#page=12) |
+| Baseline | CST full-wave simulation, about 20–30 min |
+| Setup | Same workstation, RTX 3070 listed, mean over 20 single-coil configurations |
+| Method | A conditional 3D U-Net learns from simulated coil parameters and spatial coordinates to predict fields for new configurations. |
+| Trade-offs | Whole-volume RMSE was 0.0955 across 500 test cases. The model underestimated high-field regions with two coils, limiting screening outside the trained conditions. |
+| Comparison | The numeric baseline uses the lower end of the range. |
 
-**条件**　同一工作站，文中列 RTX 3070，20 个单线圈配置均值，基线取区间下端。
-
-**做法**　把线圈参数和空间坐标送入三维条件 U-Net，用仿真样本训练出可重复调用的代理模型。
-
-**边界**　500 个测试案例全体积 RMSE 0.0955。双线圈强场区有低估，适合在已覆盖条件内做初筛。
-
-**比较时注意**　旧耗时取区间下端。
-
-[预印本 · 2026-12-09](https://arxiv.org/abs/2612.14447v1)　·　[PDF 第 12 页 §3.3](https://arxiv.org/pdf/2612.14447v1#page=12)　·　[数值与物理仿真 · 769 篇](../topics.md#t-sim)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.14447v1) · [PDF p. 12, §3.3](https://arxiv.org/pdf/2612.14447v1#page=12) · [Numerical and physical simulation](../topics.md#t-sim) · [↑ Index](#overview)
 
 <a id="p-13770"></a>
 
-### 08　cuDSS × Chrono
+## cuDSS × Chrono
 
-**求解柔性壳面模拟中的一次牛顿线性系统**　·　2.46 s → **972.9 ms**　·　局部阶段
+[GPU-Accelerated Linear Solvers for Implicit Multibody Dynamics](https://arxiv.org/abs/2612.13770v1) · 2026-12-03
 
-**对照**　CPU Pardiso。
+| Metric | Benchmark |
+|:---|:---|
+| Stage | Solve a Newton system for a flexible shell |
+| Time | 2.46 s → [**972.9 ms**](https://arxiv.org/html/2612.13770v1#S3.T1) |
+| Baseline | CPU Pardiso |
+| Setup | Threadripper PRO 7975WX and RTX PRO 6000 Max-Q, 200 × 200 grid, median cold solve |
+| Method | GPU analysis, factorization and back substitution solve a sparse system of dimension 485,817. Later steps can reuse the structural analysis. |
+| Trade-offs | A first solve takes just under a second. A ten-step simulation at the same resolution still takes 42 s with a single analysis. |
+| Comparison | GPU versus CPU. |
 
-**条件**　Threadripper PRO 7975WX 与 RTX PRO 6000 Max-Q，200×200 网格，冷求解中位数。
-
-**做法**　把 485817 维稀疏系统的分析、分解与回代放到 GPU，重复步骤还能复用结构分析。
-
-**边界**　首次求解刚好跨过一秒。相同分辨率的十步模拟即使只分析一次，仍要 42 s。
-
-**比较时注意**　GPU 与 CPU 对比。
-
-[预印本 · 2026-12-03](https://arxiv.org/abs/2612.13770v1)　·　[表 1、表 2](https://arxiv.org/html/2612.13770v1#S3.T1)　·　[项目入口](https://github.com/uwsbel/GPU-Linear-Systems)　·　[数值与物理仿真 · 769 篇](../topics.md#t-sim)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.13770v1) · [Repo](https://github.com/uwsbel/GPU-Linear-Systems) · [Tables 1 and 2](https://arxiv.org/html/2612.13770v1#S3.T1) · [Numerical and physical simulation](../topics.md#t-sim) · [↑ Index](#overview)
 
 <a id="p-04974"></a>
 
-### 09　Fit2Mix
+## Fit2Mix
 
-**对一条新时间序列做零样本预测**　·　2.2336 s → **66.8 ms**　·　整项任务
+[Fit2Mix: Zero-Shot Time Series Forecasting with 2k Parameters](https://arxiv.org/abs/2612.04974v1) · 2026-12-03
 
-**对照**　TimesFM 2.5。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Forecast an unseen time series |
+| Time | 2.2336 s → [**66.8 ms**](https://arxiv.org/html/2612.04974v1#S6.SS3.p1.1) |
+| Baseline | TimesFM 2.5 |
+| Setup | Single CPU thread, one series per request, including on-demand fitting and three-origin backtesting |
+| Method | After fitting local seasonality and residuals, a readout with 2,430 shared parameters combines predictions by reliability. |
+| Trade-offs | Peak resident memory was 57.2 MiB. Chronos-2-small took 153.5 ms in the same table. Several baselines run faster on GPU. |
 
-**条件**　CPU 单线程，单序列请求，含即时拟合与三个起点的回测。
-
-**做法**　先拟合局部周期和残差，再让只有 2430 个共享参数的读出器根据可靠性混合预测。
-
-**边界**　峰值常驻内存 57.2 MiB。同表 Chronos-2-small 为 153.5 ms。换到 GPU 后有多种基线能反超。
-
-[预印本 · 2026-12-03](https://arxiv.org/abs/2612.04974v1)　·　[§6.3、附录表 9](https://arxiv.org/html/2612.04974v1#S6.SS3.p1.1)　·　[项目入口](https://github.com/Oryxo/Fit2Mix)　·　[时序预测 · 87 篇](../topics.md#t-forecast)　·　[回到目录](#overview)
-
----
-
-[全部领域](../../README.md#fields)　·　下一篇　[数值优化与组合搜索 →](compute.md)
+[Paper](https://arxiv.org/abs/2612.04974v1) · [Repo](https://github.com/Oryxo/Fit2Mix) · [§6.3, Appendix Table 9](https://arxiv.org/html/2612.04974v1#S6.SS3.p1.1) · [Time series forecasting](../topics.md#t-forecast) · [↑ Index](#overview)

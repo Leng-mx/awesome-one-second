@@ -1,88 +1,79 @@
-[一秒量级](../README.md)　/　专题 01
+[Awesome One Second](../README.md#fields) / [Reproduction](lab.md)
 
-# 一秒钟够做完哪件事？
-
-一台相机拍了一圈照片。工程师希望立刻看到两件事，刚才有没有漏拍，以及这批照片能不能生成一个可以转动的三维场景。两个问题的计时终点不同。
-
-[从照片到场景](#photo)　·　[55 个场景](#registration)　·　[换一支笔](#pen)　·　[数据与复算](lab.md)
+# Benchmark comparisons
 
 <a id="photo"></a>
 
-## 01　从照片到场景
+## 3D reconstruction
 
-| 手里已经有什么 | 想得到什么 | 作者用时 | 费用记在哪 |
-|---|---|---:|---|
-| 照片、相机位姿和初始化点 | 可以渲染的高斯场景 | **0.60 s** | [InstantGS](https://arxiv.org/html/2612.29510v1#S4.T1) 只计拟合 |
-| 照片、已知内参 | 相机位姿和彩色点云 | **1.847 s** | [SpanSfM](https://github.com/Leng-mx/SpanSfM/blob/8ededd9a184532a3354485581c2ccac3c1fc51c8/benchmarks/results/README.md#latency) 计到点云产生 |
-| 照片文件 | 可以渲染的高斯场景 | **0.95 s** | [FlashSfM](https://arxiv.org/html/2612.45186v1#S4.T4) 把求相机与训练串在一个热进程里 |
+| Project | Required input | Output | Time | Conditions |
+|:---|:---|:---|---:|:---|
+| [FlashSfM](fields/space.md#p-45186) | Photo files | Trained Gaussian scene | [**950 ms**](https://arxiv.org/html/2612.45186v1#S4.T4) | Warm RTX 4090, 13 scenes |
+| [InstantGS](fields/space.md#p-29510) | Photos, poses and initial points | Trained Gaussian scene | [**600 ms**](https://arxiv.org/html/2612.29510v1#S4.T1) | RTX 5090, nine Mip-NeRF 360 scenes |
+| [SpanSfM](fields/space.md#p-spansfm) | Photos and camera intrinsics | Camera poses and a colored point cloud | [**1.847 s**](https://github.com/Leng-mx/SpanSfM/blob/8ededd9a184532a3354485581c2ccac3c1fc51c8/benchmarks/results/README.md#latency) | Shared A100, 55 scenes |
 
-三行来自不同设备、场景集和计时协议，不能相加，也不宜按数字排名。
+These benchmarks use different scene sets and hardware. Their times cannot be added to estimate a complete pipeline.
 
-### 有了位姿，训练预算怎么分？
+### FlashSfM
 
-[InstantGS 表 1](https://arxiv.org/html/2612.29510v1#S4.T1) 在单张 RTX 5090 上给出了一条很有用的质量曲线。以 Mip-NeRF 360 为例，原版 3DGS 用 820 秒得到 27.55 dB，LiteGS 用 29.5 秒得到 27.57 dB。InstantGS 快速档只用 0.60 秒，得到 27.32 dB。愿意等到 2.41 秒，高质量档就达到 28.17 dB。
+[Table IV](https://arxiv.org/html/2612.45186v1#S4.T4) · [Timing protocol](https://arxiv.org/html/2612.45186v1#S4.SS1.p5.1)
 
-若产品允许先预览再精修，值得研究如何在两档之间复用状态。论文分别报告了两种配置，不能直接把它们当成同一次训练的两个检查点。训练前还有每场景约 4 ms 的结构张量预计算，见[实验设置](https://arxiv.org/html/2612.29510v1#S4.SS1)。
+| Configuration | SfM | Training | Total | PSNR ↑ | LPIPS ↓ |
+|:---|---:|---:|---:|---:|---:|
+| GLOMAP + InstantGS | 348 s | 840 ms | 349 s | 26.86 | 0.224 |
+| Fastest | 360 ms | 590 ms | **950 ms** | 26.87 | 0.233 |
+| Fine | 590 ms | 1.22 s | 1.81 s | 27.41 | 0.210 |
 
-### 从照片文件按下秒表会怎样？
+Same-scene warmup caches images. First reads of three new scenes added 0.1–0.3 s. First use of the process added roughly 0.5 s plus Python startup. Tuning and evaluation scenes overlap.
 
-[FlashSfM 表 IV](https://arxiv.org/html/2612.45186v1#S4.T4) 在 RTX 4090 上对 13 个场景报告了同一条流程的两种取舍。
+### InstantGS
 
-| 方案 | 相机 | 训练 | 总耗时 | PSNR ↑ | LPIPS ↓ |
-|---|---:|---:|---:|---:|---:|
-| GLOMAP + InstantGS | 348 s | 0.84 s | 349 s | 26.86 | 0.224 |
-| Fastest | 0.36 s | 0.59 s | **0.95 s** | 26.87 | 0.233 |
-| Fine | 0.59 s | 1.22 s | **1.81 s** | 27.41 | 0.210 |
+[Table 1](https://arxiv.org/html/2612.29510v1#S4.T1) · [Setup](https://arxiv.org/html/2612.29510v1#S4.SS1)
 
-这里只能给正在运行的进程承诺相应的实验时间。作者先用同一场景预热，操作系统已经缓存照片。在三个新场景上第一次处理多用 0.1–0.3 秒，进程第一次运行还观察到约 0.5 秒的额外耗时，Python 启动另计。作者也说明调参和评测场景有重叠。详见[计时协议](https://arxiv.org/html/2612.45186v1#S4.SS1.p5.1)。
+| Configuration | Training | PSNR ↑ |
+|:---|---:|---:|
+| Original 3DGS | 820 s | 27.55 dB |
+| LiteGS | 29.5 s | 27.57 dB |
+| InstantGS fast | **600 ms** | 27.32 dB |
+| InstantGS quality | 2.41 s | 28.17 dB |
+
+The two presets are separate runs. SfM and about 4 ms of structure tensor precomputation fall outside the training time.
 
 <a id="registration"></a>
 
-## 02　拍完这一圈，照片都用上了吗？
+### SpanSfM
 
-[SpanSfM 的基准](https://github.com/Leng-mx/SpanSfM/blob/8ededd9a184532a3354485581c2ccac3c1fc51c8/benchmarks/results/README.md) 提供逐场景、逐轮数据。我们重算了其中的 55 个场景。每个点代表一组照片，横轴是三次计时的中位数。**蓝点**表示全部相机成功注册，**橙圈**表示至少漏了一台。点在同一行内纵向错开只为防止重叠。
+[Upstream runs](https://github.com/Leng-mx/SpanSfM/blob/8ededd9a184532a3354485581c2ccac3c1fc51c8/benchmarks/results/README.md) · [Scene CSV](../data/lab/span.csv) · [Reanalysis](lab.md#span)
 
-![SpanSfM 三套数据的时间分布，其中 ETH3D 有 10/25 个场景全部注册，Mip-NeRF 360 为 7/9，Tanks and Temples 为 19/21](../assets/span.svg)
+![Distribution of median scene times by dataset. Solid blue points denote complete registration and hollow orange points denote missing cameras.](../assets/span.svg)
 
-| 最长愿意等 | 中位耗时达标 | 耗时达标且注册完整 | 三次都达标，仅计时间 |
-|---|---:|---:|---:|
+| Budget | Median within budget | Within budget with every image registered | All three runs within budget |
+|---:|---:|---:|---:|
 | 1 s | 14 / 55 | **8 / 55** | 13 / 55 |
-| 2 s | 37 / 55 | **20 / 55** | 34 / 55 |
+| 2 s | 37 / 55 | 20 / 55 | 34 / 55 |
 | 3 s | 50 / 55 | **32 / 55** | 48 / 55 |
-| 5 s | 53 / 55 | **34 / 55** | 53 / 55 |
+| 5 s | 53 / 55 | 34 / 55 | 53 / 55 |
 
-最快的例子恰好说明为什么要看第二列之外的数字。ETH3D 的 `meadow` 用时约 0.44 秒，只注册了 15 张中的 5 张。另一组 `kicker` 中位数为 0.969 秒，最慢一次为 1.011 秒，也少注册一张。
+The median scene took 1.571 s. Across all scenes, 10,173 of 10,305 images registered. Only 36 of 55 scenes registered every image. The ETH3D `meadow` scene took about 440 ms with 5 of 15 images registered. Registration alone cannot establish pose accuracy.
 
-全体场景平均 1.847 秒，中位数 1.571 秒。按照片算，10173 / 10305 张完成注册。按场景算，36 / 55 个场景完整。若是提醒摄影师补拍，第二个分母更贴近用户的决定。完整注册仍不保证几何正确，位姿误差需另看原文的 AUC。
-
-同一项目还给出一组[九场景训练划分](https://github.com/Leng-mx/SpanSfM/blob/8ededd9a184532a3354485581c2ccac3c1fc51c8/README.md)的对照。GLOMAP 的 SfM 阶段为 624.81 s，注册 1694 / 1694 张。SpanSfM 为 1.95 s，注册 1683 / 1694 张。两者匹配策略不同，这组数字与上面的 55 场景汇总分开使用。
-
-[逐场景 CSV](../data/lab/span.csv)　·　[复算方法](lab.md#span)　·　[更多三维项目](fields/space.md)
+On a [separate nine-scene training split](https://github.com/Leng-mx/SpanSfM/blob/8ededd9a184532a3354485581c2ccac3c1fc51c8/README.md), GLOMAP took 624.81 s with 1,694 of 1,694 images registered. SpanSfM took 1.95 s with 1,683 registered. Matching strategies differ.
 
 <a id="pen"></a>
 
-## 03　换一支粗 10% 的笔，要重学转笔吗？
+## Pen spinning
 
-翁家翌（Jiayi Weng）在 12 月 24 日的 [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/#zh) 提出，可以把探索到的规律写进很小的程序。12 月 28 日的[灵巧手补记与附录](https://trinkle23897.github.io/beating-neural-nets/#zh-appendix-unitree)给了一个可以检验的例子。
+[Jiayi Weng’s article](https://trinkle23897.github.io/beating-neural-nets/) · [English appendix](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-unitree) · [Policy and evaluator](https://github.com/Trinkle23897/beating-neural-nets/tree/bbf62bc062c414a93d293769867ca0a9adfae2ae/unitree) · [Reproduction](lab.md#pen)
 
-原策略只有 365 字节。灵巧手先看一眼落笔的位置和朝向，选择从哪一拍开始，再循环执行八组姿态。每组给出 22 个关节目标。把笔从 16 mm 换成 17.6 mm 后，作者读入原笔 8 秒的模拟轨迹，重算关节角，写出适合粗笔的新程序。**作者报告这次改写用了 1.3 秒。** 首次搜索、采集轨迹和检验策略的时间均在这段计时之外。
+| Quantity | Value |
+|:---|:---|
+| Published / amended | 24 / 28 December 2026 |
+| Policy | 365-byte loop, eight poses, 22 joint targets per pose |
+| Change | Pen diameter from 16 to 17.6 mm |
+| Author timing | **1.3 s** to read eight seconds of simulated motion, recompute joint angles and write code |
+| Outside the timer | Policy search, motion capture and 60 s of evaluation |
+| Author result, 1,024 thick-pen trials | 84.9% → 90.1% |
+| Independent extension, 1,024 pairs | 873 / 1,024 → 905 / 1,024, **+3.125 percentage points** |
 
-### 同样一批落笔，调整前后差多少？
+![Among 1,024 paired drops, only the new grip passed 71 times, only the original passed 39 times, both passed 834 times and both failed 80 times.](../assets/pen.svg)
 
-每一行都给两种策略用相同的粗笔和同一批落笔。三行使用的样本不同，不能逐行相减或合并。
-
-| 数据 | 粗笔沿用旧握法 | 粗笔换新握法 | 净增 |
-|---|---:|---:|---:|
-| [作者视频中的 1024 次](https://github.com/Trinkle23897/beating-neural-nets/tree/bbf62bc062c414a93d293769867ca0a9adfae2ae/unitree) | 869 / 1024 | 923 / 1024 | +54 |
-| [本仓库复跑默认 128 次](../data/lab/pen-default.csv) | 113 / 128 | 118 / 128 | +5 |
-| [本仓库追加 1024 次](../data/lab/pen-extended.csv) | 873 / 1024 | 905 / 1024 | **+32** |
-
-![粗笔追加实验的 1024 个配对结果，蓝色 71 个仅新握法通过，橙色 39 个仅旧握法通过，其余 80 个都失败，834 个都成功](../assets/pen.svg)
-
-追加实验中，成功率从 85.25% 提升到 88.38%。每个点代表同一随机种子的两次投放，按结果分组。**71 次被救回来，也有 39 次丢掉原本能转好的笔。** 只看净增会错过这 39 次退步。一个后续问题是，能否只看落笔的初始姿态就选对握法。
-
-这些是仿真结果。公开材料提供了两个策略、场景和评测器。我们对比了策略效果，未独立复现生成新关节角的 1.3 秒。默认组、追加组的种子和配对检验均见[实验记录](lab.md#pen)。
-
----
-
-[回目录](../README.md)　·　[看技术路线](methods.md)　·　[把结论变成实验](ideas.md)
+The independent trials compare the two published policies. The adaptation script and its 1.3 s runtime were not independently reproduced.

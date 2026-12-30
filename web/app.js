@@ -16,7 +16,7 @@
   } catch {}
   const clean = s => s.normalize('NFKC').toLowerCase().replace(/[-–_ ·\s]/g,'');
   for (const r of items) {
-    index.set(r.id, clean([r.name, r.task, r.route, fields[r.field].label, fields[r.field].en, r.topic_name,
+    index.set(r.id, clean([r.name, r.task, r.route, fields[r.field].label, fields[r.field].description, r.topic_name,
       r.setup, r.method, r.caveat, r.baseline, r.date, r.after, r.prior, r.source.title, r.source.url, r.id === 'weng' ? 'Jiayi Weng WengJiayi Trinkle23897' : '',
       r.resource || '', r.note || '', r.source.type, r.timing, scopes[r.scope]].join('\u0000')));
   }
@@ -45,6 +45,13 @@
   function makeFilter(container, key, name, value, count) {
     const btn = el('button', '', name);
     btn.dataset.value = value;
+    if (key === 'scope') {
+      const short = {Task:'Task', Step:'Step', 'First output':'First', Amortized:'Batch'}[value];
+      if (short) {
+        btn.setAttribute('aria-label',name);
+        btn.replaceChildren(el('span','wide',name), el('span','short',short));
+      }
+    }
     if (count) btn.append(el('span','field-num',count));
     btn.addEventListener('click', () => {
       change(key, value);
@@ -73,7 +80,8 @@
     }
     for (const k of ['base','resource','saved','picks']) state[k] = params.get(k) === '1';
     state.q = params.get('q') || '';
-    if (Object.hasOwn(scopes, params.get('scope') || '')) state.scope = params.get('scope');
+    const scope = params.get('scope');
+    if (Object.hasOwn(scopes, scope || '')) state.scope = scope;
     const id = params.get('id');
     if (byId.has(id)) state.id = id;
     limit = PAGE;
@@ -120,15 +128,16 @@
       if (state.scope && r.scope !== state.scope) return false;
       if (state.route && r.route !== state.route) return false;
       if (state.base && r.before_ms == null) return false;
-      if (state.resource && !r.resource && r.source.type !== '代码库') return false;
+      if (state.resource && !r.resource && r.source.type !== 'Repository') return false;
       if (state.saved && !bookmarks.has(r.id)) return false;
       if (state.picks && !pickOrder.has(r.id)) return false;
       if (state.time === 'fast' && r.ms > 1000) return false;
-      if (state.time === 'cross' && !(r.before_ms > 1000 && r.ms <= 1000)) return false;
+      if (state.time === 'cross' && !(r.before_ms > 1000 && r.ms <= 1000 && r.baseline_timing !== 'Budget' && !['Budget','Estimate'].includes(r.timing))) return false;
       if (state.time === 'mid' && !(r.ms > 1000 && r.ms <= 3000)) return false;
       if (state.time === 'long' && r.ms <= 3000) return false;
       return keywords.every(word => index.get(r.id).includes(word));
     }).sort((a,b) => {
+      if (state.sort === 'added') return b.added.localeCompare(a.added) || b.date.localeCompare(a.date);
       if (state.sort === 'recent') return b.date.localeCompare(a.date);
       if (state.sort === 'quick') return a.ms - b.ms;
       if (state.sort === 'slow') return (b.before_ms || 0) - (a.before_ms || 0);
@@ -139,7 +148,7 @@
     const active = bookmarks.has(r.id);
     press(btn,active);
     btn.textContent = active ? '★' : '☆';
-    btn.title = (active ? '取消收藏 ' : '收藏 ') + r.name;
+    btn.title = (active ? 'Unsave ' : 'Save ') + r.name;
     btn.setAttribute('aria-label',btn.title);
   }
   function star(btn, r) {
@@ -149,9 +158,9 @@
     $('saven').textContent = bookmarks.size;
     try {
       localStorage.setItem(STORE,JSON.stringify([...bookmarks]));
-      toast(removed ? '已取消收藏' : '已收藏到本机');
+      toast(removed ? 'Removed from saved' : 'Saved in this browser');
     } catch {
-      toast('浏览器限制本地存储，收藏只在此页有效');
+      toast('Storage unavailable. Saved only for this page.');
     }
     if (state.saved && removed) {
       if (r.id === state.id) state.id = '';
@@ -163,26 +172,26 @@
     const box = el('div','detail');
     box.id = 'details-' + r.id;
     const line = el('div', 'meta');
-    const date = r.date + (r.updated ? ' · ' + r.updated.slice(5) + ' 增补' : '');
+    const date = r.date + (r.updated ? ' · updated ' + r.updated : '');
     line.append(el('span','',date),el('span','',fields[r.field].label),el('span','',r.route),
-      link(r.topic_name + ' · 当月 ' + r.heat.toLocaleString('en') + ' 篇', repo + 'topics.md#t-' + r.topic));
+      link(r.topic_name + (r.heat == null ? '' : ' · ' + r.heat.toLocaleString('en') + ' papers in snapshot'), repo + 'topics.md#t-' + r.topic));
     const dl = el('dl');
-    for (const [name,text] of [['对照',r.baseline],['条件',r.setup],['做法',r.method],['边界',r.caveat]]) {
+    for (const [name,text] of [['Baseline',r.baseline],['Setup',r.setup],['Method',r.method],['Trade-offs',r.caveat]]) {
       dl.append(el('dt','',name),el('dd','',text));
     }
-    if (r.note) dl.append(el('dt','','注意'),el('dd','',r.note));
+    if (r.note) dl.append(el('dt','','Comparison'),el('dd','',r.note));
     const links = el('div','links');
     links.append(link(r.source.location,r.source.evidence),link(r.source.type,r.source.url));
-    if (r.resource) links.append(link('项目入口',r.resource));
+    if (r.resource) links.append(link(r.resource_label,r.resource));
     if (['spansfm','weng'].includes(r.id)) {
-      links.append(link('复算记录',repo+'lab.md#'+(r.id === 'spansfm'?'span':'pen')));
+      links.append(link('Reproduction',repo+'lab.md#'+(r.id === 'spansfm'?'span':'pen')));
     }
-    const button = el('button','','复制条目链接');
+    const button = el('button','','Copy link');
     button.addEventListener('click', async () => {
       const base = edition.website || location.href.split('#')[0];
       const url = base + '#id=' + encodeURIComponent(r.id);
-      try { await navigator.clipboard.writeText(url); toast('已复制条目链接'); }
-      catch { window.prompt('条目链接', url); }
+      try { await navigator.clipboard.writeText(url); toast('Link copied'); }
+      catch { window.prompt('Project link', url); }
     });
     links.append(button);
     box.append(line,dl,el('p','pub',r.source.title),links);
@@ -208,7 +217,7 @@
     const main = el('div','entry-main');
     const toggle = el('button','expand');
     const headline = el('span','headline'), byline = el('span','byline');
-    byline.append(el('span','proj',r.name),el('span', ['阶段','摊销','首响'].includes(r.scope)?'tag warn':'tag',r.scope));
+    byline.append(el('span','proj',r.name),el('span', ['Stage','Amortized','First output'].includes(r.scope)?'tag warn':'tag',r.scope));
     headline.append(byline,el('span','blurb',r.task));
     const time = el('span','reading');
     if (r.before_ms != null) time.append(el('span','prior',r.prior),el('span','arrow','→'));
@@ -238,26 +247,26 @@
     else if (fromUrl || idx >= limit) limit = Math.max(limit, Math.ceil((idx+1)/PAGE)*PAGE);
     sync();
     $('total').closest('.resultbar').classList.toggle('with-field', !!state.field);
-    $('total').textContent = match.length + ' 项工作' + (state.field ? ' · ' + fields[state.field].label : '');
+    $('total').textContent = match.length + (match.length === 1 ? ' project' : ' projects') + (state.field ? ' · ' + fields[state.field].label : '');
     $('items').replaceChildren(...match.slice(0,limit).map(rowFor));
     $('empty').hidden = match.length > 0;
     $('export').hidden = !match.length;
-    $('export').title = '导出全部 ' + match.length + ' 项结果';
-    $('empty-title').textContent = state.saved && !bookmarks.size ? '收藏夹还是空的' : '没有符合条件的项目';
-    $('empty-note').textContent = state.saved && !bookmarks.size ? '点击项目旁的星号，就能在这里找到它。' : '换一个关键词，或减少筛选条件。';
+    $('export').title = 'Export ' + match.length + ' results';
+    $('empty-title').textContent = state.saved && !bookmarks.size ? 'No saved projects yet' : 'No matching projects';
+    $('empty-note').textContent = state.saved && !bookmarks.size ? 'Select the star next to a project to save it here.' : 'Try another keyword or clear a filter.';
     const remaining = match.length - limit;
     $('more').hidden = remaining <= 0;
-    if (remaining > 0) $('more').textContent = '再看 ' + Math.min(PAGE,remaining) + ' 项　↓　还有 ' + remaining + ' 项';
+    if (remaining > 0) $('more').textContent = 'Load ' + Math.min(PAGE,remaining) + ' more ↓  ·  ' + remaining + ' remaining';
   }
-  option('field','','全部领域');
-  makeFilter('fields','field','全部领域','',items.length);
+  option('field','','Category');
+  makeFilter('fields','field','All categories','',items.length);
   for (const [k,f] of Object.entries(fields)) {
     option('field',k,f.label);
     makeFilter('fields','field',f.label,k,items.filter(r=>r.field===k).length);
   }
-  makeFilter('scopes','scope','全部','');
+  makeFilter('scopes','scope','All','');
   for (const [key,name] of Object.entries(scopes)) makeFilter('scopes','scope',name,key);
-  option('route','','全部方法');
+  option('route','','All methods');
   for (const route of routes) option('route',route,route);
   $('pickn').textContent = edition.picks.length;
   $('search').addEventListener('input', e=>change('q',e.target.value));

@@ -1,27 +1,35 @@
-# 选题说明
+[Awesome One Second](../README.md) / [Contributing](../CONTRIBUTING.md)
 
-[首页](../README.md)　/　研究委托
+# Monday review
 
-## 可以直接复用的提示词
+**Cadence** · Every Monday, UTC. One manual editorial review per batch.
 
-> 以检索日为止的最近 30 个自然日为时间窗，制作一份中文、一手来源可追溯的「一秒量级」开源研究目录。读者是准备选题、实现或复现的工程师。优先寻找原先需要数秒、数分钟甚至更久，如今只需一次短暂等待就能交付有用结果的任务。一秒代表交互体验的变化。无论 0.6 秒、1.3 秒还是几秒，先看结果是否有用、过去要等多久、现在多快以及换来了什么代价。
->
-> 从 InstantGS、SpanSfM 与翁家翌最新的技术文章出发，沿着任务和技术思路扩展到不同领域。至少核实 100 项独立工作，覆盖三维重建、图像与视频、机器人、语音、语言模型、搜索、开发工具和科学计算等方向。同一工作只记一次，不因数据集、参数量或代码发布重复入选。
->
-> 对每项工作回答五个问题。用户等到的具体结果是什么？相对哪个基线，计时如何变化？需要哪些硬件、输入、缓存和预处理？为什么能加速，质量和适用范围付出了什么代价？有什么可检查的证据表明这个任务值得做？
->
-> 区分整项任务、一次在线决策、首包和局部阶段。优先展示把长流程压进几秒并有可比基线的工作，保留有实际价值的毫秒级突破。明确区分作者实测、仅给上界与待验证设想。拒绝用 FPS 倒数、吞吐均摊、预测跨度或宣传语冒充单次延迟。不把作者报告写成独立复测。
->
-> 交付一个可持续维护的公开 Git 仓库。首页提供精选路线、按领域目录和可快速浏览的比较表。每条可追溯到原文中的表格、段落或带版本的基准文件。另附离线可检索页面、结构化数据、筛选说明与完整性检查。公开之前核查日期、重复项、数字、链接和移动端阅读效果。
+## Discovery
 
-## 本期取舍
+1. Run `python3 tools/intake.py` to print the review window, arXiv searches, GitHub searches and open submissions.
+2. Check original project releases and technical blogs. Review the full 30-day window to catch indexing delays. Prioritize work released since the last accepted batch.
+3. Look beyond the existing categories. Keep work that delivers a concrete output in milliseconds or a few seconds and has an active use case. Check that a model upgrade or second paper has a distinct contribution.
 
-本期冻结在 **2026-12-01 至 2026-12-30（UTC，含首尾）**。稿件看首次提交时间，独立代码项目看公开发布记录，博客保留首发与增补日期。月末尚未公开的材料不在本期覆盖内。
+## Verification
 
-读者可以用三个不同的问题检查筛选是否有效。
+- [ ] Check first release date, original URL and a direct benchmark locator.
+- [ ] Record the old and new times, units, timing scope, inputs, hardware, warmup and quality changes.
+- [ ] Confirm relevance with a topic or a public adoption or benchmark signal.
+- [ ] Search for duplicates by name, source, paper ID and repository.
+- [ ] Reuse the closest fitting category. Add a category when the task falls outside the current taxonomy.
+- [ ] Keep questionable results out of the count. Do not promote a preprint, screenshot or speedup factor without a traceable time.
 
-- **我有一堆照片，多久能转动视角看结果？** 找从照片开始计时的系统。已知位姿后训练 3DGS 的数字仅覆盖后半段。
-- **设备上要连续响应，哪一步值得重写？** 查每次决策、首音和局部阶段，特别留意尾延迟、缓存命中与后台积压。
-- **这个办法迁到我的任务，怎么知道真的有用？** 对照质量、输入规模与失败条件，把可证伪的下一步写成小实验，另列在研究笔记中。
+## Publication
 
-[返回首页](../README.md)
+Use the [batch format](../CONTRIBUTING.md#batch). The preview checks the entire proposed catalog. The apply command updates local data, generates the public list and builds the offline site.
+
+~~~sh
+python3 tools/intake.py ../batch.json
+python3 tools/intake.py ../batch.json --apply
+python3 tools/build.py --check
+python3 tools/lab.py
+python3 -m unittest discover -s tests
+git diff --stat
+~~~
+
+Review the new links, filters, export and category pages before publishing. Check the public commit and Pages copy after pushing. If no candidates qualify, leave the catalog unchanged.

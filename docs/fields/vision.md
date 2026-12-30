@@ -1,172 +1,148 @@
-[一秒量级](../../README.md)　/　领域 04　/　Perception
+[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Vision and OCR
 
 <a id="overview"></a>
 
-# 视觉识别与视频理解
+# Vision and OCR
 
-理解一页古籍、一张图片或一段视频。看看哪些计算能从第一次提问留到下一次。
+Recognition, document processing, video QA and stereo.
 
-**8 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=vision)
+**8 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=vision) · [Timing definitions](../method.md#clock)
 
-| 工作 | 交付结果 | 口径 | 之前 → 现在 |
-|---|---|---|---:|
-| [KU²OCR](#p-39435) | 将一整页日本古籍草书转成可搜索文字 | 任务 | 42.94706 s → **722.08 ms** |
-| [FasterOmni](#p-46762) | 对刚看过的视频再问一个问题 | 任务 | 5.72 s → **1.01 s** |
-| [EfficientStream](#p-17232) | 对正在播放的视频提问并读完回答 | 任务 | 1.91 s → **850 ms** |
-| [screen2tex](#p-32425) | 把截取的印刷公式识别为 LaTeX | 任务 | 4.311 s → **458 ms** |
-| [GenesisPi](#p-05871) | 生成空间定位坐标与回答 | 阶段 | 320 ms → **110 ms** |
-| [Crescent Moon](#p-09967) | 单张照片里同时检出 80 类物体 | 任务 | 204 ms → **90 ms** |
-| [Crop-window Assigner](#p-06804) | 训练 YOLO 实例分割时批量分配掩码标签 | 阶段 | 88.7 ms → **7 ms** |
-| [FALD-Stereo](#p-10300) | 从一对双目图像求视差图 | 任务 | 22 ms → **19 ms** |
-
-只有一个读数时，来源未列可并排的旧耗时。比较前请先核对输入与计时范围。
-
----
+[KU²OCR](#p-39435) · [FasterOmni](#p-46762) · [EfficientStream](#p-17232) · [screen2tex](#p-32425) · [GenesisPi](#p-05871) · [Crescent Moon](#p-09967) · [Crop-window Assigner](#p-06804) · [FALD-Stereo](#p-10300)
 
 <a id="p-39435"></a>
 
-### 01　KU²OCR
+## KU²OCR
 
-**将一整页日本古籍草书转成可搜索文字**　·　42.94706 s → **722.08 ms**　·　整项任务
+[KU²OCR: Efficient OCR for Japanese Historical Books](https://arxiv.org/abs/2612.39435v1) · 2026-12-22
 
-**对照**　Honkoku-OCR。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Transcribe a page of historical Japanese cursive |
+| Time | 42.94706 s → [**722.08 ms**](https://arxiv.org/pdf/2612.39435v1#page=19) |
+| Baseline | Honkoku-OCR |
+| Setup | Core i5-11600K, NDL test set, fine-tuned model, mean of five runs |
+| Method | Joint line and character supervision trains the recognizer. Text-block geometry determines reading order. |
+| Trade-offs | Character error rate fell from 52.37% to a still-high 46.69%. NDLkotenOCR-Lite took 971.52 ms and had better LCS-F1. |
 
-**条件**　i5-11600K，NDL 测试集，五次测量平均，微调版。
-
-**做法**　用行标注和字符标注联合训练识别器，再按文字块的几何排列推断古籍阅读顺序。
-
-**边界**　字符错误率 52.37% → 46.69%，仍然很高。轻量 NDLkotenOCR 也只需 971.52 ms，且 LCS-F1 更高。
-
-[预印本 · 2026-12-22](https://arxiv.org/abs/2612.39435v1)　·　[PDF 第 19 页表 8](https://arxiv.org/pdf/2612.39435v1#page=19)　·　[项目入口](https://ruiyangju.github.io/KU2OCR)　·　[文字与公式识别 · 91 篇](../topics.md#t-ocr)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.39435v1) · [Project](https://ruiyangju.github.io/KU2OCR) · [Table 8, PDF p. 19](https://arxiv.org/pdf/2612.39435v1#page=19) · [Text and equation recognition](../topics.md#t-ocr) · [↑ Index](#overview)
 
 <a id="p-46762"></a>
 
-### 02　FasterOmni
+## FasterOmni
 
-**对刚看过的视频再问一个问题**　·　5.72 s → **1.01 s**　·　整项任务
+[FasterOmni: Training-Free Codec-Aware and Pipeline-Accelerated Inference for Omnimodal Video Reasoning](https://arxiv.org/abs/2612.46762v1) · 2026-12-29
 
-**对照**　Qwen2.5-Omni-7B 32 帧。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Answer a follow-up question about a video |
+| Time | 5.72 s → [**1.01 s**](https://arxiv.org/html/2612.46762v1#S5.F6) |
+| Baseline | Qwen2.5-Omni-7B, 32 frames |
+| Setup | RTX 5090, 556 videos with two questions each, mean follow-up latency |
+| Method | Keyframe selection, prefetching and cross-turn encoder caching avoid decoding an entire video twice. |
+| Trade-offs | The first turn receives less benefit. Disabling reuse, prefetch and caching reduces the speedup on the full test to 1.52×. |
 
-**条件**　556 个各有两个问题的视频，RTX 5090，后续轮平均延迟。
-
-**做法**　优先读取关键帧，提前准备输入，并在多轮间缓存编码器输出，避免重复解码整段视频。
-
-**边界**　首次提问没有同等缓存收益。关闭复用、预取和缓存后，完整测试中的加速只剩 1.52 倍。
-
-[预印本 · 2026-12-29](https://arxiv.org/abs/2612.46762v1)　·　[图 6](https://arxiv.org/html/2612.46762v1#S5.F6)　·　[项目入口](https://github.com/holEeast979/FasterOmni)　·　[视频理解与问答 · 166 篇](../topics.md#t-videoqa)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.46762v1) · [Repo](https://github.com/holEeast979/FasterOmni) · [Figure 6](https://arxiv.org/html/2612.46762v1#S5.F6) · [Video understanding and QA](../topics.md#t-videoqa) · [↑ Index](#overview)
 
 <a id="p-17232"></a>
 
-### 03　EfficientStream
+## EfficientStream
 
-**对正在播放的视频提问并读完回答**　·　1.91 s → **850 ms**　·　整项任务
+[EfficientStream: Towards Real-Time Streaming Video Understanding on Mobile Devices](https://arxiv.org/abs/2612.17232v1) · 2026-12-10
 
-**对照**　Qwen3.5-0.8B。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Answer a question about a live stream |
+| Time | 1.91 s → [**850 ms**](https://arxiv.org/html/2612.17232v1#S3.T2) |
+| Baseline | Qwen3.5-0.8B |
+| Setup | AMD MI210, 0.8B variant, question arrival to final token |
+| Method | Chunked visual memory and on-demand KV retrieval let the model reuse context without rebuilding the stream. |
+| Trade-offs | Mean perception and memory score rose from 53.8 to 61.1. The 4B model took 1.64 s. The separate 120 ms phone result ends at the first token. |
 
-**条件**　AMD MI210，0.8B 版本，从收到问题到生成结束。
-
-**做法**　分块写入视觉记忆，复用上下文，按需找回被逐出的键值，避免重建整段视频。
-
-**边界**　感知与记忆组均分 53.8 → 61.1。4B 版本需 1.64 s。手机上的 120 ms 是首 token，计时终点不同。
-
-[预印本 · 2026-12-10](https://arxiv.org/abs/2612.17232v1)　·　[表 2、摘要](https://arxiv.org/html/2612.17232v1#S3.T2)　·　[视频理解与问答 · 166 篇](../topics.md#t-videoqa)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.17232v1) · [Table 2, abstract](https://arxiv.org/html/2612.17232v1#S3.T2) · [Video understanding and QA](../topics.md#t-videoqa) · [↑ Index](#overview)
 
 <a id="p-32425"></a>
 
-### 04　screen2tex
+## screen2tex
 
-**把截取的印刷公式识别为 LaTeX**　·　4.311 s → **458 ms**　·　整项任务
+[Small First, Large on Demand: Real-Time Formula Recognition with a Multimodal LLM Cascade](https://arxiv.org/abs/2612.32425v1) · 2026-12-14
 
-**对照**　TexTeller 3.0 ONNX，p95。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Convert printed equations to LaTeX at p95 |
+| Time | 4.311 s → [**458 ms**](https://arxiv.org/html/2612.32425v1#S7.T10) |
+| Baseline | TexTeller 3.0 ONNX, p95 |
+| Setup | Four pinned Threadripper PRO 7975WX cores, 240 printed problems, three student runs, p95 |
+| Method | Tight cropping and INT8 distillation move recognition to the CPU. Difficult samples can escalate to a larger teacher. |
+| Trade-offs | Only the student includes KaTeX validation. Equations over 150 tokens reached 2.766 s at p99. Teacher fallback costs extra. |
+| Comparison | Validation and repetition counts differ. |
 
-**条件**　Threadripper PRO 7975WX 固定四核，240 道印刷题，学生模型测三次，p95。
-
-**做法**　紧裁前景，蒸馏出可在 CPU 运行的 INT8 模型，困难样本才考虑转给大模型。
-
-**边界**　学生端计入 KaTeX 检查，基线未计。超过 150 token 的公式 p99 达 2.766 s，升级到教师模型另算。
-
-**比较时注意**　验证流程和重复次数不同。
-
-[预印本 · 2026-12-14](https://arxiv.org/abs/2612.32425v1)　·　[表 10](https://arxiv.org/html/2612.32425v1#S7.T10)　·　[项目入口](https://huggingface.co/wei2hu0/screen2tex-student-104m)　·　[文字与公式识别 · 91 篇](../topics.md#t-ocr)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.32425v1) · [Model](https://huggingface.co/wei2hu0/screen2tex-student-104m) · [Table 10](https://arxiv.org/html/2612.32425v1#S7.T10) · [Text and equation recognition](../topics.md#t-ocr) · [↑ Index](#overview)
 
 <a id="p-05871"></a>
 
-### 05　GenesisPi
+## GenesisPi
 
-**生成空间定位坐标与回答**　·　320 ms → **110 ms**　·　局部阶段
+[GenesisPi: Bidirectional Attention and Multi-Teacher Distillation for Embodied Spatial Reasoning](https://arxiv.org/abs/2612.05871v1) · 2026-12-03
 
-**对照**　自回归坐标解码。
+| Metric | Benchmark |
+|:---|:---|
+| Stage | Decode spatial coordinates and an answer |
+| Time | 320 ms → [**110 ms**](https://arxiv.org/html/2612.05871v1#S4.T4) |
+| Baseline | Autoregressive coordinate decoding |
+| Setup | L20X, 4B model, BF16, single sample, first token to end of answer |
+| Method | Coordinates within one geometric element attend to each other and decode in parallel. |
+| Trade-offs | ScanRefer accuracy at IoU 0.25 rose from 38.4 to 42.8. The clock excludes visual encoding and prefix prefill. |
 
-**条件**　L20X，4B 模型，BF16，单样本，从首个 token 到回答结束。
-
-**做法**　让同一几何元素的坐标彼此可见，一批预测全部分量，省去串行生成。
-
-**边界**　ScanRefer 在 IoU 0.25 下的准确率 38.4 → 42.8。未计视觉编码和前缀预填充。
-
-[预印本 · 2026-12-03](https://arxiv.org/abs/2612.05871v1)　·　[表 4a、附录 E.2](https://arxiv.org/html/2612.05871v1#S4.T4)　·　[视觉与空间定位 · 116 篇](../topics.md#t-ground)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.05871v1) · [Table 4a, Appendix E.2](https://arxiv.org/html/2612.05871v1#S4.T4) · [Visual and spatial grounding](../topics.md#t-ground) · [↑ Index](#overview)
 
 <a id="p-09967"></a>
 
-### 06　Crescent Moon
+## Crescent Moon
 
-**单张照片里同时检出 80 类物体**　·　204 ms → **90 ms**　·　整项任务
+[Crescent Moon: One-Pass Object Detection from a Small Vision-Language Model](https://arxiv.org/abs/2612.09967v1) · 2026-12-06
 
-**对照**　Moondream 3.1。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Detect objects across 80 classes in one photo |
+| Time | 204 ms → [**90 ms**](https://arxiv.org/html/2612.09967v1#S2.T1) |
+| Baseline | Moondream 3.1 |
+| Setup | One L40S, COCO, no tiling |
+| Method | The model appends 48 groups of empty slots to frozen visual tokens and predicts boxes and classes in parallel. |
+| Trade-offs | F1 at IoU 0.5 rose from 0.684 to 0.696. The baseline received ground-truth class prompts. A dedicated YOLO11x detector took 18 ms. |
 
-**条件**　单张 L40S，COCO，非切片模式。
-
-**做法**　在冻结的视觉 token 后追加 48 组空槽，一次前向同时填入各目标的框和类别。
-
-**边界**　IoU 0.5 下 F1 从 0.684 升至 0.696。对照拿到了真值类别提示，专用 YOLO11x 仍只需 18 ms。
-
-[预印本 · 2026-12-06](https://arxiv.org/abs/2612.09967v1)　·　[表 1、图 2](https://arxiv.org/html/2612.09967v1#S2.T1)　·　[项目入口](https://github.com/koogle/crescent-moon)　·　[目标检测 · 160 篇](../topics.md#t-det)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.09967v1) · [Repo](https://github.com/koogle/crescent-moon) · [Table 1, Figure 2](https://arxiv.org/html/2612.09967v1#S2.T1) · [Object detection](../topics.md#t-det) · [↑ Index](#overview)
 
 <a id="p-06804"></a>
 
-### 07　Crop-window Assigner
+## Crop-window Assigner
 
-**训练 YOLO 实例分割时批量分配掩码标签**　·　88.7 ms → **7 ms**　·　局部阶段
+[Faster Mask-Aware Label Assignment for YOLO Instance Segmentation without Changing a Single Bit](https://arxiv.org/abs/2612.06804v1) · 2026-12-04
 
-**对照**　原始掩码分配器。
+| Metric | Benchmark |
+|:---|:---|
+| Stage | Assign mask labels during YOLO training |
+| Time | 88.7 ms → [**7 ms**](https://arxiv.org/html/2612.06804v1#S4.T4) |
+| Baseline | Original mask assigner |
+| Setup | RTX 5080, 640 px, batch 8, AMP, synthetic tiny workload |
+| Method | The assigner evaluates candidate masks inside crop windows, avoiding repeated full-image operations. |
+| Trade-offs | Outputs matched bit for bit before timing. Incremental peak memory fell from 2,437 to 521 MiB. Larger objects bring smaller gains. The full training step costs more. |
 
-**条件**　RTX 5080，640 px，批量 8，AMP，合成 tiny 负载。
-
-**做法**　把候选掩码的计算限制在裁剪窗口，避免反复处理整张图。
-
-**边界**　计时前逐位校验结果，峰值增量 2437 → 521 MiB。大目标负载收益小，未计完整训练步。
-
-[预印本 · 2026-12-04](https://arxiv.org/abs/2612.06804v1)　·　[表 4](https://arxiv.org/html/2612.06804v1#S4.T4)　·　[项目入口](https://github.com/darkstar1227/bit-exact-mask-assigner)　·　[图像分割 · 197 篇](../topics.md#t-seg)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.06804v1) · [Repo](https://github.com/darkstar1227/bit-exact-mask-assigner) · [Table 4](https://arxiv.org/html/2612.06804v1#S4.T4) · [Image segmentation](../topics.md#t-seg) · [↑ Index](#overview)
 
 <a id="p-10300"></a>
 
-### 08　FALD-Stereo
+## FALD-Stereo
 
-**从一对双目图像求视差图**　·　22 ms → **19 ms**　·　整项任务
+[FALD-Stereo: Frequency-Aware Low-Rank Distillation for Efficient Stereo Matching](https://arxiv.org/abs/2612.10300v1) · 2026-12-07
 
-**对照**　BANet-2D。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Estimate disparity from a stereo pair |
+| Time | 22 ms → [**19 ms**](https://arxiv.org/html/2612.10300v1#Sx3.T1) |
+| Baseline | BANet-2D |
+| Setup | RTX 3090, KITTI resolution, single-pair inference |
+| Method | High-pass masks separate detail from context. Distillation transfers supervision where teachers agree. |
+| Trade-offs | KITTI 2015 D1-all error fell from 1.83% to 1.72%. A larger variant reached 1.64% in 23 ms. |
 
-**条件**　RTX 3090，KITTI 分辨率，单对推理。
-
-**做法**　高通掩码把细节和上下文分开处理，蒸馏时只在教师达成一致处传递监督。
-
-**边界**　KITTI 2015 D1-all 错误率 1.83% → 1.72%。加强版为 1.64%，耗时增至 23 ms。
-
-[预印本 · 2026-12-07](https://arxiv.org/abs/2612.10300v1)　·　[表 1、补表 S1](https://arxiv.org/html/2612.10300v1#Sx3.T1)　·　[深度与立体匹配 · 70 篇](../topics.md#t-depth)　·　[回到目录](#overview)
-
----
-
-[全部领域](../../README.md#fields)　·　下一篇　[人体与动作生成 →](motion.md)
+[Paper](https://arxiv.org/abs/2612.10300v1) · [Table 1, supplementary Table S1](https://arxiv.org/html/2612.10300v1#Sx3.T1) · [Depth and stereo matching](../topics.md#t-depth) · [↑ Index](#overview)

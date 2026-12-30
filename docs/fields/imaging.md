@@ -1,155 +1,132 @@
-[一秒量级](../../README.md)　/　领域 13　/　Imaging
+[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Computational Imaging
 
 <a id="overview"></a>
 
-# 医学与计算成像
+# Computational Imaging
 
-从扫描数据重建、分割或融合影像。单次实验的误差指标不能直接证明实际场景可用。
+Medical imaging, reconstruction and remote sensing.
 
-**7 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=imaging)
+**7 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=imaging) · [Timing definitions](../method.md#clock)
 
-| 工作 | 交付结果 | 口径 | 之前 → 现在 |
-|---|---|---|---:|
-| [SegLite-CT](#p-32524) | 分割一次全身 CT 中的 117 个结构 | 任务 | 13.5 s → **550 ms** |
-| [GenGR](#p-22206) | 由稀疏心脏磁共振切片构建连续表示 | 任务 | 17 s → **270 ms** |
-| [S-GRS](#p-12525) | 将扇束 CT 的 90 个视角转换成平行束 180 视角 | 阶段 | 637 s → **69 ms** |
-| [DRF](#p-43352) | 把卫星全色和多光谱观测融合为高清多波段图像 | 任务 | 25.49 s → **71 ms** |
-| [Lensless Live](#p-38406) | 按下快门后让无镜头相机返回重建图像 | 任务 | **738.52 ms** |
-| [ADAPT](#p-08723) | 沿低剂量 CT 序列逐张去噪 | 单步 | 9.86 s → **472 ms** |
-| [KPSplat](#p-26326) | 从 13 条径向采样线重建一帧达到 32 dB 的 MRI | 任务 | 720 ms → **370 ms** |
-
-只有一个读数时，来源未列可并排的旧耗时。比较前请先核对输入与计时范围。
-
----
+[SegLite-CT](#p-32524) · [GenGR](#p-22206) · [S-GRS](#p-12525) · [DRF](#p-43352) · [Lensless Live](#p-38406) · [ADAPT](#p-08723) · [KPSplat](#p-26326)
 
 <a id="p-32524"></a>
 
-### 01　SegLite-CT
+## SegLite-CT
 
-**分割一次全身 CT 中的 117 个结构**　·　13.5 s → **550 ms**　·　整项任务
+[SegLite-CT: Resource-Efficient Whole-Body CT Segmentation](https://arxiv.org/abs/2612.32524v1) · 2026-12-19
 
-**对照**　TotalSegmentator 3 mm。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Segment 117 structures in a whole-body CT |
+| Time | 13.5 s → [**550 ms**](https://arxiv.org/html/2612.32524v1#S3.T2) |
+| Baseline | TotalSegmentator at 3 mm |
+| Setup | One TITAN V 12 GB, 89 cases, 3 mm model, median end-to-end time per case |
+| Method | A small dilated convolutional network processes the volume in one pass and avoids overlapping windows. |
+| Trade-offs | Dice rose from 0.806 to 0.812 while boundary NSD fell from 0.933 to 0.902. Changes in field of view can affect normalization. |
 
-**条件**　单张 TITAN V 12 GB，89 例，3 mm 模型，每例端到端中位数。
-
-**做法**　用小型空洞卷积网络一次处理完整体积，减少重叠窗口反复计算。
-
-**边界**　Dice 0.806 → 0.812，衡量边界的 NSD 从 0.933 降到 0.902。扩大扫描视野还会影响归一化。
-
-[预印本 · 2026-12-19](https://arxiv.org/abs/2612.32524v1)　·　[表 2、附录 E10](https://arxiv.org/html/2612.32524v1#S3.T2)　·　[项目入口](https://github.com/uw-rad-mitrp/seglite-ct)　·　[CT 成像与分割 · 113 篇](../topics.md#t-ct)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.32524v1) · [Repo](https://github.com/uw-rad-mitrp/seglite-ct) · [Table 2, Appendix E10](https://arxiv.org/html/2612.32524v1#S3.T2) · [CT imaging and segmentation](../topics.md#t-ct) · [↑ Index](#overview)
 
 <a id="p-22206"></a>
 
-### 02　GenGR
+## GenGR
 
-**由稀疏心脏磁共振切片构建连续表示**　·　17 s → **270 ms**　·　整项任务
+[From Fitting to Sampling: Fast and Controllable Generative Gaussian Representations for Sparse Cardiac MRI](https://arxiv.org/abs/2612.22206v1) · 2026-12-14
 
-**对照**　逐人高斯拟合。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Build a continuous cardiac MRI from sparse slices |
+| Time | 17 s → [**270 ms**](https://arxiv.org/html/2612.22206v1#S4.T1) |
+| Baseline | Per-subject Gaussian fitting |
+| Setup | 100 test subjects, alternating short-axis slices as input, inference device unspecified |
+| Method | Learning a conditional distribution over Gaussian parameters lets the model sample a representation for a new scan directly. |
+| Trade-offs | Held-out short-axis PSNR rose from 15.67 to 21.88 dB. CaLID achieved lower LPIPS, so the distortion and perceptual metrics favor different methods. |
 
-**条件**　100 名测试对象，每隔一张短轴切片作为输入，推理卡未单列。
-
-**做法**　训练时学习高斯参数的条件分布，遇到新扫描直接采样，免去针对单个对象的优化。
-
-**边界**　留出短轴 PSNR 15.67 → 21.88 dB。另一基线 CaLID 的 LPIPS 更低，视觉保真与失真指标没有同时最优。
-
-[预印本 · 2026-12-14](https://arxiv.org/abs/2612.22206v1)　·　[表 1](https://arxiv.org/html/2612.22206v1#S4.T1)　·　[磁共振成像 · 221 篇](../topics.md#t-mri)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.22206v1) · [Table 1](https://arxiv.org/html/2612.22206v1#S4.T1) · [Magnetic resonance imaging](../topics.md#t-mri) · [↑ Index](#overview)
 
 <a id="p-12525"></a>
 
-### 03　S-GRS
+## S-GRS
 
-**将扇束 CT 的 90 个视角转换成平行束 180 视角**　·　637 s → **69 ms**　·　局部阶段
+[Cross-Geometry Supervised Projection Learning for CT in Generalized Radon Space](https://arxiv.org/abs/2612.12525v1) · 2026-12-08
 
-**对照**　CoIL + GRS 逐对象拟合。
+| Metric | Benchmark |
+|:---|:---|
+| Stage | Rebin 90 fan-beam CT views to 180 parallel views |
+| Time | 637 s → [**69 ms**](https://arxiv.org/html/2612.12525v1#S4.T11) |
+| Baseline | CoIL + GRS fitted per subject |
+| Setup | RTX 4090, single slice, Fan90 to Parallel180, projection estimation only |
+| Method | A model trained offline transforms new projection geometries into target sinograms in one pass. |
+| Trade-offs | Downstream reconstruction PSNR rose from 34.81 to 36.98 dB. Acquisition and final reconstruction fall outside the projection time. |
+| Comparison | Offline training versus per-case fitting. |
 
-**条件**　RTX 4090，单张切片，Fan90 → Parallel180，仅投影估计。
-
-**做法**　离线学习几何间的投影变换，新对象一次前向就能得到目标正弦图。
-
-**边界**　后续重建 PSNR 34.81 → 36.98 dB。计时只到投影变换结束，未涵盖扫描和最终重建。
-
-**比较时注意**　离线训练与逐例拟合的区别。
-
-[预印本 · 2026-12-08](https://arxiv.org/abs/2612.12525v1)　·　[表 XI、表 I](https://arxiv.org/html/2612.12525v1#S4.T11)　·　[CT 成像与分割 · 113 篇](../topics.md#t-ct)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.12525v1) · [Tables XI and I](https://arxiv.org/html/2612.12525v1#S4.T11) · [CT imaging and segmentation](../topics.md#t-ct) · [↑ Index](#overview)
 
 <a id="p-43352"></a>
 
-### 04　DRF
+## DRF
 
-**把卫星全色和多光谱观测融合为高清多波段图像**　·　25.49 s → **71 ms**　·　整项任务
+[DRF: Deterministic Residual Flow for Few-Step Pansharpening](https://arxiv.org/abs/2612.43352v1) · 2026-12-27
 
-**对照**　DDIF 的 500 步采样。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Fuse panchromatic and multispectral satellite images |
+| Time | 25.49 s → [**71 ms**](https://arxiv.org/html/2612.43352v1#as1_A2.T1) |
+| Baseline | DDIF with 500 sampling steps |
+| Setup | WV3, 256 × 256, one GPU, batch 1 |
+| Method | A deterministic residual flow predicts missing detail in one network call, replacing iterative diffusion. |
+| Trade-offs | Two-step ResShift with the same backbone took 270 ms with spectral angle 2.7596 versus 2.7183 for DRF. Two-step DDIF took 142 ms. |
 
-**条件**　WV3，256 × 256，单 GPU，批量 1。
-
-**做法**　用确定性残差流直接预测缺失细节，把迭代扩散替换为一次网络调用。
-
-**边界**　相同骨干的两步 ResShift 用 270 ms，光谱角 2.7596，DRF 为 2.7183。DDIF 改成两步也能到 142 ms。
-
-[预印本 · 2026-12-27](https://arxiv.org/abs/2612.43352v1)　·　[附录效率表 1](https://arxiv.org/html/2612.43352v1#as1_A2.T1)　·　[项目入口](https://github.com/KonmaKanSinPack/DRF-Pansharpening)　·　[遥感影像与融合 · 139 篇](../topics.md#t-remote)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.43352v1) · [Repo](https://github.com/KonmaKanSinPack/DRF-Pansharpening) · [Appendix efficiency Table 1](https://arxiv.org/html/2612.43352v1#as1_A2.T1) · [Remote sensing and image fusion](../topics.md#t-remote) · [↑ Index](#overview)
 
 <a id="p-38406"></a>
 
-### 05　Lensless Live
+## Lensless Live
 
-**按下快门后让无镜头相机返回重建图像**　·　**738.52 ms**　·　整项任务
+[Lensless Live: Real-Time Imaging with an Off-the-Shelf Camera](https://arxiv.org/abs/2612.38406v1) · 2026-12-23
 
-**对照**　旧迭代重建未列同设备对照。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Return a reconstructed lensless photograph |
+| Time | [**738.52 ms**](https://arxiv.org/html/2612.38406v1#S4.T1) |
+| Baseline | Prior iterative solvers without a matched device time |
+| Setup | RTX 5080, center 512 × 512 crop, 159 frames, mean shutter request to server response |
+| Method | After mask calibration, Wiener deconvolution feeds a diffusion restoration model distilled to one forward pass. |
+| Trade-offs | Reconstruction took about 73 ms. Capture and JPEG transfer used 344 ms. Browser rendering follows the measured response. |
+| Comparison | The endpoint is the server. |
 
-**条件**　RTX 5080，取中心 512 × 512，159 帧，快门请求到服务器完成响应均值。
-
-**做法**　标定编码掩膜后先用维纳滤波反卷积，再用已蒸馏成一次前向的扩散模型修复图像。
-
-**边界**　两步重建只占约 73 ms，拍摄与传输 JPEG 占 344 ms。响应终点在服务器，浏览器绘制另计。
-
-**比较时注意**　终点为服务端。
-
-[预印本 · 2026-12-23](https://arxiv.org/abs/2612.38406v1)　·　[表 1、§4.1](https://arxiv.org/html/2612.38406v1#S4.T1)　·　[计算成像与逆问题 · 113 篇](../topics.md#t-inverse)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.38406v1) · [Table 1, §4.1](https://arxiv.org/html/2612.38406v1#S4.T1) · [Computational imaging and inverse problems](../topics.md#t-inverse) · [↑ Index](#overview)
 
 <a id="p-08723"></a>
 
-### 06　ADAPT
+## ADAPT
 
-**沿低剂量 CT 序列逐张去噪**　·　9.86 s → **472 ms**　·　单步决策
+[ADAPT: Adaptive Discrepancy Alignment for Pretraining-Free Test-Time Low-Dose CT Restoration](https://arxiv.org/abs/2612.08723v1) · 2026-12-05
 
-**对照**　ZS-N2N。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Denoise successive low-dose CT slices |
+| Time | 9.86 s → [**472 ms**](https://arxiv.org/html/2612.08723v1#A1.T3) |
+| Baseline | ZS-N2N |
+| Setup | RTX 5090, AAPM-Mayo, a subsequent slice in a sequence, 32 updates |
+| Method | Denoising and registration weights carry over from the previous slice. Aligned residuals determine whether to borrow neighboring information. |
+| Trade-offs | PSNR reached 36.63 dB. Including the initial central slice fit brings the average to 648 ms per slice. Higher-quality adaptive stopping took 11.07 s. |
 
-**条件**　RTX 5090，AAPM-Mayo，连续切片中的后续目标，32 次更新。
-
-**做法**　迁移上一张的去噪与配准权重，依据对齐后的残差决定是否借用邻片信息。
-
-**边界**　PSNR 36.63 dB。摊入中央切片的初始拟合后，每张平均 648 ms。更高质量的自适应停止需 11.07 s。
-
-[预印本 · 2026-12-05](https://arxiv.org/abs/2612.08723v1)　·　[补表 S2、正文表 3](https://arxiv.org/html/2612.08723v1#A1.T3)　·　[项目入口](https://github.com/cv-cho/ADAPT)　·　[CT 成像与分割 · 113 篇](../topics.md#t-ct)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.08723v1) · [Repo](https://github.com/cv-cho/ADAPT) · [Supplementary Table S2, Table 3](https://arxiv.org/html/2612.08723v1#A1.T3) · [CT imaging and segmentation](../topics.md#t-ct) · [↑ Index](#overview)
 
 <a id="p-26326"></a>
 
-### 07　KPSplat
+## KPSplat
 
-**从 13 条径向采样线重建一帧达到 32 dB 的 MRI**　·　720 ms → **370 ms**　·　整项任务
+[Projection-domain splatting for accelerating few-spoke radial MRI reconstruction](https://arxiv.org/abs/2612.26326v1) · 2026-12-16
 
-**对照**　Toeplitz。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Reconstruct a 32 dB MRI frame from 13 radial spokes |
+| Time | 720 ms → [**370 ms**](https://arxiv.org/html/2612.26326v1#S4.SS2.SSS1.p1.1) |
+| Baseline | Toeplitz |
+| Setup | RTX A6000, single frame, matched PSNR threshold |
+| Method | Projection-domain accumulation of sparse radial samples avoids convolution on a full oversampled grid at every iteration. |
+| Trade-offs | Several radial operators reached 34 dB after 512 iterations. The advantage disappears with more spokes, and GROG reached 30 dB sooner. |
 
-**条件**　RTX A6000，单帧，对齐 PSNR 门槛。
-
-**做法**　在投影域累加少量径向采样，避免每轮在整张过采样网格上做卷积。
-
-**边界**　512 轮后几种径向算子都达到 34 dB。采样线变多时优势消失，若只要 30 dB，GROG 更早到达。
-
-[预印本 · 2026-12-16](https://arxiv.org/abs/2612.26326v1)　·　[图 3、§4.2](https://arxiv.org/html/2612.26326v1#S4.SS2.SSS1.p1.1)　·　[磁共振成像 · 221 篇](../topics.md#t-mri)　·　[回到目录](#overview)
-
----
-
-[全部领域](../../README.md#fields)　·　下一篇　[科学模拟与时间序列 →](science.md)
+[Paper](https://arxiv.org/abs/2612.26326v1) · [Figure 3, §4.2](https://arxiv.org/html/2612.26326v1#S4.SS2.SSS1.p1.1) · [Magnetic resonance imaging](../topics.md#t-mri) · [↑ Index](#overview)

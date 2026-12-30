@@ -1,366 +1,320 @@
-[一秒量级](../../README.md)　/　领域 01　/　3D & Geometry
+[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / 3D Reconstruction
 
 <a id="overview"></a>
 
-# 三维重建与空间理解
+# 3D Reconstruction
 
-一组照片进去，先问拿到的是相机、点云、几何表示，还是已经能换视角的场景。
+Camera pose, Gaussian splatting, mapping and 3D geometry.
 
-**18 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=space)
+**18 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=space) · [Timing definitions](../method.md#clock)
 
-| 工作 | 交付结果 | 口径 | 之前 → 现在 |
-|---|---|---|---:|
-| [FlashSfM](#p-45186) | 从照片训练可渲染的 3D 场景 | 任务 | 349 s → **950 ms** |
-| [InstantGS](#p-29510) | 已知相机位姿后拟合完整高斯场景 | 任务 | 820 s → **600 ms** |
-| [SpanSfM](#p-spansfm) | 重叠照片恢复相机位姿和彩色点云 | 任务 | **1.847 s** |
-| [4K4World](#p-01299) | 用少量前向照片构建可合成 4K 新视角的场景 | 任务 | 226.57 s → **2.16 s** |
-| [DMap](#p-35478) | 从无序室内外照片估计整组相机位姿 | 任务 | 189 s → **3.9 s** |
-| [FLiTo](#p-29504) | 由单张图片生成一个物体的三维潜表示 | 阶段 | 4.9998 s → **67.5 ms** |
-| [SurfInst-GS](#p-45777) | 从三维高斯地图移除选中物体并填洞 | 任务 | **2–3 s** |
-| [TokenBrush](#p-13194) | 给已用高斯表示的三维人物换风格 | 任务 | 1793 s → **710 ms** |
-| [SampleSplat](#p-34595) | 用单张图片重建可以换视角的高斯场景 | 任务 | 3.20308 s → **90.97 ms** |
-| [CADRoom3D](#p-06233) | 由一张室内照片恢复八件家具的 CAD 布局 | 阶段 | 2.5 s → **63 ms** |
-| [SplatWorlds](#p-40948) | 给同一段机器人交互换一个三维环境 | 摊销 | 6645.6 s → **均摊 3.2 s** |
-| [PhysMap](#p-01495) | 为在线地图里的物体估计密度和弹性等参数 | 阶段 | 26 s → **1.5 s** |
-| [CamTrace](#p-22282) | 把单图生成的三维物体放回原相机坐标系 | 阶段 | 6.4 s → **600 ms** |
-| [ZIPP](#p-33552) | 为已有三维重建建立精细跨视图对应点 | 阶段 | 3.46 s → **11.3 ms** |
-| [SDFer](#p-07916) | 单图直接恢复可查询的三维有符号距离场 | 任务 | 3.42 s → **116 ms** |
-| [LiTE](#p-32394) | 从稀疏激光雷达观测补全三维场景 | 任务 | 2.83 s → **970 ms** |
-| [FM-RAG Fusion](#p-11304) | 更新一帧开放词表三维语义地图 | 单步 | 1.17881 s → **272.44 ms** |
-| [Rigid 3D Alignment](#p-08181) | 预测三维零件装配的刚体变换 | 任务 | **&lt; 1 s** |
-
-只有一个读数时，来源未列可并排的旧耗时。比较前请先核对输入与计时范围。
-
----
+[FlashSfM](#p-45186) · [InstantGS](#p-29510) · [SpanSfM](#p-spansfm) · [4K4World](#p-01299) · [DMap](#p-35478) · [FLiTo](#p-29504) · [SurfInst-GS](#p-45777) · [TokenBrush](#p-13194) · [SampleSplat](#p-34595) · [CADRoom3D](#p-06233) · [SplatWorlds](#p-40948) · [PhysMap](#p-01495) · [CamTrace](#p-22282) · [ZIPP](#p-33552) · [SDFer](#p-07916) · [LiTE](#p-32394) · [FM-RAG Fusion](#p-11304) · [Rigid 3D Alignment](#p-08181)
 
 <a id="p-45186"></a>
 
-### 01　FlashSfM
+## FlashSfM
 
-**从照片训练可渲染的 3D 场景**　·　349 s → **950 ms**　·　整项任务
+[Subsecond Structure from Motion: From Photos to Trained Gaussians in About One Second](https://arxiv.org/abs/2612.45186v1) · 2026-12-28
 
-**对照**　GLOMAP + InstantGS。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Train a 3D Gaussian scene from photos (warm start) |
+| Time | 349 s → [**950 ms**](https://arxiv.org/html/2612.45186v1#S4.T4) |
+| Baseline | GLOMAP + InstantGS |
+| Setup | RTX 4090, 13 scenes, Fastest preset, warm process |
+| Method | Coarse feature votes prune image pairs. Pose estimation and Gaussian training share one process to avoid disk transfers. |
+| Trade-offs | PSNR moved from 26.86 to 26.87 dB and LPIPS from 0.224 to 0.233. First reads of new scenes take longer. |
+| Comparison | The baseline matches image pairs exhaustively. |
 
-**条件**　RTX 4090，13 场景，热启动，Fastest 档。
-
-**做法**　粗特征投票筛掉无用图对，把几何求解与高斯训练放进同一进程，省下磁盘往返。
-
-**边界**　PSNR 26.86 → 26.87 dB，LPIPS 0.224 → 0.233。首次读新场景会更慢，基线做了穷举匹配。
-
-**比较时注意**　对照穷举图对，计时为热启动。
-
-[预印本 · 2026-12-28](https://arxiv.org/abs/2612.45186v1)　·　[表 IV、§IV-A](https://arxiv.org/html/2612.45186v1#S4.T4)　·　[项目入口](https://github.com/harryzhangzhx/FlashSfM)　·　[多视图几何与位姿 · 127 篇](../topics.md#t-sfm)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.45186v1) · [Repo](https://github.com/harryzhangzhx/FlashSfM) · [Table IV, §IV-A](https://arxiv.org/html/2612.45186v1#S4.T4) · [Multiview geometry and pose](../topics.md#t-sfm) · [↑ Index](#overview)
 
 <a id="p-29510"></a>
 
-### 02　InstantGS
+## InstantGS
 
-**已知相机位姿后拟合完整高斯场景**　·　820 s → **600 ms**　·　整项任务
+[InstantGS: Redesigning 3D Gaussian Splatting for Subsecond Training](https://arxiv.org/abs/2612.29510v1) · 2026-12-17
 
-**对照**　原版 3DGS。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Fit 3D Gaussians to posed images |
+| Time | 820 s → [**600 ms**](https://arxiv.org/html/2612.29510v1#S4.T1) |
+| Baseline | Original 3DGS |
+| Setup | RTX 5090, fast preset, mean over nine Mip-NeRF 360 scenes |
+| Method | Training statistics guide Gaussian insertion and removal. Rasterization batches several views per optimization step. |
+| Trade-offs | PSNR fell from 27.55 to 27.32 dB. LiteGS took 29.5 s. The 2.41 s quality preset reached 28.17 dB. Both times exclude SfM and 4 ms of structure tensor precomputation. |
 
-**条件**　RTX 5090，Mip-NeRF 360 九场景均值，快速档。
-
-**做法**　用训练统计量决定增删哪些高斯，多视角合批光栅化，缩短优化循环。
-
-**边界**　PSNR 27.55 → 27.32 dB。LiteGS 同表为 29.5 s。未含 SfM 和 4 ms 结构张量预计算，高质量档需 2.41 s。
-
-[预印本 · 2026-12-17](https://arxiv.org/abs/2612.29510v1)　·　[表 1、§4.1](https://arxiv.org/html/2612.29510v1#S4.T1)　·　[项目入口](https://github.com/jonggul2/InstantGS)　·　[高斯表示与渲染 · 250 篇](../topics.md#t-gs)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.29510v1) · [Repo](https://github.com/jonggul2/InstantGS) · [Table 1, §4.1](https://arxiv.org/html/2612.29510v1#S4.T1) · [Gaussian splatting and rendering](../topics.md#t-gs) · [↑ Index](#overview)
 
 <a id="p-spansfm"></a>
 
-### 03　SpanSfM
+## SpanSfM
 
-**重叠照片恢复相机位姿和彩色点云**　·　**1.847 s**　·　整项任务
+[Leng-mx/SpanSfM](https://github.com/Leng-mx/SpanSfM) · 2026-12-28
 
-**对照**　55 场景未列统一基线。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Recover poses and a point cloud from calibrated photos |
+| Time | [**1.847 s**](https://github.com/Leng-mx/SpanSfM/blob/8ededd9a184532a3354485581c2ccac3c1fc51c8/benchmarks/results/README.md#latency) |
+| Baseline | No common baseline for all 55 scenes |
+| Setup | Shared A100, known intrinsics, mean of three-run medians across 55 scenes. Includes decoding and synchronization. Excludes startup and saving. |
+| Method | One GPU plane sweep supplies cues for pose refinement and dense depth for fusion. |
+| Trade-offs | All images registered in 36 of 55 scenes. Median time was 1.571 s overall and 962 ms on ETH3D. On a separate Mip-NeRF 360 training split, GLOMAP took 624.81 s and SpanSfM took 1.95 s with 11 fewer registrations. |
+| Comparison | The headline time averages scene medians. |
 
-**条件**　共享 A100，已知内参，55 场景，预热后三次取中位再平均，含解码与同步，未含启动和保存。
-
-**做法**　一次 GPU 平面扫描既给位姿精修提供线索，也保留稠密深度用于后续融合。
-
-**边界**　36/55 场景完整注册。全套中位数 1571 ms，ETH3D 为 962 ms。另测 Mip-NeRF 360 训练划分，GLOMAP 624.81 s → SpanSfM 1.95 s，少注册 11 张。
-
-**比较时注意**　跨场景统计。
-
-[代码库 · 2026-12-28](https://github.com/Leng-mx/SpanSfM)　·　[逐场景统计与计时](https://github.com/Leng-mx/SpanSfM/blob/8ededd9a184532a3354485581c2ccac3c1fc51c8/benchmarks/results/README.md#latency)　·　[本地复算](../lab.md#span)　·　[多视图几何与位姿 · 127 篇](../topics.md#t-sfm)　·　[回到目录](#overview)
-
----
+[Repo](https://github.com/Leng-mx/SpanSfM) · [Per-scene results](https://github.com/Leng-mx/SpanSfM/blob/8ededd9a184532a3354485581c2ccac3c1fc51c8/benchmarks/results/README.md#latency) · [Multiview geometry and pose](../topics.md#t-sfm) · [Reproduction](../lab.md#span) · [↑ Index](#overview)
 
 <a id="p-01299"></a>
 
-### 04　4K4World
+## 4K4World
 
-**用少量前向照片构建可合成 4K 新视角的场景**　·　226.57 s → **2.16 s**　·　整项任务
+[4K4World: Photorealistic Feed-Forward 3D Gaussian Splatting at 4K Resolution](https://arxiv.org/abs/2612.01299v1) · 2026-12-01
 
-**对照**　BoundedGS 逐场优化。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Build a 4K novel-view scene from sparse photos |
+| Time | 226.57 s → [**2.16 s**](https://arxiv.org/html/2612.01299v1#S4.T2) |
+| Baseline | BoundedGS per-scene optimization |
+| Setup | DL3DV, 4K, about 20 GB VRAM, including preprocessing, prediction and refinement |
+| Method | A frustum voxel grid stores more detail near the camera. Successive layers add high-resolution features to the same grid. |
+| Trade-offs | Novel-view PSNR rose from 22.277 to 23.286 dB. This setting targets forward-facing scenes. Lower-resolution feed-forward systems can run faster. |
 
-**条件**　DL3DV，4K 档，含预处理、预测与精修，约 20 GB 显存。
-
-**做法**　先把多视角特征放进近密远疏的视锥体素网格，再在固定网格上逐级补入高分辨率细节。
-
-**边界**　新视角 PSNR 22.277 → 23.286 dB。面向前向拍摄场景，多种低分辨率或较低精度的前馈方法更快。
-
-[预印本 · 2026-12-01](https://arxiv.org/abs/2612.01299v1)　·　[表 2、表 1](https://arxiv.org/html/2612.01299v1#S4.T2)　·　[项目入口](https://weiyixue999.github.io/4K4World.github.io/)　·　[高斯表示与渲染 · 250 篇](../topics.md#t-gs)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.01299v1) · [Project](https://weiyixue999.github.io/4K4World.github.io/) · [Tables 2 and 1](https://arxiv.org/html/2612.01299v1#S4.T2) · [Gaussian splatting and rendering](../topics.md#t-gs) · [↑ Index](#overview)
 
 <a id="p-35478"></a>
 
-### 05　DMap
+## DMap
 
-**从无序室内外照片估计整组相机位姿**　·　189 s → **3.9 s**　·　整项任务
+[DMap: Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction](https://arxiv.org/abs/2612.35478v1) · 2026-12-21
 
-**对照**　COLMAP + LoMa-G。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Estimate poses for unordered photo collections |
+| Time | 189 s → [**3.9 s**](https://arxiv.org/html/2612.35478v1#S3.T1) |
+| Baseline | COLMAP + LoMa-G |
+| Setup | One RTX 5090, standard mode, mean over 25 ETH3D scenes |
+| Method | Dense local matching and geometric optimization correct pixel errors in the initial poses from a 3D model. |
+| Trade-offs | Relative pose AUC at 1° rose from 78.36 to 86.97. VGGT-Ω alone took 1.5 s at 22.97 AUC. The high-resolution preset took 8.8 s. |
 
-**条件**　单张 RTX 5090，ETH3D 25 场景，逐场均值，标准模式。
-
-**做法**　从三维模型给出的初值出发，联合使用稠密局部匹配和几何优化，修正像素级偏差。
-
-**边界**　1° 相对位姿 AUC 78.36 → 86.97。若只要初值，VGGT-Ω 为 1.5 s，但 AUC 只有 22.97。高分辨率档 8.8 s。
-
-[预印本 · 2026-12-21](https://arxiv.org/abs/2612.35478v1)　·　[表 1、§4.1](https://arxiv.org/html/2612.35478v1#S3.T1)　·　[项目入口](https://github.com/cvg/dmap)　·　[多视图几何与位姿 · 127 篇](../topics.md#t-sfm)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.35478v1) · [Repo](https://github.com/cvg/dmap) · [Table 1, §4.1](https://arxiv.org/html/2612.35478v1#S3.T1) · [Multiview geometry and pose](../topics.md#t-sfm) · [↑ Index](#overview)
 
 <a id="p-29504"></a>
 
-### 06　FLiTo
+## FLiTo
 
-**由单张图片生成一个物体的三维潜表示**　·　4.9998 s → **67.5 ms**　·　局部阶段
+[FLiTo: Fast High-Fidelity 3D Generation via Image Supervision](https://arxiv.org/abs/2612.29504v1) · 2026-12-17
 
-**对照**　LiTo 25 步 Heun。
+| Metric | Benchmark |
+|:---|:---|
+| Stage | Predict a 3D object latent from one image |
+| Time | 4.9998 s → [**67.5 ms**](https://arxiv.org/html/2612.29504v1#A5.T4) |
+| Baseline | LiTo, 25 Heun steps |
+| Setup | B200, 50 Objaverse objects, one-step model, latent output only |
+| Method | Image reconstruction and distribution matching against a 3D teacher preserve input detail in a single sampling step. |
+| Trade-offs | Decoding to 3DGS adds 80.3 ms. The latent step alone takes about 2.35 s on an M5 Max. |
 
-**条件**　B200，Objaverse 50 个物体，单步模型，统计到潜表示。
-
-**做法**　把条件图重建和三维教师的分布匹配结合起来，让单次采样也能保留输入细节。
-
-**边界**　解成 3DGS 另需 80.3 ms，超过潜表示生成本身。换到 M5 Max，潜表示这一步约 2.35 s。
-
-[预印本 · 2026-12-17](https://arxiv.org/abs/2612.29504v1)　·　[表 4、附录 D](https://arxiv.org/html/2612.29504v1#A5.T4)　·　[项目入口](https://github.com/apple-aiml-research/ml-flito)　·　[三维内容生成 · 64 篇](../topics.md#t-3dgen)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.29504v1) · [Repo](https://github.com/apple-aiml-research/ml-flito) · [Table 4, Appendix D](https://arxiv.org/html/2612.29504v1#A5.T4) · [3D content generation](../topics.md#t-3dgen) · [↑ Index](#overview)
 
 <a id="p-45777"></a>
 
-### 07　SurfInst-GS
+## SurfInst-GS
 
-**从三维高斯地图移除选中物体并填洞**　·　**2–3 s**　·　整项任务
+[SurfInst-GS: Surface-Aligned Contrastive Instance Gaussian Splatting SLAM with Lightweight Semantic Purification and Multi-Plane Editing](https://arxiv.org/abs/2612.45777v1) · 2026-12-29
 
-**对照**　既有方法需额外后处理，未列同档时间。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Remove an object and fill holes in a Gaussian map |
+| Time | [**2–3 s**](https://arxiv.org/html/2612.45777v1#S3.SS4.p1.1) |
+| Baseline | Prior methods with additional postprocessing, no matched timing |
+| Setup | Map and instances available, timed after selection |
+| Method | The method splits holes along supporting surfaces, trims seams where multiple planes meet and writes the fill back to Gaussians. |
+| Trade-offs | The reported 96.57% opacity coverage measures hole filling. It does not establish fidelity to the hidden texture. Mapping and instance grouping are separate. |
 
-**条件**　实例和地图已准备好，从选中后开始，约 2–3 s，取区间高端。
-
-**做法**　按支撑表面分解空洞，在墙角等多平面相交处裁剪拼缝，再将补全结果写回高斯。
-
-**边界**　报告的洞内透明度覆盖率为 96.57%，不能说明遮挡后的真实纹理恢复了多少。前面的建图与分组另计。
-
-[预印本 · 2026-12-29](https://arxiv.org/abs/2612.45777v1)　·　[图 5、算法 3](https://arxiv.org/html/2612.45777v1#S3.SS4.p1.1)　·　[项目入口](https://github.com/zhenzhongcao/SurfInst-GS)　·　[高斯表示与渲染 · 250 篇](../topics.md#t-gs)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.45777v1) · [Repo](https://github.com/zhenzhongcao/SurfInst-GS) · [Figure 5, Algorithm 3](https://arxiv.org/html/2612.45777v1#S3.SS4.p1.1) · [Gaussian splatting and rendering](../topics.md#t-gs) · [↑ Index](#overview)
 
 <a id="p-13194"></a>
 
-### 08　TokenBrush
+## TokenBrush
 
-**给已用高斯表示的三维人物换风格**　·　1793 s → **710 ms**　·　整项任务
+[TokenBrush: Feed-Forward Gaussian Avatar Stylization via Token Modulation](https://arxiv.org/abs/2612.13194v1) · 2026-12-08
 
-**对照**　SGSST。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Restyle a 3D Gaussian human avatar |
+| Time | 1793 s → [**710 ms**](https://arxiv.org/html/2612.13194v1#S4.T1) |
+| Baseline | SGSST |
+| Setup | RTX 6000 Ada, one subject and one style, voxel-aligned Gaussian input |
+| Method | Style conditioning on feature tokens produces a stylized avatar without optimizing each new style. |
+| Trade-offs | Anime ArtFID improved from 19.43 to 11.67 while multiview inconsistency rose from 0.074 to 0.081. Converting other 3DGS formats can add about 21 s. |
 
-**条件**　RTX 6000 Ada，单人单风格，输入已是体素对齐高斯。
-
-**做法**　把风格条件作用于人体高斯的特征 token，直接生成风格化表示，免去每次换风格都优化一遍。
-
-**边界**　动漫风 ArtFID 19.43 → 11.67，但跨视角一致性误差 0.074 → 0.081。其他 3DGS 格式还要先转换约 21 s。
-
-[预印本 · 2026-12-08](https://arxiv.org/abs/2612.13194v1)　·　[表 1、输入转换](https://arxiv.org/html/2612.13194v1#S4.T1)　·　[项目入口](https://visionary-laboratory.github.io/TokenBrush)　·　[数字人与头像 · 47 篇](../topics.md#t-avatar)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.13194v1) · [Project](https://visionary-laboratory.github.io/TokenBrush) · [Table 1, input conversion](https://arxiv.org/html/2612.13194v1#S4.T1) · [Digital humans and avatars](../topics.md#t-avatar) · [↑ Index](#overview)
 
 <a id="p-34595"></a>
 
-### 09　SampleSplat
+## SampleSplat
 
-**用单张图片重建可以换视角的高斯场景**　·　3.20308 s → **90.97 ms**　·　整项任务
+[SampleSplat: Efficient Feed-Forward 3D Gaussian Splatting via Scene-Aware Spatial Sampling](https://arxiv.org/abs/2612.34595v1) · 2026-12-21
 
-**对照**　SHARP。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Reconstruct a Gaussian scene from a single image |
+| Time | 3.20308 s → [**90.97 ms**](https://arxiv.org/html/2612.34595v1#S4.T5) |
+| Baseline | SHARP |
+| Setup | DL3DV, native 540 × 960 resolution. The table does not specify inference hardware. |
+| Method | Image features and geometry determine which 3D anchors receive Gaussians, decoupling the point budget from the pixel count. |
+| Trade-offs | PSNR rose from 17.43 to 22.01 dB with 64,800 Gaussians. UniSHARP took 238.89 ms and still achieved better DISTS. |
 
-**条件**　DL3DV，540 × 960 原分辨率，表中未单列推理硬件。
-
-**做法**　根据图像特征和几何决定哪些三维锚点值得分配高斯，把点数预算和像素数分开。
-
-**边界**　PSNR 17.43 → 22.01 dB。只用 64800 个高斯，较强的 UniSHARP 用时 238.89 ms，在 DISTS 上仍占优。
-
-[预印本 · 2026-12-21](https://arxiv.org/abs/2612.34595v1)　·　[表 5](https://arxiv.org/html/2612.34595v1#S4.T5)　·　[高斯表示与渲染 · 250 篇](../topics.md#t-gs)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.34595v1) · [Table 5](https://arxiv.org/html/2612.34595v1#S4.T5) · [Gaussian splatting and rendering](../topics.md#t-gs) · [↑ Index](#overview)
 
 <a id="p-06233"></a>
 
-### 10　CADRoom3D
+## CADRoom3D
 
-**由一张室内照片恢复八件家具的 CAD 布局**　·　2.5 s → **63 ms**　·　局部阶段
+[CADRoom3D: One Image, Shared Geometry, Structured Rooms](https://arxiv.org/abs/2612.06233v1) · 2026-12-03
 
-**对照**　SUFLECA。
+| Metric | Benchmark |
+|:---|:---|
+| Stage | Recover an eight-object CAD layout from a room photo |
+| Time | 2.5 s → [**63 ms**](https://arxiv.org/html/2612.06233v1#S4.T4) |
+| Baseline | SUFLECA |
+| Setup | RTX 3090 Ti, one hypothesis per object, after segmentation and preprocessing |
+| Method | Shared image features feed separate heads for planes, object poses and shape retrieval. |
+| Trade-offs | Including YOLOE segmentation brings the total to 86 ms. SPARC takes 267 ms for eight objects and wins in single-object scenes. |
 
-**条件**　RTX 3090 Ti，每件物体一个假设，已完成分割和输入预处理。
-
-**做法**　整张图只提取一次几何特征，再分头回归平面、物体姿态和形状检索向量。
-
-**边界**　加上 YOLOE 分割为 86 ms。较快的 SPARC 同表用时 267 ms，画面仅有一件物体时 SPARC 更快。
-
-[预印本 · 2026-12-03](https://arxiv.org/abs/2612.06233v1)　·　[表 4、§4.3](https://arxiv.org/html/2612.06233v1#S4.T4)　·　[三维重建与场景理解 · 315 篇](../topics.md#t-3d)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.06233v1) · [Table 4, §4.3](https://arxiv.org/html/2612.06233v1#S4.T4) · [3D reconstruction and scene understanding](../topics.md#t-3d) · [↑ Index](#overview)
 
 <a id="p-40948"></a>
 
-### 11　SplatWorlds
+## SplatWorlds
 
-**给同一段机器人交互换一个三维环境**　·　6645.6 s → **均摊 3.2 s**　·　批量均摊
+[SplatWorlds: Scaling Visual Environment Diversity with 3D Gaussian Splatting World Model for Generalizable Robot Manipulation](https://arxiv.org/abs/2612.40948v1) · 2026-12-24
 
-**对照**　Cosmos 3 生成视频。
+| Metric | Benchmark |
+|:---|:---|
+| Amortized | Re-render a robot interaction in a new 3D environment |
+| Time | 6645.6 s → [**3.2 s**](https://arxiv.org/html/2612.40948v1#S4.T1) |
+| Baseline | Cosmos 3 video generation |
+| Setup | One H20, eight offline workers, Difix disabled, elapsed time divided by sample count |
+| Method | Separating the background from object interactions lets a Gaussian scene renderer reuse motions and geometry. |
+| Trade-offs | Repair raises cost to 204.6 s per sample. Including scene creation and real-world collection gives 1,054.8 s per sample in the paper’s example. Single-request latency is unknown. |
+| Comparison | Excludes scene and motion asset creation. |
 
-**条件**　单张 H20，八进程离线重组，关闭 Difix，总耗时按样本数均摊。
-
-**做法**　把背景与物体交互拆开，复用动作和几何，用高斯场景重新渲染。
-
-**边界**　开启修复后每份成本增到 204.6 s。把建场和实机素材采集分摊进去，论文示例为每份 1054.8 s。单次请求延迟未知。
-
-**比较时注意**　不含场景和动作素材制作。
-
-[预印本 · 2026-12-24](https://arxiv.org/abs/2612.40948v1)　·　[表 1、§4.2](https://arxiv.org/html/2612.40948v1#S4.T1)　·　[项目入口](https://vpx-ecnu.github.io/SplatWorlds-web)　·　[高斯表示与渲染 · 250 篇](../topics.md#t-gs)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.40948v1) · [Project](https://vpx-ecnu.github.io/SplatWorlds-web) · [Table 1, §4.2](https://arxiv.org/html/2612.40948v1#S4.T1) · [Gaussian splatting and rendering](../topics.md#t-gs) · [↑ Index](#overview)
 
 <a id="p-01495"></a>
 
-### 12　PhysMap
+## PhysMap
 
-**为在线地图里的物体估计密度和弹性等参数**　·　26 s → **1.5 s**　·　局部阶段
+[PhysMap: Online Gaussian Splatting Mapping of Physical Parameters for Interactive Scenes](https://arxiv.org/abs/2612.01495v1) · 2026-12-01
 
-**对照**　PIXIE。
+| Metric | Benchmark |
+|:---|:---|
+| Stage | Estimate material properties on a live object map |
+| Time | 26 s → [**1.5 s**](https://arxiv.org/html/2612.01495v1#S3.T13) |
+| Baseline | PIXIE |
+| Setup | ScanNet, RTX 4090, per-scene overhead beyond SLAM |
+| Method | Features already used to recognize objects also predict physical properties such as density and elasticity. |
+| Trade-offs | Material classification accuracy was 66.9% on ScanNet. Overhead on Replica was 0.8 s. Building the map is separate. |
 
-**条件**　ScanNet，RTX 4090，逐场统计 SLAM 之外的时间。
-
-**做法**　让原本用于识别物体的特征也预测材料属性，已建地图可以直接增加物理信息。
-
-**边界**　ScanNet 材料分类准确率 66.9%，Replica 上额外开销为 0.8 s。这里没有计入建立地图本身的时间。
-
-[预印本 · 2026-12-01](https://arxiv.org/abs/2612.01495v1)　·　[补充表 S13、正文表 1](https://arxiv.org/html/2612.01495v1#S3.T13)　·　[项目入口](https://github.com/Lab-of-AI-and-Robotics/PhysMap)　·　[建图与定位 · 80 篇](../topics.md#t-slam)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.01495v1) · [Repo](https://github.com/Lab-of-AI-and-Robotics/PhysMap) · [Supplementary Table S13, Table 1](https://arxiv.org/html/2612.01495v1#S3.T13) · [Mapping and localization](../topics.md#t-slam) · [↑ Index](#overview)
 
 <a id="p-22282"></a>
 
-### 13　CamTrace
+## CamTrace
 
-**把单图生成的三维物体放回原相机坐标系**　·　6.4 s → **600 ms**　·　局部阶段
+[CamTrace: Emergent Correspondence in Image-to-3D Generators Reveals the Camera Pose](https://arxiv.org/abs/2612.22282v1) · 2026-12-14
 
-**对照**　FoundationPose。
+| Metric | Benchmark |
+|:---|:---|
+| Stage | Align an image-generated 3D object to its camera |
+| Time | 6.4 s → [**600 ms**](https://arxiv.org/html/2612.22282v1#S3.T1) |
+| Baseline | FoundationPose |
+| Setup | SA-3DAO, median per object, one EPYC 9455 CPU thread versus an H200 NVL |
+| Method | Voxel-to-pixel matches from cross-attention yield a geometric camera estimate without repeated rendering and comparison. |
+| Trade-offs | With SAM 3D, ADD-S@0.1 rose from 0.51 to 0.78. This times localization alone. Hardware differs across the two methods. |
 
-**条件**　SA-3DAO，每物体中位数，EPYC 9455 单线程对 H200 NVL。
-
-**做法**　从三维生成器交叉注意力中读出体素与像素对应，用几何方法恢复相机，省去渲染再比对。
-
-**边界**　搭配 SAM 3D 时 ADD-S@0.1 从 0.51 升至 0.78。只计定位，不含上游三维生成，双方硬件不同。
-
-[预印本 · 2026-12-14](https://arxiv.org/abs/2612.22282v1)　·　[表 1、评测协议](https://arxiv.org/html/2612.22282v1#S3.T1)　·　[项目入口](https://oscarbreiner.github.io/camtrace/)　·　[相机与物体位姿 · 175 篇](../topics.md#t-pose)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.22282v1) · [Project](https://oscarbreiner.github.io/camtrace/) · [Table 1, evaluation protocol](https://arxiv.org/html/2612.22282v1#S3.T1) · [Camera and object pose estimation](../topics.md#t-pose) · [↑ Index](#overview)
 
 <a id="p-33552"></a>
 
-### 14　ZIPP
+## ZIPP
 
-**为已有三维重建建立精细跨视图对应点**　·　3.46 s → **11.3 ms**　·　局部阶段
+[ZIPP: Fast and Pixel-Precise Refinement of 3D Reconstructions](https://arxiv.org/abs/2612.33552v1) · 2026-12-20
 
-**对照**　RoMa v2，每图。
+| Metric | Benchmark |
+|:---|:---|
+| Stage | Refine multiview matches per image |
+| Time | 3.46 s → [**11.3 ms**](https://arxiv.org/html/2612.33552v1#S4.SS2.p2.1) |
+| Baseline | RoMa v2 per image |
+| Setup | RTX PRO 6000, ETH3D, including feature extraction and local alignment |
+| Method | Reprojecting initial 3D points into neighboring views restricts feature search to small regions. |
+| Trade-offs | Pose AUC at 1° moved from 87.09 to 87.10. Decoding, initial reconstruction and subsequent bundle adjustment are outside this timing. |
 
-**条件**　RTX PRO 6000，ETH3D，每图时间，含特征提取与局部对齐。
-
-**做法**　把初始三维点投影回相邻视图，只在小邻域内搜索特征对应，避开全图匹配。
-
-**边界**　1° 位姿 AUC 87.09 → 87.10。单图数字不含图片解码、初次重建和随后的光束法平差。
-
-[预印本 · 2026-12-20](https://arxiv.org/abs/2612.33552v1)　·　[表 1、§4.2](https://arxiv.org/html/2612.33552v1#S4.SS2.p2.1)　·　[项目入口](https://xth430.github.io/zipp/)　·　[多视图几何与位姿 · 127 篇](../topics.md#t-sfm)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.33552v1) · [Project](https://xth430.github.io/zipp/) · [Table 1, §4.2](https://arxiv.org/html/2612.33552v1#S4.SS2.p2.1) · [Multiview geometry and pose](../topics.md#t-sfm) · [↑ Index](#overview)
 
 <a id="p-07916"></a>
 
-### 15　SDFer
+## SDFer
 
-**单图直接恢复可查询的三维有符号距离场**　·　3.42 s → **116 ms**　·　整项任务
+[SDFer: A Feed Forward Signed Distance Function Model](https://arxiv.org/abs/2612.07916v1) · 2026-12-04
 
-**对照**　TripoSR + TSDF 总耗时。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Recover and query a 3D signed distance field |
+| Time | 3.42 s → [**116 ms**](https://arxiv.org/html/2612.07916v1#S4.SS1.p6.1) |
+| Baseline | TripoSR + TSDF total |
+| Setup | RTX PRO 6000 Blackwell, FP32, median for 32,768 distance queries per object |
+| Method | An image encoder builds triplanes that return signed distances directly without extracting a mesh. |
+| Trade-offs | The representation costs 115 ms and batched queries about 1 ms. Disk reads are excluded. GSO F@0.01 rose from 0.257 to 0.550. |
 
-**条件**　RTX PRO 6000 Blackwell，FP32，每物体 32768 次距离查询，时间中位数。
-
-**做法**　把图像编码进三平面，直接读出任意位置的带符号距离，绕开先提取网格再测距。
-
-**边界**　115 ms 建表示，约 1 ms 批量查距离，未含磁盘读取。GSO 上 F@0.01 从 0.257 升至 0.550。
-
-[预印本 · 2026-12-04](https://arxiv.org/abs/2612.07916v1)　·　[§4.1 计时、表 1](https://arxiv.org/html/2612.07916v1#S4.SS1.p6.1)　·　[三维重建与场景理解 · 315 篇](../topics.md#t-3d)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.07916v1) · [§4.1 timing, Table 1](https://arxiv.org/html/2612.07916v1#S4.SS1.p6.1) · [3D reconstruction and scene understanding](../topics.md#t-3d) · [↑ Index](#overview)
 
 <a id="p-32394"></a>
 
-### 16　LiTE
+## LiTE
 
-**从稀疏激光雷达观测补全三维场景**　·　2.83 s → **970 ms**　·　整项任务
+[Many Steps, One Pass: Latent Trajectory Simulation for Efficient LiDAR Scene Completion](https://arxiv.org/abs/2612.32394v1) · 2026-12-19
 
-**对照**　LiFlow 教师模型。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Complete a 3D scene from sparse LiDAR |
+| Time | 2.83 s → [**970 ms**](https://arxiv.org/html/2612.32394v1#A8.p2.1) |
+| Baseline | LiFlow teacher |
+| Setup | One H800, four-step student |
+| Method | The student models several latent updates inside one backbone pass and restores observations using visibility cues. |
+| Trade-offs | The authors report gains over the teacher after refinement. Acquisition and downstream decisions are outside the scene-completion time. |
 
-**条件**　单张 H800，四步学生模型。
-
-**做法**　在一次骨干网络前向内模拟多次潜变量更新，保留教师中间轨迹，再按可见性补入局部观测。
-
-**边界**　作者在精修后的各项指标上报告超过教师。此处衡量场景补全，未包含传感器采集和后续决策。
-
-[预印本 · 2026-12-19](https://arxiv.org/abs/2612.32394v1)　·　[附录 H、§3.2](https://arxiv.org/html/2612.32394v1#A8.p2.1)　·　[项目入口](https://github.com/Chandery/LiTE-LiDAR-Trajectory-Evolution)　·　[激光雷达与场景补全 · 181 篇](../topics.md#t-lidar)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.32394v1) · [Repo](https://github.com/Chandery/LiTE-LiDAR-Trajectory-Evolution) · [Appendix H, §3.2](https://arxiv.org/html/2612.32394v1#A8.p2.1) · [LiDAR and scene completion](../topics.md#t-lidar) · [↑ Index](#overview)
 
 <a id="p-11304"></a>
 
-### 17　FM-RAG Fusion
+## FM-RAG Fusion
 
-**更新一帧开放词表三维语义地图**　·　1.17881 s → **272.44 ms**　·　单步决策
+[FM-RAG Fusion: Globally Consistent Open-Vocabulary Hierarchical Spatial Memory for Online Robots](https://arxiv.org/abs/2612.11304v1) · 2026-12-07
 
-**对照**　FM-Fusion。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Update an open-vocabulary 3D map per frame |
+| Time | 1.17881 s → [**272.44 ms**](https://arxiv.org/html/2612.11304v1#S7.T8) |
+| Baseline | FM-Fusion |
+| Setup | RTX 5080, 1,124 consecutive HM3D RGB-D frames, asynchronous cycle time |
+| Method | A lighter segmenter and one spatial hash lookup handle the foreground update while multiview semantic checks run in the background. |
+| Trade-offs | Updates overlap. Fully grounded answers rose from 30% to 40% over 100 localization questions. Answer generation takes additional time. |
 
-**条件**　RTX 5080，HM3D 连续 1124 帧 RGB-D，异步流水周期。
-
-**做法**　替换重型分割器，单次空间哈希查询拿到几何信息，把多视角语义核验移到后台。
-
-**边界**　每帧周期允许前后台重叠。100 个定位问题中完整有依据的回答由 30% 升至 40%，不等于问答本身在 272 ms 内完成。
-
-[预印本 · 2026-12-07](https://arxiv.org/abs/2612.11304v1)　·　[表 VIII、§VII-A](https://arxiv.org/html/2612.11304v1#S7.T8)　·　[建图与定位 · 80 篇](../topics.md#t-slam)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.11304v1) · [Table VIII, §VII-A](https://arxiv.org/html/2612.11304v1#S7.T8) · [Mapping and localization](../topics.md#t-slam) · [↑ Index](#overview)
 
 <a id="p-08181"></a>
 
-### 18　Rigid 3D Alignment
+## Rigid 3D Alignment
 
-**预测三维零件装配的刚体变换**　·　**&lt; 1 s**　·　整项任务
+[Rigid 3D Object Alignment: Optimization vs. Feed-Forward Prediction](https://arxiv.org/abs/2612.08181v1) · 2026-12-04
 
-**对照**　可微渲染迭代，数分钟。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Predict the rigid transform for part assembly |
+| Time | [**&lt; 1 s**](https://arxiv.org/html/2612.08181v1#S5.p2.1) |
+| Baseline | Iterative differentiable rendering, several minutes |
+| Setup | 2,360 held-out asset pairs with reference views, unspecified inference hardware |
+| Method | A robot vision-language-action model uses separate translation and rotation heads to predict an initial assembly pose in one pass. |
+| Trade-offs | Accuracy fell from 79.36% to 37.55%, with large rotation errors. The result may initialize refinement. The source gives an upper bound only. |
 
-**条件**　2360 对留出资产，带参考视图，前馈硬件未列。
-
-**做法**　从机器人 VLA 分出平移与旋转预测头，单次前向给出初始装配位姿。
-
-**边界**　准确率 79.36% → 37.55%，旋转误差很大。适合拿来初始化精修。原文仅给出低于一秒的上界。
-
-[预印本 · 2026-12-04](https://arxiv.org/abs/2612.08181v1)　·　[§5、表 1、摘要](https://arxiv.org/html/2612.08181v1#S5.p2.1)　·　[项目入口](https://github.com/MacPaw/rigid-3d-alignment)　·　[三维重建与场景理解 · 315 篇](../topics.md#t-3d)　·　[回到目录](#overview)
-
----
-
-[全部领域](../../README.md#fields)　·　下一篇　[图像生成与编辑 →](image.md)
+[Paper](https://arxiv.org/abs/2612.08181v1) · [Repo](https://github.com/MacPaw/rigid-3d-alignment) · [§5, Table 1, abstract](https://arxiv.org/html/2612.08181v1#S5.p2.1) · [3D reconstruction and scene understanding](../topics.md#t-3d) · [↑ Index](#overview)

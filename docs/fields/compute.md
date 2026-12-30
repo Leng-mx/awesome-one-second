@@ -1,79 +1,64 @@
-[一秒量级](../../README.md)　/　领域 15　/　Optimization
+[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Optimization
 
 <a id="overview"></a>
 
-# 数值优化与组合搜索
+# Optimization
 
-先看结果要求。精确求解、筛出不可行输入和尽量找到最优解，应当用不同的尺度评价。
+Optimal transport, combinatorial search and feasibility.
 
-**3 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=compute)
+**3 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=compute) · [Timing definitions](../method.md#clock)
 
-| 工作 | 交付结果 | 口径 | 之前 → 现在 |
-|---|---|---|---:|
-| [deblais](#p-10976) | 求两组十万点之间的精确最优传输 | 任务 | 770 s → **662 ms** |
-| [FrugalCube](#p-07292) | 为打乱的三阶魔方搜索尽可能短的解 | 任务 | 15.9 s → **890 ms** |
-| [ReCALL](#p-08659) | 快速筛出电网潮流中无法满足约束的负荷方案 | 阶段 | 2.9 s → **19.7 µs** |
-
-只有一个读数时，来源未列可并排的旧耗时。比较前请先核对输入与计时范围。
-
----
+[deblais](#p-10976) · [FrugalCube](#p-07292) · [ReCALL](#p-08659)
 
 <a id="p-10976"></a>
 
-### 01　deblais
+## deblais
 
-**求两组十万点之间的精确最优传输**　·　770 s → **662 ms**　·　整项任务
+[deblais: A Network Simplex for Exact Optimal Transport in Linear Memory](https://arxiv.org/abs/2612.10976v1) · 2026-12-07
 
-**对照**　Bonneel 单纯形阶段。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Solve exact transport between two 100k-point sets |
+| Time | 770 s → [**662 ms**](https://arxiv.org/html/2612.10976v1#S12.T3) |
+| Baseline | Bonneel simplex phase |
+| Setup | EPYC 9655, 16 threads, independent random 2D points, median over three instances |
+| Method | A network simplex solver generates improving edges on demand and avoids storing every pairwise cost. |
+| Trade-offs | The new time covers the whole solve while the baseline covers only the simplex phase. The method assumes squared Euclidean cost. |
 
-**条件**　EPYC 9655，16 线程，两组独立二维随机点，三实例中位数。
-
-**做法**　网络单纯形按需寻找改进运输方案的边，避免显式保存全部点对代价。
-
-**边界**　新法计完整求解，基线只计单纯形阶段。限定平方欧氏代价，不能把同一耗时推到任意代价矩阵。
-
-[预印本 · 2026-12-07](https://arxiv.org/abs/2612.10976v1)　·　[表 3、§12](https://arxiv.org/html/2612.10976v1#S12.T3)　·　[项目入口](https://github.com/keckj/deblais)　·　[最优传输 · 217 篇](../topics.md#t-ot)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.10976v1) · [Repo](https://github.com/keckj/deblais) · [Table 3, §12](https://arxiv.org/html/2612.10976v1#S12.T3) · [Optimal transport](../topics.md#t-ot) · [↑ Index](#overview)
 
 <a id="p-07292"></a>
 
-### 02　FrugalCube
+## FrugalCube
 
-**为打乱的三阶魔方搜索尽可能短的解**　·　15.9 s → **890 ms**　·　整项任务
+[FrugalCube: Compute-Efficient Learned Search from the Rubik's Cube to CNOT Synthesis](https://arxiv.org/abs/2612.07292v1) · 2026-12-04
 
-**对照**　CayleyPy 公开单网络复跑，200 例。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Search for short solutions to a 3×3×3 cube |
+| Time | 15.9 s → [**890 ms**](https://arxiv.org/html/2612.07292v1#A3.T10) |
+| Baseline | CayleyPy single-network rerun on 200 cases |
+| Setup | RTX A6000, 1,000 DeepCubeA puzzles, endgame table, mean solve time |
+| Method | Parallel searches explore the cube and its inverse, switching to exact lookup within eight moves of the goal. |
+| Trade-offs | Optimal solutions reached 84.1% over 1,000 puzzles. On the first 200 with matched hardware the rates were 84.5% versus 77.5%. A 4.5 s budget reached 92.5% across all puzzles. |
+| Comparison | Only 200 baseline cases were rerun. |
 
-**条件**　RTX A6000，DeepCubeA 一千题，带残局表，平均用时。
-
-**做法**　同时搜索魔方及其逆状态，接近目标八步时转入精确查表。
-
-**边界**　千题最优解占 84.1%。同卡复跑的前 200 题上为 84.5% 对 77.5%。把时间放宽到 4.5 s，千题可到 92.5%。
-
-**比较时注意**　基线只复跑 200 例。
-
-[预印本 · 2026-12-04](https://arxiv.org/abs/2612.07292v1)　·　[表 10、表 1、§4.2](https://arxiv.org/html/2612.07292v1#A3.T10)　·　[项目入口](https://github.com/Kiyogen24/FrugalCube)　·　[搜索与规划 · 106 篇](../topics.md#t-search)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.07292v1) · [Repo](https://github.com/Kiyogen24/FrugalCube) · [Tables 10 and 1, §4.2](https://arxiv.org/html/2612.07292v1#A3.T10) · [Search and planning](../topics.md#t-search) · [↑ Index](#overview)
 
 <a id="p-08659"></a>
 
-### 03　ReCALL
+## ReCALL
 
-**快速筛出电网潮流中无法满足约束的负荷方案**　·　2.9 s → **19.7 µs**　·　局部阶段
+[ReCALL: Re-Certified Affine Lagrangian Lower Bounds on ACOPF Across Load Profiles](https://arxiv.org/abs/2612.08659v1) · 2026-12-05
 
-**对照**　每个场景独立运行 Clarabel。
+| Metric | Benchmark |
+|:---|:---|
+| Stage | Screen power-flow scenarios for infeasibility |
+| Time | 2.9 s → [**19.7 µs**](https://arxiv.org/html/2612.08659v1#S5.T7) |
+| Baseline | Independent Clarabel solve per scenario |
+| Setup | One CPU core, pegase1354, 3,000 test scenarios, two enrichment rounds |
+| Method | A small set of offline solves produces half-space certificates. Screening checks whether a new load vector falls inside these regions. |
+| Trade-offs | After 248 offline solves, the screen identified 250 infeasible scenarios online. All remaining cases still need a solver. |
+| Comparison | Screening and full optimization return different outputs. |
 
-**条件**　单 CPU 核，pegase1354，3000 个测试场景，两个补充轮次。
-
-**做法**　先解少量样本，把不可行性条件存成半空间集合，新方案只需检查是否落入集合。
-
-**边界**　离线共求解 248 次，在线识别 250 个不可行场景。筛查未命中的输入仍要交给求解器。
-
-**比较时注意**　筛查与完整求解输出不同。
-
-[预印本 · 2026-12-05](https://arxiv.org/abs/2612.08659v1)　·　[表 VII、§V-F](https://arxiv.org/html/2612.08659v1#S5.T7)　·　[项目入口](https://github.com/srafiei95/OPFCertify.jl)　·　[电网与潮流优化 · 119 篇](../topics.md#t-grid)　·　[回到目录](#overview)
-
----
-
-[全部领域](../../README.md#fields)　·　下一篇　[三维重建与空间理解 →](space.md)
+[Paper](https://arxiv.org/abs/2612.08659v1) · [Repo](https://github.com/srafiei95/OPFCertify.jl) · [Table VII, §V-F](https://arxiv.org/html/2612.08659v1#S5.T7) · [Power grids and optimal power flow](../topics.md#t-grid) · [↑ Index](#overview)

@@ -1,153 +1,131 @@
-[一秒量级](../../README.md)　/　领域 09　/　Language
+[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Language Models and Agents
 
 <a id="overview"></a>
 
-# 语言模型与智能体
+# Language Models and Agents
 
-从整段历史到一个读出结果，时间常花在反复读入信息、整理记忆和生成动作上。
+Context, memory, user interfaces and agent evaluation.
 
-**7 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=language)
+**7 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=language) · [Timing definitions](../method.md#clock)
 
-| 工作 | 交付结果 | 口径 | 之前 → 现在 |
-|---|---|---|---:|
-| [Unwrite](#p-04321) | 删除上下文中的一条记录，回答一个问题 | 任务 | 1.42 s → **370 ms** |
-| [IntentSum](#p-13160) | 从手机操作轨迹总结用户想做什么 | 任务 | 2.534 s → **1.014 s** |
-| [BlinkAgent](#p-26032) | 在手机本地看屏幕并决定下一次操作 | 单步 | **2.05 s** |
-| [GuardMem](#p-12439) | 记忆整理期间优先响应用户提问 | 首响 | 1.4013 s → **637.1 ms** |
-| [FABLoc](#p-17924) | 多智能体每产生一步就检查并定位错误 | 单步 | 5.9683 s → **14.7 ms** |
-| [ESPA](#p-29160) | 在本地助手的后续对话中返回首个 token | 首响 | ≈ 3 s → **50–80 ms** |
-| [ICL vs FT](#p-03778) | 给固定分类任务返回首个 token | 首响 | 1.44 s → **380 ms** |
-
-只有一个读数时，来源未列可并排的旧耗时。比较前请先核对输入与计时范围。
-
----
+[Unwrite](#p-04321) · [IntentSum](#p-13160) · [BlinkAgent](#p-26032) · [GuardMem](#p-12439) · [FABLoc](#p-17924) · [ESPA](#p-29160) · [ICL vs FT](#p-03778)
 
 <a id="p-04321"></a>
 
-### 01　Unwrite
+## Unwrite
 
-**删除上下文中的一条记录，回答一个问题**　·　1.42 s → **370 ms**　·　整项任务
+[Unwrite: Deleting Records from Linear Attention Memory without Replay](https://arxiv.org/abs/2612.04321v1) · 2026-12-02
 
-**对照**　从检查点重放并回答。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Remove a context record and answer a question |
+| Time | 1.42 s → [**370 ms**](https://arxiv.org/pdf/2612.04321v1#page=54) |
+| Baseline | Replay from a checkpoint and answer |
+| Setup | One H200, Gated DeltaNet 1.3B, 16K tokens after the record, 12-token greedy answer |
+| Method | The model tracks a compressed difference from the state it would have without a record. Applying the difference avoids rereading later tokens. |
+| Trade-offs | Deletion alone fell from 1,055.6 to 1.43 ms. Tracking adds read cost. Truncation leaves residuals, so this gives no guarantee of complete forgetting. |
 
-**条件**　单张 H200，Gated DeltaNet 1.3B，记录后有 16K token，贪心回答 12 个 token。
-
-**做法**　读入时维护一个假设该记录不存在的状态差。删除时应用压缩差值，省下重读后文的时间。
-
-**边界**　单算删除为 1055.6 → 1.43 ms。跟踪增加阅读成本，截断后仍有残差，不能据此承诺彻底遗忘。
-
-[预印本 · 2026-12-02](https://arxiv.org/abs/2612.04321v1)　·　[PDF 第 54 页表 28、图 6](https://arxiv.org/pdf/2612.04321v1#page=54)　·　[项目入口](https://github.com/yihao-qiao/Unwrite)　·　[智能体与模型记忆 · 158 篇](../topics.md#t-agentmem)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.04321v1) · [Repo](https://github.com/yihao-qiao/Unwrite) · [Table 28, PDF p. 54, Figure 6](https://arxiv.org/pdf/2612.04321v1#page=54) · [Agent and model memory](../topics.md#t-agentmem) · [↑ Index](#overview)
 
 <a id="p-13160"></a>
 
-### 02　IntentSum
+## IntentSum
 
-**从手机操作轨迹总结用户想做什么**　·　2.534 s → **1.014 s**　·　整项任务
+[IntentSum: User Intent Summarization from GUI Trajectories with Lightweight Text Models](https://arxiv.org/abs/2612.13160v1) · 2026-12-08
 
-**对照**　SummAct 7B + OCR。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Summarize intent from a phone interaction trace |
+| Time | 2.534 s → [**1.014 s**](https://arxiv.org/html/2612.13160v1#S3.T1) |
+| Baseline | SummAct 7B + OCR |
+| Setup | One RTX A6000, AitZ, mean per trace after initialization |
+| Method | Compact text representations of screens and actions feed a fine-tuned 247M-parameter FLAN-T5 model. |
+| Trade-offs | OCR took 679 ms and can affect summary quality. Training costs are separate. |
 
-**条件**　单张 RTX A6000，AitZ，初始化后每条轨迹平均时间。
-
-**做法**　先把界面和操作转换成精简文本，再微调 2.47 亿参数的 FLAN-T5 做意图归纳。
-
-**边界**　OCR 占去 679 ms，主模型已非主要瓶颈。训练时间另计，屏幕文字识别质量会影响摘要。
-
-[预印本 · 2026-12-08](https://arxiv.org/abs/2612.13160v1)　·　[表 1、§3.3](https://arxiv.org/html/2612.13160v1#S3.T1)　·　[项目入口](https://github.com/marlcplhra/IntentSum)　·　[界面智能体与操作理解 · 103 篇](../topics.md#t-gui)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.13160v1) · [Repo](https://github.com/marlcplhra/IntentSum) · [Table 1, §3.3](https://arxiv.org/html/2612.13160v1#S3.T1) · [GUI agents and interaction](../topics.md#t-gui) · [↑ Index](#overview)
 
 <a id="p-26032"></a>
 
-### 03　BlinkAgent
+## BlinkAgent
 
-**在手机本地看屏幕并决定下一次操作**　·　**2.05 s**　·　单步决策
+[BlinkAgent: Rethinking On-Device VLM Inference for Low-Latency Mobile GUI Agents](https://arxiv.org/abs/2612.26032v1) · 2026-12-16
 
-**对照**　最快端侧基线，报告快 2.2 倍。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Choose the next phone action on device |
+| Time | [**2.05 s**](https://arxiv.org/html/2612.26032v1#S5.SS2.p1.1) |
+| Baseline | Fastest on-device baseline, reported 2.2× speedup |
+| Setup | Galaxy S26 Ultra, average across three benchmarks, single-step model inference |
+| Method | A small set of learned tokens compresses screen history. Prefill predicts actions directly, reserving autoregressive generation for speech. |
+| Trade-offs | Task success reached 49.33%, 10.7 percentage points above the most accurate baseline. Ten consecutive tasks took 347.97 s. |
 
-**条件**　Galaxy S26 Ultra，三个基准平均，单步模型推理。
-
-**做法**　把历史页面压成少量学习到的 token，直接从预填充预测操作，需要说话时才逐词生成。
-
-**边界**　任务成功率 49.33%，比最准基线高 10.7 个百分点。连续做十项任务仍用时 347.97 s。
-
-[预印本 · 2026-12-16](https://arxiv.org/abs/2612.26032v1)　·　[§5.2、表 1](https://arxiv.org/html/2612.26032v1#S5.SS2.p1.1)　·　[界面智能体与操作理解 · 103 篇](../topics.md#t-gui)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.26032v1) · [§5.2, Table 1](https://arxiv.org/html/2612.26032v1#S5.SS2.p1.1) · [GUI agents and interaction](../topics.md#t-gui) · [↑ Index](#overview)
 
 <a id="p-12439"></a>
 
-### 04　GuardMem
+## GuardMem
 
-**记忆整理期间优先响应用户提问**　·　1.4013 s → **637.1 ms**　·　首次响应
+[GuardMem: A Risk-Aware Gated Long-Term Memory System for IoT Edge Agents](https://arxiv.org/abs/2612.12439v1) · 2026-12-08
 
-**对照**　同步阻塞式记忆维护。
+| Metric | Benchmark |
+|:---|:---|
+| First output | Start a reply during memory maintenance at p95 |
+| Time | 1.4013 s → [**637.1 ms**](https://arxiv.org/html/2612.12439v1#S4.T6) |
+| Baseline | Synchronous blocking memory maintenance |
+| Setup | Jetson AGX Orin at 30 W, Qwen3.5-2B, 120 foreground requests, p95 time to first token |
+| Method | Token-level preemption lets foreground requests interrupt background maintenance. |
+| Trade-offs | Mean background completion time rose from 2.59 to 9.58 s. The same scheduler on Qwen2.5-1.5B still took 1,812.1 ms at p95. |
 
-**条件**　Jetson AGX Orin 30 W，Qwen3.5-2B，120 次前台请求，TTFT P95。
-
-**做法**　把后台维护按 token 切成可暂停的小块，让前台请求在切换点插入。
-
-**边界**　后台完成均值 2.59 → 9.58 s。相同调度在 Qwen2.5-1.5B 上 P95 仍为 1812.1 ms。
-
-[预印本 · 2026-12-08](https://arxiv.org/abs/2612.12439v1)　·　[表 VI](https://arxiv.org/html/2612.12439v1#S4.T6)　·　[项目入口](https://github.com/sungkites/GuardMem)　·　[智能体与模型记忆 · 158 篇](../topics.md#t-agentmem)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.12439v1) · [Repo](https://github.com/sungkites/GuardMem) · [Table VI](https://arxiv.org/html/2612.12439v1#S4.T6) · [Agent and model memory](../topics.md#t-agentmem) · [↑ Index](#overview)
 
 <a id="p-17924"></a>
 
-### 05　FABLoc
+## FABLoc
 
-**多智能体每产生一步就检查并定位错误**　·　5.9683 s → **14.7 ms**　·　单步决策
+[FABLoc: Forward Alarm Triggering and Backward Error Localization for Online Auditing of Multi-Agent Systems](https://arxiv.org/abs/2612.17924v1) · 2026-12-11
 
-**对照**　Llama 3.2-3B 提示式审计。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Locate errors after each multi-agent action |
+| Time | 5.9683 s → [**14.7 ms**](https://arxiv.org/html/2612.17924v1#A5.T10) |
+| Baseline | Prompt-based Llama 3.2-3B audit |
+| Setup | RTX PRO 6000, AFTraj-2K, per observed step |
+| Method | A frozen encoder compares observed and predicted states. An alarm triggers a backward search for the likely first mistake. |
+| Trade-offs | Exact-F1 reached 74.33%, 7.89 percentage points above AgentForesight-7B. Correction and replay require additional time. |
 
-**条件**　RTX PRO 6000，AFTraj-2K，每个已观察步骤。
-
-**做法**　冻结编码器，前向比较实际状态和预测状态的偏差，触发告警后回溯最可能的错误起点。
-
-**边界**　Exact-F1 为 74.33%，比 AgentForesight-7B 高 7.89 个百分点。一次审计不包含修正错误和重跑任务。
-
-[预印本 · 2026-12-11](https://arxiv.org/abs/2612.17924v1)　·　[表 10、表 1](https://arxiv.org/html/2612.17924v1#A5.T10)　·　[项目入口](https://github.com/taiyu-zhu/FABLoc)　·　[智能体系统 · 2017 篇](../topics.md#t-agents)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.17924v1) · [Repo](https://github.com/taiyu-zhu/FABLoc) · [Tables 10 and 1](https://arxiv.org/html/2612.17924v1#A5.T10) · [Agent systems](../topics.md#t-agents) · [↑ Index](#overview)
 
 <a id="p-29160"></a>
 
-### 06　ESPA
+## ESPA
 
-**在本地助手的后续对话中返回首个 token**　·　≈ 3 s → **50–80 ms**　·　首次响应
+[ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices](https://arxiv.org/abs/2612.29160v1) · 2026-12-17
 
-**对照**　每轮重算前缀，约 3 秒。
+| Metric | Benchmark |
+|:---|:---|
+| First output | Return a first token on a follow-up turn |
+| Time | ≈ 3 s → [**50–80 ms**](https://arxiv.org/html/2612.29160v1#S4.SS4.SSS0.Px2.p1.1) |
+| Baseline | Recompute the prefix each turn, about 3 s |
+| Setup | MacBook Pro, Qwen3.6, KV retained across turns |
+| Method | An append-only context layout concentrates trimming and folding into occasional turns, preserving reusable prefixes. |
+| Trade-offs | Later turns took 50–80 ms with identical output. The initial long-context read remains a separate expense. |
 
-**条件**　MacBook Pro，Qwen3.6，跨轮保留 KV，区间取高端。
-
-**做法**　像追加日志一样组织上下文，把裁剪和折叠集中在少数回合，让大部分前缀可以原样复用。
-
-**边界**　后续轮为 50–80 ms，输出一致。首次读取超长输入是另一组测试，无法靠复用消掉。
-
-[预印本 · 2026-12-17](https://arxiv.org/abs/2612.29160v1)　·　[§4.4、表 7](https://arxiv.org/html/2612.29160v1#S4.SS4.SSS0.Px2.p1.1)　·　[项目入口](https://github.com/DAGroup-PKU/ESPA)　·　[长上下文推理 · 581 篇](../topics.md#t-context)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.29160v1) · [Repo](https://github.com/DAGroup-PKU/ESPA) · [§4.4, Table 7](https://arxiv.org/html/2612.29160v1#S4.SS4.SSS0.Px2.p1.1) · [Long-context inference](../topics.md#t-context) · [↑ Index](#overview)
 
 <a id="p-03778"></a>
 
-### 07　ICL vs FT
+## ICL vs FT
 
-**给固定分类任务返回首个 token**　·　1.44 s → **380 ms**　·　首次响应
+[Where Self-Hosted Fine-Tuning Overtakes Frontier In-Context Learning: A Measured Crossover on a Bounded Classification Task](https://arxiv.org/abs/2612.03778v1) · 2026-12-02
 
-**对照**　云端模型 + 4k 规则手册。
+| Metric | Benchmark |
+|:---|:---|
+| First output | Start a response for a fixed classification task |
+| Time | 1.44 s → [**380 ms**](https://arxiv.org/html/2612.03778v1#S5.T2) |
+| Baseline | Cloud model with a 4k-token rulebook |
+| Setup | Local M4 Max with 128 GB versus a remote API, 978 tests, median time to first token |
+| Method | A LoRA adapter fine-tuned on examples of fixed rules removes the long prompt at inference. |
+| Trade-offs | Exact match rose from 84.8% to 85.8%. Training took about 6.1 hours. Label changes can leave the model following stale rules. |
+| Comparison | Hardware and network paths differ. |
 
-**条件**　M4 Max 128 GB 本地与远程 API 对比，978 条测试，TTFT 中位数。
-
-**做法**　用固定规则的示例离线微调 Llama-3.1-8B 的 LoRA 适配器，线上省掉长前缀。
-
-**边界**　分类精确匹配 84.8% → 85.8%。设备和网络不同，训练约 6.1 小时，标签改动后容易沿用旧规则。
-
-**比较时注意**　云端和本地设备不同。
-
-[预印本 · 2026-12-02](https://arxiv.org/abs/2612.03778v1)　·　[表 2、§4.5](https://arxiv.org/html/2612.03778v1#S5.T2)　·　[项目入口](https://github.com/besanson/icl-vs-ft)　·　[微调与上下文学习 · 463 篇](../topics.md#t-lora)　·　[回到目录](#overview)
-
----
-
-[全部领域](../../README.md#fields)　·　下一篇　[检索与问答 →](retrieval.md)
+[Paper](https://arxiv.org/abs/2612.03778v1) · [Repo](https://github.com/besanson/icl-vs-ft) · [Table 2, §4.5](https://arxiv.org/html/2612.03778v1#S5.T2) · [Fine-tuning and in-context learning](../topics.md#t-lora) · [↑ Index](#overview)

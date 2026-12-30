@@ -57,23 +57,38 @@ def dial():
     return "\n".join(items)
 
 
+def logo():
+    body = [mark(50, 50, 47, BLUE)]
+    for j in range(12):
+        a = j * math.pi / 6
+        dx, dy = math.sin(a), -math.cos(a)
+        inner = 29 if j % 3 == 0 else 34
+        body.append(line(50 + inner * dx, 50 + inner * dy, 50 + 38 * dx,
+                         50 + 38 * dy, PAPER, 2.8, 'stroke-linecap="round"'))
+    body += [line(50, 50, 50, 25, PAPER, 5, 'stroke-linecap="round"'),
+             line(40, 58, 84, 22, "#ff8a51", 5, 'stroke-linecap="round"'),
+             mark(50, 50, 5, PAPER)]
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img">'
+            '<title>One Second</title>\n' + "\n".join(body) + "\n</svg>\n")
+
+
 def cover(projects, fields):
     body = [
         f'<rect x="61" y="57" width="15" height="15" fill="{BLUE}"/>',
         label(92, 72, "COMPUTING  /  RESEARCH INDEX", 18, INK, more='letter-spacing="2"'),
         label(61, 235, "One", 144, INK, SERIF, 'letter-spacing="-6" textLength="246" lengthAdjust="spacingAndGlyphs"'),
         label(334, 235, "Second", 144, BLUE, SERIF, 'font-style="italic" letter-spacing="-5" textLength="472" lengthAdjust="spacingAndGlyphs"'),
-        label(66, 303, "A field guide to near-instant computing", 33, INK, SANS, 'letter-spacing="-0.7"'),
+        label(66, 303, "Papers, implementations and benchmarks", 33, INK, SANS, 'letter-spacing="-0.7"'),
         line(64, 359, 806, 359, "#9a9a90"),
-        label(65, 404, f'{len(projects)} WORKS', 20, INK),
-        label(221, 404, '/', 21, GRAY),
+        label(65, 404, f'{len(projects)} PROJECTS', 20, INK),
+        label(235, 404, '/', 21, GRAY),
         label(274, 404, f'{len(fields)} FIELDS', 20, INK),
         label(429, 404, '/', 21, GRAY),
-        label(485, 404, "01—30 DEC 2026", 20, INK),
+        label(485, 404, "AWESOME LIST", 20, INK),
         f'<g transform="translate(1104 231)">{dial()}</g>',
         label(1388, 60, "01", 18, GRAY, more='text-anchor="end"'),
     ]
-    return svg(1440, 460, "One Second · December 2026", body)
+    return svg(1440, 460, "Awesome One Second", body)
 
 
 def sceneplot():

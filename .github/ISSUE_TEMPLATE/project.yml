@@ -1,0 +1,39 @@
+name: Suggest a project
+description: Propose a paper, repository or implementation with a measured improvement.
+title: "[Project] "
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Project and primary source
+      placeholder: Name and URL
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: First release date (UTC)
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Category
+      description: Choose an existing category or suggest a new one.
+    validations:
+      required: true
+  - type: textarea
+    id: measurement
+    attributes:
+      label: Baseline, result and timing evidence
+      description: Link the original table, figure or benchmark. Include the timed output, device, inputs and any warmup.
+    validations:
+      required: true
+  - type: textarea
+    id: caveat
+    attributes:
+      label: Relevance and trade-offs
+      description: Who uses this task? What changed in quality, hardware or preprocessing?
+    validations:
+      required: true

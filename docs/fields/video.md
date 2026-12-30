@@ -1,195 +1,167 @@
-[一秒量级](../../README.md)　/　领域 03　/　Video
+[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Video and World Models
 
 <a id="overview"></a>
 
-# 视频、动画与世界模型
+# Video and World Models
 
-一段短片、一帧直播和一次操控反馈，对等待的定义各不相同。
+Video generation, streaming, interactive worlds and codecs.
 
-**9 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=video)
+**9 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=video) · [Timing definitions](../method.md#clock)
 
-| 工作 | 交付结果 | 口径 | 之前 → 现在 |
-|---|---|---|---:|
-| [AXEL](#p-41284) | 生成一段 81 帧的 448p 视频 | 任务 | 2.01 s → **720 ms** |
-| [TeleServe](#p-08979) | 在共享视频世界模型中看见刚刚按键的反馈 | 单步 | 5.74 s → **1.051 s** |
-| [SABER](#p-44427) | 让一帧像素画按文字描述生成动作序列 | 任务 | 30–60 s → **1.17 s** |
-| [Loxi-Edit](#p-12697) | 直播中把演员替换成参考图里的角色 | 单步 | **397 ms** |
-| [Relay Forcing](#p-43772) | 在流式世界模型里让新控制信号影响下一段画面 | 单步 | 1.36 s → **440 ms** |
-| [LynnReal Omni-Flash](#p-11071) | 生成并解码一段 540p 的 22 帧视频 | 任务 | 959 ms → **479 ms** |
-| [StreamRender-H3](#p-39090) | 将游戏引擎的语义流重绘成连续驾驶画面 | 阶段 | 799.66 ms → **217.96 ms** |
-| [ClipFactor](#p-08177) | 解码极低码率的 1080p 视频 | 摊销 | 534 ms → **均摊 98 ms** |
-| [LinearEWM](#p-10559) | 根据机器人动作生成 40 帧未来画面 | 任务 | **≈ 1 s** |
-
-只有一个读数时，来源未列可并排的旧耗时。比较前请先核对输入与计时范围。
-
----
+[AXEL](#p-41284) · [TeleServe](#p-08979) · [SABER](#p-44427) · [Loxi-Edit](#p-12697) · [Relay Forcing](#p-43772) · [LynnReal Omni-Flash](#p-11071) · [StreamRender-H3](#p-39090) · [ClipFactor](#p-08177) · [LinearEWM](#p-10559)
 
 <a id="p-41284"></a>
 
-### 01　AXEL
+## AXEL
 
-**生成一段 81 帧的 448p 视频**　·　2.01 s → **720 ms**　·　整项任务
+[AXEL: Axial Attention with Centered Linear Compensation for Efficient Video Diffusion](https://arxiv.org/abs/2612.41284v1) · 2026-12-24
 
-**对照**　三步 DMD。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Generate 81 frames of 448p video |
+| Time | 2.01 s → [**720 ms**](https://arxiv.org/html/2612.41284v1#S3.T1) |
+| Baseline | Three-step DMD |
+| Setup | One H800, Wan 2.1 1.3B, 448 × 832, three steps |
+| Method | Spatial and temporal axes use separate attention operations. A parallel branch captures long-range dependencies. |
+| Trade-offs | VBench rose from 82.59 to 82.98. The undistilled 100-step model took 66.2 s. A three-step 14B backbone still took 4.98 s. |
 
-**条件**　单张 H800，Wan 2.1 1.3B，448 × 832，三步。
-
-**做法**　把全视频注意力拆到宽、高、时间三个轴，另一分支补上全局关联，兼顾成本和远距离运动。
-
-**边界**　VBench 82.59 → 82.98。未蒸馏的百步模型用时 66.2 s，换成 14B 骨干后三步也需 4.98 s。
-
-[预印本 · 2026-12-24](https://arxiv.org/abs/2612.41284v1)　·　[表 1、§4.2](https://arxiv.org/html/2612.41284v1#S3.T1)　·　[视频合成 · 420 篇](../topics.md#t-videogen)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.41284v1) · [Table 1, §4.2](https://arxiv.org/html/2612.41284v1#S3.T1) · [Video generation](../topics.md#t-videogen) · [↑ Index](#overview)
 
 <a id="p-08979"></a>
 
-### 02　TeleServe
+## TeleServe
 
-**在共享视频世界模型中看见刚刚按键的反馈**　·　5.74 s → **1.051 s**　·　单步决策
+[TeleServe: Serving Interactive Action-Conditioned World Models for Fast Visual Responses](https://arxiv.org/abs/2612.08979v1) · 2026-12-05
 
-**对照**　TurboServe。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Show the effect of a user action in a video world |
+| Time | 5.74 s → [**1.051 s**](https://arxiv.org/html/2612.08979v1#S5.T1) |
+| Baseline | TurboServe |
+| Setup | 4 × H100, 24 sessions, real interaction traces, ordered playback at 12 fps, median action-to-display latency |
+| Method | Bounded lookahead, separate denoising and cache updates, and scheduling at sampling boundaries prioritize new actions. |
+| Trade-offs | The p95 fell from 73.052 s to 1.648 s. Generation itself finished in 458 ms. Ordered playback accounts for the remaining wait. |
+| Comparison | The result includes playback. |
 
-**条件**　4 × H100，24 个会话，真实交互轨迹，12 fps 有序播放，动作到可见画面 p50。
-
-**做法**　限制超前生成的缓冲量，分开去噪和缓存写入，在采样步边界优先调度刚发生的操作。
-
-**边界**　p95 从 73.052 s 降到 1.648 s。单看生成完成只要 458 ms，中间差值正是播放顺序带来的等待。
-
-**比较时注意**　有序播放的中位数。
-
-[预印本 · 2026-12-05](https://arxiv.org/abs/2612.08979v1)　·　[表 1，realistic](https://arxiv.org/html/2612.08979v1#S5.T1)　·　[世界模型 · 777 篇](../topics.md#t-world)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.08979v1) · [Table 1, realistic workload](https://arxiv.org/html/2612.08979v1#S5.T1) · [World models](../topics.md#t-world) · [↑ Index](#overview)
 
 <a id="p-44427"></a>
 
-### 03　SABER
+## SABER
 
-**让一帧像素画按文字描述生成动作序列**　·　30–60 s → **1.17 s**　·　整项任务
+[SABER: Hierarchical Macro-to-Micro 2D Sprite Animation via Programmatic Block Editing and Palette-Aligned Pixel Refinement](https://arxiv.org/abs/2612.44427v1) · 2026-12-28
 
-**对照**　PixelLab v2 云端，30–60 秒。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Animate a pixel-art sprite from a text prompt |
+| Time | 30 s–1 min → [**1.17 s**](https://arxiv.org/html/2612.44427v1#S7.p3.1) |
+| Baseline | PixelLab v2 cloud API, 30–60 s |
+| Setup | One RTX 3090, quantized 8B, 44 animations, batch 1, median of three runs |
+| Method | A vision-language model programs large motions before a refinement pass adjusts colors and transparent edges within a discrete palette. |
+| Trade-offs | Quantization changed the animation score from 50.92 to 50.03. The smaller 2B model took 510 ms. |
+| Comparison | Remote API range versus local inference. |
 
-**条件**　单张 RTX 3090，8B 量化版，44 段动画，批量 1，三次中位数，基线取区间下端。
-
-**做法**　先由视觉语言模型写出大块移动的程序，再按离散调色板细修像素和透明边缘。
-
-**边界**　量化后动画评分 50.92 → 50.03。远程 API 与本机口径不同。较小的 2B 版可到 510 ms。
-
-**比较时注意**　远程 API 区间与本地对比。
-
-[预印本 · 2026-12-28](https://arxiv.org/abs/2612.44427v1)　·　[表 3、§7、导言脚注 5](https://arxiv.org/html/2612.44427v1#S7.p3.1)　·　[角色动画与运动生成 · 29 篇](../topics.md#t-animation)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.44427v1) · [Table 3, §7, footnote 5](https://arxiv.org/html/2612.44427v1#S7.p3.1) · [Character animation](../topics.md#t-animation) · [↑ Index](#overview)
 
 <a id="p-12697"></a>
 
-### 04　Loxi-Edit
+## Loxi-Edit
 
-**直播中把演员替换成参考图里的角色**　·　**397 ms**　·　单步决策
+[Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams](https://arxiv.org/abs/2612.12697v1) · 2026-12-08
 
-**对照**　离线整段编辑，未给同口径时延。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Replace an actor in a live video stream |
+| Time | [**397 ms**](https://arxiv.org/html/2612.12697v1#S4.F6) |
+| Baseline | Offline clip editors without comparable live timings |
+| Setup | 4 × RTX PRO 6000, 480 × 832, 24 fps input, mean steady-state frame latency |
+| Method | Attention uses aligned driving frames and a short history. Four denoising steps run in two stages alongside dedicated codec work. |
+| Trade-offs | Grouping four frames adds about 125 ms of buffering to 272 ms of processing. Throughput reaches 41 fps while viewers wait nearly 0.4 s. |
 
-**条件**　4 × RTX PRO 6000，480 × 832，24 fps 输入，稳态平均帧延迟。
-
-**做法**　只关注对齐的驱动帧及短历史，四步去噪分两级并行，单独安排编解码。
-
-**边界**　四帧成组，缓冲约 125 ms，处理约 272 ms。即使产能达到 41 fps，观众等待仍接近 0.4 秒。
-
-[预印本 · 2026-12-08](https://arxiv.org/abs/2612.12697v1)　·　[图 6、表 9](https://arxiv.org/html/2612.12697v1#S4.F6)　·　[项目入口](https://github.com/Soul-AILab/Loxi-Edit)　·　[视频编辑 · 41 篇](../topics.md#t-videoedit)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.12697v1) · [Repo](https://github.com/Soul-AILab/Loxi-Edit) · [Figure 6, Table 9](https://arxiv.org/html/2612.12697v1#S4.F6) · [Video editing](../topics.md#t-videoedit) · [↑ Index](#overview)
 
 <a id="p-43772"></a>
 
-### 05　Relay Forcing
+## Relay Forcing
 
-**在流式世界模型里让新控制信号影响下一段画面**　·　1.36 s → **440 ms**　·　单步决策
+[Relay Forcing: Real-Time Streaming Video Generation at 1.58 NFE](https://arxiv.org/abs/2612.43772v1) · 2026-12-27
 
-**对照**　ReWorld-5B。
+| Metric | Benchmark |
+|:---|:---|
+| One step | Apply a new control to a streaming video chunk |
+| Time | 1.36 s → [**440 ms**](https://arxiv.org/html/2612.43772v1#S4.T1) |
+| Baseline | ReWorld-5B |
+| Setup | One H200, Wan2.2-TI2V-5B, 960 × 544, 15 s test, generation and decoding of one chunk |
+| Method | A teacher trained for streaming produces short consecutive chunks. Distillation reduces sampling steps. |
+| Trade-offs | The result is the minimum delay before controls take effect. Sustained throughput is 27.3 fps. A 22B backbone increases chunk latency to 950 ms. |
 
-**条件**　单张 H200，Wan2.2-TI2V-5B，960 × 544，15 s 测试，生成并解码一个块。
-
-**做法**　先训练接近流式部署方式的教师，再蒸馏采样步数，把长视频转成连续小块。
-
-**边界**　440 ms 是控制生效的最短等待。持续生成速度为 27.3 fps，换到 22B 骨干时块延迟增至 950 ms。
-
-[预印本 · 2026-12-27](https://arxiv.org/abs/2612.43772v1)　·　[表 1](https://arxiv.org/html/2612.43772v1#S4.T1)　·　[项目入口](https://github.com/mvp-ai-lab/Relay-Forcing)　·　[世界模型 · 777 篇](../topics.md#t-world)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.43772v1) · [Repo](https://github.com/mvp-ai-lab/Relay-Forcing) · [Table 1](https://arxiv.org/html/2612.43772v1#S4.T1) · [World models](../topics.md#t-world) · [↑ Index](#overview)
 
 <a id="p-11071"></a>
 
-### 06　LynnReal Omni-Flash
+## LynnReal Omni-Flash
 
-**生成并解码一段 540p 的 22 帧视频**　·　959 ms → **479 ms**　·　整项任务
+[LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction](https://arxiv.org/abs/2612.11071v1) · 2026-12-07
 
-**对照**　同系列 Standard。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Generate and decode 22 frames at 540p |
+| Time | 959 ms → [**479 ms**](https://arxiv.org/html/2612.11071v1#A2.T13) |
+| Baseline | Standard variant of the same model |
+| Setup | One H100, warm start, matched frame count and canvas |
+| Method | Distillation reduces denoising to three passes. A lightweight VAE shortens decoding. |
+| Trade-offs | Memory fell from 53.9 to 46.4 GiB. A five-second 768p clip still takes 7.661 s. |
 
-**条件**　单张 H100，热启动，匹配画布与帧数。
-
-**做法**　把去噪蒸馏到三次前向，搭配轻量 VAE 缩短最后的解码。
-
-**边界**　显存 53.9 → 46.4 GiB。同表 768p 五秒视频仍需 7.661 s，不能把短片时间套到长视频。
-
-[预印本 · 2026-12-07](https://arxiv.org/abs/2612.11071v1)　·　[附录 B 表 13](https://arxiv.org/html/2612.11071v1#A2.T13)　·　[项目入口](https://github.com/LynnReal-AI/LynnReal)　·　[视频合成 · 420 篇](../topics.md#t-videogen)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.11071v1) · [Repo](https://github.com/LynnReal-AI/LynnReal) · [Appendix B, Table 13](https://arxiv.org/html/2612.11071v1#A2.T13) · [Video generation](../topics.md#t-videogen) · [↑ Index](#overview)
 
 <a id="p-39090"></a>
 
-### 07　StreamRender-H3
+## StreamRender-H3
 
-**将游戏引擎的语义流重绘成连续驾驶画面**　·　799.66 ms → **217.96 ms**　·　局部阶段
+[StreamRender-H3: Interactive Coding Worlds with Real-time Streaming Diffusion Render](https://arxiv.org/abs/2612.39090v1) · 2026-12-23
 
-**对照**　原生 PyTorch。
+| Metric | Benchmark |
+|:---|:---|
+| Stage | Denoise a driving simulation from engine semantics |
+| Time | 799.66 ms → [**217.96 ms**](https://arxiv.org/html/2612.39090v1#S6.p1.1) |
+| Baseline | Native PyTorch |
+| Setup | 8 × GB200, two DiT denoising passes per streaming step, Sol-Engine |
+| Method | Sequence-parallel attention, reusable KV buffers and metadata, and shape-specific kernels reduce overhead. |
+| Trade-offs | The timing covers two denoising passes on eight GPUs. It omits the display queue. |
 
-**条件**　8 × GB200，流式步内两次 DiT 去噪，Sol-Engine。
-
-**做法**　按序列切分注意力计算，复用 KV 缓冲区与元数据，针对固定输入形状优化内核。
-
-**边界**　这是两步去噪的时间，未计显示端排队。当前部署依赖八卡，移到普通游戏显卡仍有距离。
-
-[预印本 · 2026-12-23](https://arxiv.org/abs/2612.39090v1)　·　[§6、图 13](https://arxiv.org/html/2612.39090v1#S6.p1.1)　·　[项目入口](https://github.com/NVlabs/Sana/tree/sol-engine/models/streamrender_h3)　·　[视频合成 · 420 篇](../topics.md#t-videogen)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.39090v1) · [Repo](https://github.com/NVlabs/Sana/tree/sol-engine/models/streamrender_h3) · [§6, Figure 13](https://arxiv.org/html/2612.39090v1#S6.p1.1) · [Video generation](../topics.md#t-videogen) · [↑ Index](#overview)
 
 <a id="p-08177"></a>
 
-### 08　ClipFactor
+## ClipFactor
 
-**解码极低码率的 1080p 视频**　·　534 ms → **均摊 98 ms**　·　批量均摊
+[ClipFactor: Generative Video Compression with Shared Appearance and Compact Motion Latents](https://arxiv.org/abs/2612.08177v1) · 2026-12-04
 
-**对照**　YODA。
+| Metric | Benchmark |
+|:---|:---|
+| Amortized | Decode low-bitrate 1080p video per frame |
+| Time | 534 ms → [**98 ms**](https://arxiv.org/html/2612.08177v1#S4.T4) |
+| Baseline | YODA |
+| Setup | One RTX PRO 6000, average decode cost per frame in groups of 16 |
+| Method | The center frame stores shared appearance. Compact 3D spatiotemporal features represent changes. |
+| Trade-offs | GVC1D took 195 ms in the same table. Dependencies on reference frames make this figure unsuitable for estimating live startup delay. |
+| Comparison | Cost is averaged over a group. |
 
-**条件**　单张 RTX PRO 6000，每 16 帧成组，按帧平均解码时间。
-
-**做法**　把一组帧共享的外观存在中间帧，仅为变化部分编码紧凑的三维时空特征。
-
-**边界**　同表 GVC1D 解码为 195 ms。依赖组内参考帧，不能按 98 ms 估算直播首帧延迟。
-
-**比较时注意**　按组均摊。
-
-[预印本 · 2026-12-04](https://arxiv.org/abs/2612.08177v1)　·　[表 4](https://arxiv.org/html/2612.08177v1#S4.T4)　·　[视频编码与传输 · 49 篇](../topics.md#t-video)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.08177v1) · [Table 4](https://arxiv.org/html/2612.08177v1#S4.T4) · [Video coding and delivery](../topics.md#t-video) · [↑ Index](#overview)
 
 <a id="p-10559"></a>
 
-### 09　LinearEWM
+## LinearEWM
 
-**根据机器人动作生成 40 帧未来画面**　·　**≈ 1 s**　·　整项任务
+[LinearEWM: Linear-Time Action-Conditioned Embodied World Model as Robot Simulator](https://arxiv.org/abs/2612.10559v1) · 2026-12-07
 
-**对照**　全注意力世界模型，未列同档对照。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Predict 40 video frames from robot actions |
+| Time | [**≈ 1 s**](https://arxiv.org/html/2612.10559v1#S1.p3.1) |
+| Baseline | Full-attention world models without a matched timing |
+| Setup | One RTX 4090, 480p, four distilled steps, approximate time |
+| Method | Linear-time state updates process long histories while retaining cross-view information. Distillation reduces generation to four steps. |
+| Trade-offs | The estimate applies to this short clip. Long robot rollouts still take tens of seconds. |
 
-**条件**　单张 RTX 4090，480p，四步蒸馏，作者取约数。
-
-**做法**　用线性时间的状态更新处理长历史，保留跨视图的信息交换，最后把生成压到四步。
-
-**边界**　约一秒覆盖这段短片。真实机器人任务的长时滚动仍按几十秒计，不能简单按帧数外推。
-
-[预印本 · 2026-12-07](https://arxiv.org/abs/2612.10559v1)　·　[§1、图 3、§4.4](https://arxiv.org/html/2612.10559v1#S1.p3.1)　·　[世界模型 · 777 篇](../topics.md#t-world)　·　[回到目录](#overview)
-
----
-
-[全部领域](../../README.md#fields)　·　下一篇　[视觉识别与视频理解 →](vision.md)
+[Paper](https://arxiv.org/abs/2612.10559v1) · [§1, Figure 3, §4.4](https://arxiv.org/html/2612.10559v1#S1.p3.1) · [World models](../topics.md#t-world) · [↑ Index](#overview)

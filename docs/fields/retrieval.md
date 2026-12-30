@@ -1,138 +1,133 @@
-[一秒量级](../../README.md)　/　领域 10　/　Retrieval
+[Awesome One Second](../../README.md) / [All categories](../../README.md#fields) / Search and Retrieval
 
 <a id="overview"></a>
 
-# 检索与问答
+# Search and Retrieval
 
-离线建好索引后能省下什么？并列阅读向量检索、空间关系、音乐搜索与证据补全。
+Document retrieval, vector search and question answering.
 
-**6 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=retrieval)
+**7 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=retrieval) · [Timing definitions](../method.md#clock)
 
-| 工作 | 交付结果 | 口径 | 之前 → 现在 |
-|---|---|---|---:|
-| [RelScan](#p-22760) | 在已索引的房间里查询物体间的空间关系 | 任务 | 8.8 s → **0.8 ms** |
-| [SFR](#p-02064) | 为一个多跳问题找齐所需的证据文档 | 任务 | 2.7066 s → **41.9 ms** |
-| [MARS](#p-04573) | 在大规模文档库完成一次多向量检索 | 任务 | 222 ms → **9.7 ms** |
-| [MAGNET](#p-16618) | 为多跳问答挑选有顺序的互补证据并作答 | 阶段 | 10.78 s → **2.16 s** |
-| [EdgeVDB](#p-07423) | 在手机上检索本地知识库的十个近邻 | 任务 | 1.13 ms → **0.48 ms** |
-| [OneModel · MusicMind](#p-16518) | 响应一句自然语言的音乐搜索请求 | 任务 | **≈ 500 ms** |
-
-只有一个读数时，来源未列可并排的旧耗时。比较前请先核对输入与计时范围。
-
----
+[RelScan](#p-22760) · [SFR](#p-02064) · [MARS](#p-04573) · [MAGNET](#p-16618) · [EdgeVDB](#p-07423) · [MusicMind](#p-16518) · [HighwayRAG](#p-36907)
 
 <a id="p-22760"></a>
 
-### 01　RelScan
+## RelScan
 
-**在已索引的房间里查询物体间的空间关系**　·　8.8 s → **0.8 ms**　·　整项任务
+[RelScan: Open-Vocabulary Object Relations for 3D Scans with Query-Time Semantic Cracking](https://arxiv.org/abs/2612.22760v1) · 2026-12-14
 
-**对照**　重新处理三维扫描。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Query spatial relations in an indexed room |
+| Time | 8.8 s → [**0.8 ms**](https://arxiv.org/html/2612.22760v1#S7.SS4.p1.1) |
+| Baseline | Reprocess the 3D scan |
+| Setup | S3DIS rooms, precomputed relations, 1.98 MB table per room |
+| Method | Precomputed visual and spatial relations turn recurring queries such as which chairs are near the whiteboard into table lookups. |
+| Trade-offs | Each room needs 2.3 s of encoding and 6.6 s to build relations. The up-front cost favors repeated questions. |
+| Comparison | Requires a prebuilt relation table. |
 
-**条件**　S3DIS 房间，查询已存关系，单房间关系表 1.98 MB。
-
-**做法**　把关系和视觉信息提前写成可查询数据，反复询问哪些椅子靠近白板时直接查表。
-
-**边界**　每个房间先花 2.3 s 编码和 6.6 s 构建关系。只问一次很难回本，已有索引和重复查询才是关键。
-
-**比较时注意**　依赖预构建的关系表。
-
-[预印本 · 2026-12-14](https://arxiv.org/abs/2612.22760v1)　·　[图 10、§7.4](https://arxiv.org/html/2612.22760v1#S7.SS4.p1.1)　·　[项目入口](https://github.com/suhanpahari/RelScan)　·　[三维重建与场景理解 · 315 篇](../topics.md#t-3d)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.22760v1) · [Repo](https://github.com/suhanpahari/RelScan) · [Figure 10, §7.4](https://arxiv.org/html/2612.22760v1#S7.SS4.p1.1) · [3D reconstruction and scene understanding](../topics.md#t-3d) · [↑ Index](#overview)
 
 <a id="p-02064"></a>
 
-### 02　SFR
+## SFR
 
-**为一个多跳问题找齐所需的证据文档**　·　2.7066 s → **41.9 ms**　·　整项任务
+[Select Sentences, Not Reasoning Chains: Efficient Evidence Completion via Selective Feedback Retrieval](https://arxiv.org/abs/2612.02064v1) · 2026-12-01
 
-**对照**　Search-R1 + E5。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Retrieve documents for a multi-hop question |
+| Time | 2.7066 s → [**41.9 ms**](https://arxiv.org/html/2612.02064v1#S4.T1) |
+| Baseline | Search-R1 + E5 |
+| Setup | One L40S, batch 1, HotpotQA, question to candidate set |
+| Method | Selected sentences from the first pass adjust the query vector for a second retrieval without generating intermediate reasoning. |
+| Trade-offs | EM@70 rose from 84.58% to 87.27%. Search-R1 covered more evidence on MuSiQue. Answer generation follows retrieval. |
+| Comparison | The retrievers differ. |
 
-**条件**　单张 L40S，批量 1，HotpotQA，从提问到候选集合。
-
-**做法**　先选第一轮文档中能补充信息的句子，再轻调查询向量做一次补检索，省去生成中间推理链。
-
-**边界**　EM@70 从 84.58% 升至 87.27%。系统使用不同检索器。在 MuSiQue 上 Search-R1 更完整，后续生成答案另计。
-
-**比较时注意**　检索器不同。
-
-[预印本 · 2026-12-01](https://arxiv.org/abs/2612.02064v1)　·　[表 1、§4.1](https://arxiv.org/html/2612.02064v1#S4.T1)　·　[检索与多跳问答 · 243 篇](../topics.md#t-rag)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.02064v1) · [Table 1, §4.1](https://arxiv.org/html/2612.02064v1#S4.T1) · [Retrieval and multi-hop QA](../topics.md#t-rag) · [↑ Index](#overview)
 
 <a id="p-04573"></a>
 
-### 03　MARS
+## MARS
 
-**在大规模文档库完成一次多向量检索**　·　222 ms → **9.7 ms**　·　整项任务
+[MARS: Multi-Vector Retrieval with Fine-Grained Filtering on CPUs and SSDs](https://arxiv.org/abs/2612.04573v1) · 2026-12-02
 
-**对照**　LEMUR。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Run a multi-vector document search |
+| Time | 222 ms → [**9.7 ms**](https://arxiv.org/html/2612.04573v1#S1.F1) |
+| Baseline | LEMUR |
+| Setup | MS MARCO, in-memory index, 48 CPU cores with one concurrent query per core, mean latency |
+| Method | Partitioned reductions combine partial scores, leaving few documents for expensive reranking. Matrix units accelerate MaxSim. |
+| Trade-offs | Recall@100 reached at least 0.95. Another optimized baseline took 43 ms. SSD deployments can be bandwidth-limited. |
 
-**条件**　MS MARCO，索引全驻内存，48 个 CPU 核各一个并发查询，平均延迟。
-
-**做法**　在合并部分分数时分区归约，高成本的精排只留给少数文档，利用矩阵单元算 MaxSim。
-
-**边界**　Recall@100 至少 0.95。图中另一条优化基线为 43 ms，换成固态硬盘后会受带宽影响。
-
-[预印本 · 2026-12-02](https://arxiv.org/abs/2612.04573v1)　·　[图 1、表 8](https://arxiv.org/html/2612.04573v1#S1.F1)　·　[向量检索 · 86 篇](../topics.md#t-vector)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.04573v1) · [Figure 1, Table 8](https://arxiv.org/html/2612.04573v1#S1.F1) · [Vector search](../topics.md#t-vector) · [↑ Index](#overview)
 
 <a id="p-16618"></a>
 
-### 04　MAGNET
+## MAGNET
 
-**为多跳问答挑选有顺序的互补证据并作答**　·　10.78 s → **2.16 s**　·　局部阶段
+[MAGNET: Accurate and Efficient Multi-Hop Question Answering via Evidence-Conditioned State Tracking](https://arxiv.org/abs/2612.16618v1) · 2026-12-10
 
-**对照**　同方法的 Hugging Face 实现。
+| Metric | Benchmark |
+|:---|:---|
+| Stage | Select complementary evidence and answer a question |
+| Time | 10.78 s → [**2.16 s**](https://arxiv.org/html/2612.16618v1#S4.p5.1) |
+| Baseline | Hugging Face implementation of the same method |
+| Setup | One H100 80 GB, mean online time over several settings, after question decomposition |
+| Method | Prior evidence guides attention at each hop. Reusable document KV states and direct access to vLLM attention statistics reduce work. |
+| Trade-offs | Mean F1 rose from 0.4995 to 0.5035. ICR on the same engine took 2.10 s with lower accuracy. |
 
-**条件**　单张 H100 80 GB，多组设置平均在线耗时，排除问题分解。
-
-**做法**　用已选证据引导下一跳注意力，复用候选文档的 KV 状态，在 vLLM 上直接获取注意力统计量。
-
-**边界**　平均 F1 从 0.4995 到 0.5035。同一推理引擎上的 ICR 仅用 2.10 s，精度较低。
-
-[预印本 · 2026-12-10](https://arxiv.org/abs/2612.16618v1)　·　[图 3、§4](https://arxiv.org/html/2612.16618v1#S4.p5.1)　·　[检索与多跳问答 · 243 篇](../topics.md#t-rag)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.16618v1) · [Figure 3, §4](https://arxiv.org/html/2612.16618v1#S4.p5.1) · [Retrieval and multi-hop QA](../topics.md#t-rag) · [↑ Index](#overview)
 
 <a id="p-07423"></a>
 
-### 05　EdgeVDB
+## EdgeVDB
 
-**在手机上检索本地知识库的十个近邻**　·　1.13 ms → **0.48 ms**　·　整项任务
+[EdgeVDB: A 324 KB Vector Database for Sub-Millisecond On-Device RAG](https://arxiv.org/abs/2612.07423v1) · 2026-12-04
 
-**对照**　hnswlib 同召回插值。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Find ten nearest neighbors on a phone |
+| Time | 1.13 ms → [**0.48 ms**](https://arxiv.org/html/2612.07423v1#S6.T3) |
+| Baseline | hnswlib interpolated at matched recall |
+| Setup | Snapdragon 8 Gen 3, 57,638 FiQA vectors, median query time |
+| Method | HNSW adjacency lists keep long-range edges pointing in different directions to limit search cost on memory-constrained devices. |
+| Trade-offs | Recall@10 was 0.994. The clock covers retrieval only, excluding question encoding and answer generation. |
+| Comparison | The baseline interpolates between neighboring search widths. |
 
-**条件**　骁龙 8 Gen 3，FiQA 的 57638 个向量，查询中位数。
-
-**做法**　维护 HNSW 邻接表时保留方向不同的远连边，控制小内存设备的查询开销。
-
-**边界**　Recall@10 为 0.994。对照在相邻搜索宽度间插值。只计检索，未计问题编码和答案生成。
-
-**比较时注意**　基线按召回率插值。
-
-[预印本 · 2026-12-04](https://arxiv.org/abs/2612.07423v1)　·　[表 3、表 1](https://arxiv.org/html/2612.07423v1#S6.T3)　·　[项目入口](https://github.com/XformAI/EDGEVDB)　·　[向量检索 · 86 篇](../topics.md#t-vector)　·　[回到目录](#overview)
-
----
+[Paper](https://arxiv.org/abs/2612.07423v1) · [Repo](https://github.com/XformAI/EDGEVDB) · [Tables 3 and 1](https://arxiv.org/html/2612.07423v1#S6.T3) · [Vector search](../topics.md#t-vector) · [↑ Index](#overview)
 
 <a id="p-16518"></a>
 
-### 06　OneModel · MusicMind
+## MusicMind
 
-**响应一句自然语言的音乐搜索请求**　·　**≈ 500 ms**　·　整项任务
+[One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music](https://arxiv.org/abs/2612.16518v1) · 2026-12-10
 
-**对照**　外部大模型 1–2 秒，另加搜索检查。
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Serve a natural-language music search |
+| Time | [**≈ 500 ms**](https://arxiv.org/html/2612.16518v1#S4.SS5.p2.1) |
+| Baseline | External LLM taking 1–2 s plus search validation |
+| Setup | NetEase Cloud Music, live MusicMind traffic, 14-day A/B test, approximate service latency |
+| Method | Joint training on keywords and natural-language requests replaces repeated prompts and a second retrieval check. |
+| Trade-offs | The platform’s effective consumption rate rose from 28.37% to 33.81%. The report omits tail latency and cross-platform retrieval tests. |
 
-**条件**　网易云音乐 MusicMind 线上流量，14 天 A/B，服务时延约数。
+[Paper](https://arxiv.org/abs/2612.16518v1) · [§4.5](https://arxiv.org/html/2612.16518v1#S4.SS5.p2.1) · [Retrieval and multi-hop QA](../topics.md#t-rag) · [↑ Index](#overview)
 
-**做法**　把关键词搜索与自然语言请求联合训练，替换多次提示调用和二次搜索校验。
+<a id="p-36907"></a>
 
-**边界**　有效消费率从 28.37% 升至 33.81%。这是特定平台的线上口径，未提供通用检索基准或尾延迟。
+## HighwayRAG
 
-[预印本 · 2026-12-10](https://arxiv.org/abs/2612.16518v1)　·　[§4.5](https://arxiv.org/html/2612.16518v1#S4.SS5.p2.1)　·　[检索与多跳问答 · 243 篇](../topics.md#t-rag)　·　[回到目录](#overview)
+[HighwayRAG: Compiling Entity-Mediated Walks into a Passage Graph for Millisecond Multi-Hop Retrieval](https://arxiv.org/abs/2612.36907v1) · 2026-12-22
 
----
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Retrieve passages for one multi-hop question |
+| Time | 6.569 ms → [**2.242 ms**](https://arxiv.org/html/2612.36907v1#A2.T12) |
+| Baseline | Original-graph personalized PageRank |
+| Setup | MuSiQue, 1,000 warm independent queries on one V100S 32 GB, mean including GPU scoring and synchronization, excluding query encoding |
+| Method | A precompiled passage graph incorporates entity-mediated walks offline. The passage-only configuration uses one propagation step at query time. |
+| Trade-offs | Recall@20 moved from 76.53% to 76.35%. Single-query p95 fell from 6.969 to 2.570 ms. The lower 1.483 ms batch average is a different measurement. |
 
-[全部领域](../../README.md#fields)　·　下一篇　[编译与开发工具 →](dev.md)
+[Paper](https://arxiv.org/abs/2612.36907v1) · [Tables 12 and 5](https://arxiv.org/html/2612.36907v1#A2.T12) · [Retrieval and multi-hop QA](../topics.md#t-rag) · [↑ Index](#overview)

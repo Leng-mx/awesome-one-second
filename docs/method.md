@@ -1,66 +1,47 @@
-[一秒量级](../README.md)　/　编辑说明
+[Awesome One Second](../README.md#fields) / [Contributing](../CONTRIBUTING.md)
 
-# 如何判断一次等待值不值得缩短
+# Selection criteria
 
-这份目录用「一秒」描述一类体验。刚拍完照片就能查看场景，发出新指令后机器人来得及改计划，修改代码后能留在当下的思路里。毫秒和几秒都可以带来这种变化。决定是否收录，先看交付了什么，再看数字。
+| Requirement | Policy |
+|:---|:---|
+| Recency | First public release within 30 calendar days of intake, inclusive, in UTC. The initial batch covers 1–30 December 2026. Older entries stay in the [archive](recent.md). |
+| Scope | A concrete result delivered in milliseconds or a few seconds. Prefer a substantial reduction from seconds or minutes. An improvement within one second should matter to an interactive application. |
+| Relevance | An active research topic, a widely used benchmark or a documented production workload. Include an independent signal of demand for a new topic. |
+| Evidence | Link to an author-reported table, figure, PDF page, article section or benchmark pinned to a commit. Record the input, hardware, timing boundary and quality trade-off. |
+| Identity | One entry per method. Combine papers, code, demos, model sizes, hardware configurations and dataset results from the same release. |
+| Exclusions | Throughput alone, reciprocal FPS, simulated time spans, speedup factors without a time, unsupported claims and duplicate releases. [Open problems](ideas.md) are separate. |
 
-[本期范围](#window)　·　[任务活跃度](#interest)　·　[计时口径](#clock)　·　[证据与限制](#proof)
-
-<a id="window"></a>
-
-## 本期范围
-
-- **时间**　2026 年 12 月 1 日至 30 日，UTC，首尾都算。版本冻结后仍能重看同一组数据。数据库的开放时间有延迟，月末还未公开的材料可能缺席。
-- **新意**　论文按 [arXiv 的 v1 记录](https://info.arxiv.org/help/api/user-manual.html)核对首稿日期，链接指向 v1。旧代码库当月提出、测量的新方法可以入选，项目日期指对应论文首次提交。明确写明原封不动补档的旧工作排除。独立 GitHub 项目核对建库日期及当月含基准的具体提交，日期使用 GitHub 的 `created_at`，它不能精确说明仓库何时转为公开。博客按首发日期记录并列出相关增补日期。
-- **计数**　同一方法的论文、权重、演示和代码合为一项。多种硬件或数据集只选一条代表读数，其余放进边界说明。共享骨干、各自提出独立方法的工作单列。文中的[实验草案](ideas.md)不进入项目总数。
-- **检索**　从 InstantGS、SpanSfM 和翁家翌的文章出发，在当月 arXiv 元数据中筛选有时间、速度、实时性、对比算法或硬件描述的工作。再看全文、附录、官方代码、博客与基准文件，补入有真实任务和数据的开发工具。排除了把预测跨度当用时、只给吞吐和倍数而无法定位耗时、大幅改变输出却不说明、来源和日期不足以核对的候选。这是一份有选择的月度目录。
-- **门槛**　优先选有明确慢基线、耗时降到几秒内的工作。已经在一秒以内的任务还要说明收益，例如高频闭环中能提前一个控制周期，或在更小的设备上保住质量。保留少量缺同口径旧数字、但新时间和实际输出清楚的成果。没有旧数字时不会反推一个看似精确的倍数。
-
-<a id="interest"></a>
-
-## 热度看任务本身
-
-新工作才上线几天，项目星数常常落后于真正的需求。这里用两个问题判断。
-
-1. **谁会等这个结果？** 每项给出具体输出和使用条件。优先选有实际设备、公开基准、明确工作负载或在线场景的任务，例如手机端 OCR、流式语音、批量天气情景和机器人操作。
-2. **这个方向还有多少人在做？** 用同月 arXiv 题名与摘要的专题命中数估计研究活跃度。每条记录都链接到一个有明确关键词的任务方向。它只能表示论文提及频率，无法估计人数、产品用户量、投稿质量、代码流行度或某种实现的性能可信度。
-
-[活跃度表](topics.md) · [检索式](../data/topics.json) · [逐条命中清单](../data/matches.csv) · [统计脚本](../tools/activity.py)
-
-### 可核对的分母
-
-取自 [arXiv OAI-PMH](https://info.arxiv.org/help/oa/index.html) 公开元数据的 2026-12-30 快照。筛选编号以 `2612.` 开头且元数据 `created` 位于本期的记录，按编号去重，得到 **45,326** 条。专题统计使用这个固定集合。部分编号可能对应更早的首次投稿，收录项目另核 v1 日期。快照是语料样本，不保证覆盖整月全部论文。
-
-题名与摘要分别作 Unicode NFKC 和小写规整，将标点、连字符等转为空格，再按英文单词边界匹配。一个编号在同一专题中只出现一次，可命中多个专题，因此不能把各方向数字相加。使用词组可能漏掉同义词，也可能计入只把某技术当作背景的论文。较窄的细分工作会映射到所在方向，例如转笔归入灵巧操作。
-
-下载的元数据会更新。目录保留了每个命中编号和匹配式，未再分发摘要。用相同字段的本地元数据文件运行 `python3 tools/activity.py snapshot.jsonl` 可以逐条比对。仅核对已提交的计数，运行 `python3 tools/build.py --check` 即可。
+For arXiv, use the [v1 submission date](https://info.arxiv.org/help/api/user-manual.html) and link the first version. A newer paper in an established repository qualifies if the method is new. For standalone repositories, verify a dated public benchmark. The initial batch uses repository creation dates alongside benchmark commits. GitHub creation time alone cannot establish when a private repository became public. Articles use their original publication date with later amendments listed separately.
 
 <a id="clock"></a>
 
-## 五种计时口径
+## Timing definitions
 
-| 口径 | 停表时拿到什么 | 最容易漏掉什么 |
-|---|---|---|
-| 任务 | 给定输入条件下，一个完整结果 | 先决条件。已知位姿与原始照片是两种输入 |
-| 单步 | 一次控制、更新或反馈 | 整个回合的步数、执行时间与尾延迟 |
-| 首响 | 第一包音频、首个 token | 首次说出结论或完成整段的时刻 |
-| 阶段 | 明确定义的一部分工作 | 解码、前处理、下游环节、显示和人工等待 |
-| 摊销 | 作者直接报告的批内单位成本 | 单个请求延迟与批量大小。分组平均与吞吐对比另读 |
+| Tag | Measurement | Typical exclusion |
+|:---|:---|:---|
+| No tag / Task | Complete output from the stated inputs | Work needed to obtain those inputs, such as camera poses |
+| Step | One decision, control update or frame response | Remaining episode or sequence |
+| First output | First token, audio packet or spoken response | Completed answer or recording |
+| Stage | A named component of a longer pipeline | Other components, transfer or display |
+| Amortized | Author-reported average cost per item in a batch or worker pool | Single-request latency |
 
-另有独立读数标签。「上界」保留小于号，「范围」保留两个端点，「推算」表示由作者分项合成，「预算」表示给规划器固定时间后比较回报。「约数」沿用作者的近似措辞。页面不会把每秒帧数或每秒 token 数倒数换算为单次等待。比较表中的秒、毫秒与微秒使用十进制换算。
+- **Baseline → Result** uses a representative comparison from the source. Hardware, batch size, precision and quality may differ. Click a project name for the exact conditions.
+- **Single time** indicates no defensible numeric baseline for that workload. The benchmark record still names the alternative.
+- **≈**, **<**, **est.** and **budget** indicate approximate values, upper bounds, component estimates and fixed time budgets. Filters use the upper end of a result range and the lower end of a baseline range.
+- [Subsecond tasks](crossing.md) require a complete task with baseline over 1 s and reported result at most 1 s. Fixed budgets and component estimates are excluded. A warm-start or precomputed-input assumption can still apply.
 
-### 为什么没有一张总加速榜
+<a id="interest"></a>
 
-把 500 步采样改成一步、把预处理移到离线、换用更昂贵的设备，都能改变数字。它们对使用者的代价很不同。这里保留各条的基线名称、输入、设备、计时统计量和质量边界。两列数值便于回到原实验核对，不代表其他条件全部相同。查看范围读数时，筛选和排序取高端，只有上界时使用上界值。
+## Topic activity
 
-<a id="proof"></a>
+[Topic counts](topics.md) · [Queries](../data/topics.json) · [Matching paper IDs](../data/matches.csv) · [Counting script](../tools/activity.py)
 
-## 哪些经过独立核验
+The 30 December 2026 [arXiv OAI-PMH](https://info.arxiv.org/help/oa/index.html) snapshot contains **45,326** unique records with a `2612.` identifier and a metadata creation date of 1–30 December. The 61 queries matched **10,196** distinct records. This is a frozen sample. Indexing delays and later revisions can change live results.
 
-目录主数字来自作者的论文、基准文件或文章。我们定位到原文中的表格、段落、图或 PDF 页，核查输入、单位和对照条件。论文绝大部分尚属预印本。没有把 128 项都部署一遍。项目栏只保留核对时能访问的额外入口。没有附代码的条目仍可打开其原始证据。
+Each query matches whole words in the title or abstract after NFKC normalization, case folding and replacement of punctuation with spaces. Each paper counts at most once per topic. Topics overlap. Broad keywords can match background references or miss synonyms. Counts measure research activity and cannot establish product adoption, speed or review quality.
 
-- [SpanSfM](lab.md#span) 重算作者记录的 165 次计时，并将场景完整性纳入统计。
-- [灵巧手](lab.md#pen) 用上游公开评测器执行 2432 次仿真，检验调整效果。改写程序的用时仍取自博客。
-- 其他条目均作资料核验。若使用工程收益做决策，建议在自己的输入、硬件、并发和质量约束下复测。
+New topics outside the snapshot use an explicit evidence link. Only topics with a matching snapshot query receive paper counts. To verify the original sample against local metadata, run `python3 tools/activity.py snapshot.jsonl` with the fields `id`, `created`, `title` and `abstract`.
 
-[回目录](../README.md)　·　[优化后的选题提示词](brief.md)　·　[提交更正](../CONTRIBUTING.md)
+## Verification
+
+Most sources are preprints. Timings belong to the authors unless marked otherwise. [Independent checks](lab.md) cover a reanalysis of 165 SpanSfM runs and 2,432 pen-spinning simulations. The grip-rewrite time comes from the original blog.
