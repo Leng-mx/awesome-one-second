@@ -6,7 +6,7 @@
 
 一次决策之后还有多少动作要执行？这里也记录换工具、换物体和失败后恢复所需的时间。
 
-**18 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)
+**18 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=robot)
 
 | 工作 | 交付结果 | 口径 | 之前 → 现在 |
 |---|---|---|---:|

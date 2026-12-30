@@ -6,7 +6,7 @@
 
 让训练机架、推理服务、沙箱和无线设备更快切换状态。留意一次性编译与首次访问。
 
-**8 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)
+**8 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=systems)
 
 | 工作 | 交付结果 | 口径 | 之前 → 现在 |
 |---|---|---|---:|

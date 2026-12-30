@@ -6,7 +6,7 @@
 
 一段短片、一帧直播和一次操控反馈，对等待的定义各不相同。
 
-**9 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)
+**9 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=video)
 
 | 工作 | 交付结果 | 口径 | 之前 → 现在 |
 |---|---|---|---:|

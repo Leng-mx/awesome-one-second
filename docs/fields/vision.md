@@ -6,7 +6,7 @@
 
 理解一页古籍、一张图片或一段视频。看看哪些计算能从第一次提问留到下一次。
 
-**8 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)
+**8 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=vision)
 
 | 工作 | 交付结果 | 口径 | 之前 → 现在 |
 |---|---|---|---:|

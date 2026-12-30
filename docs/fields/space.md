@@ -6,7 +6,7 @@
 
 一组照片进去，先问拿到的是相机、点云、几何表示，还是已经能换视角的场景。
 
-**18 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)
+**18 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=space)
 
 | 工作 | 交付结果 | 口径 | 之前 → 现在 |
 |---|---|---|---:|

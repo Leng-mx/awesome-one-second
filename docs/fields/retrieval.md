@@ -6,7 +6,7 @@
 
 离线建好索引后能省下什么？并列阅读向量检索、空间关系、音乐搜索与证据补全。
 
-**6 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)
+**6 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=retrieval)
 
 | 工作 | 交付结果 | 口径 | 之前 → 现在 |
 |---|---|---|---:|

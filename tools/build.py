@@ -155,6 +155,8 @@ def field_doc(key, field):
     text = [f'[一秒量级](../../README.md)　/　领域 {num:02}　/　{field["en"]}',
             '<a id="overview"></a>', f'# {field["label"]}',field["intro"],
             f'**{len(rows)} 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)']
+    if BOOK["website"]:
+        text[-1] += f'　·　[在线筛选本领域 ↗]({BOOK["website"]}#field={key})'
     table = ["| 工作 | 交付结果 | 口径 | 之前 → 现在 |","|---|---|---|---:|"]
     for r in rows:
         table.append(f'| [{r["name"]}](#p-{r["id"]}) | {r["task"]} | {r["scope"]} | {clock_md(r)} |')
@@ -187,7 +189,7 @@ def field_doc(key, field):
 
 def topics_doc():
     lines = ["[一秒量级](../README.md)　/　[编辑说明](method.md#interest)", "",
-             "# 这些任务有多少人在研究？", "",
+             "# 哪些任务常被当月研究提及？", "",
              f'数据来自当月 **{BOOK["snapshot_size"]:,}** 条 arXiv 元数据。下表按对应方向提及量排序。同一篇可以命中多个方向。名次只反映所选英文词组的覆盖范围，不能当作开发者人数或产品使用量。', "",
              "[查看匹配式](../data/topics.json)　·　[核对命中编号](../data/matches.csv)　·　[统计方法](method.md#interest)", "",
              "| 方向 | 命中篇数 | 收录 | 代表工作 |", "|---|---:|---:|---|"]
@@ -205,6 +207,8 @@ def methods_doc():
     for n, (route, (head, desc)) in enumerate(ROUTES.items(),1):
         rs = [r for r in RECORDS if r["route"] == route]
         sections += [f'<a id="m{n}"></a>', f'## {n:02}　{route}　·　{len(rs)} 项',f"**{head}** {desc}"]
+        if BOOK["website"]:
+            sections[-1] += f'　[在线筛选 ↗]({BOOK["website"]}#route={route})'
         table = ["| 工作 | 具体做法 | 口径 | 读数 |", "|---|---|---|---:|"]
         for r in rs:
             table.append(f'| [{r["name"]}]({ref(r)}) | {r["method"]} | {r["scope"]} | {escape(now(r))} |')
@@ -213,15 +217,36 @@ def methods_doc():
     return "\n\n".join(sections) + "\n"
 
 
+# Both exports share one column order, including optional values and formatted times.
+COLUMNS = ("id name date updated field topic papers route task scope timing ms lower_ms reading baseline "
+           "before_ms before_reading setup method caveat note source_type title source evidence location resource").split()
+CSV_KEYS = dict.fromkeys(COLUMNS)
+CSV_KEYS.update(field="field_name", topic="topic_name", papers="heat", reading="after",
+                before_reading="prior", source_type="source.type", title="source.title",
+                source="source.url", evidence="source.evidence", location="source.location")
+
+
+def item(r):
+    topic = TOPICS[r["topic"]]
+    return dict(r, field_name=FIELDS[r["field"]]["label"], topic_name=topic["label"],
+                heat=topic["count"], after=now(r), prior=before(r))
+
+
 def export_csv():
     f = io.StringIO(newline="")
-    w = csv.writer(f,lineterminator="\n")
-    w.writerow("id name date updated field topic papers route task scope timing ms lower_ms reading baseline before_ms before_reading setup method caveat note source_type title source evidence location resource".split())
-    for r in RECORDS:
-        t, s = TOPICS[r["topic"]], r["source"]
-        w.writerow([r["id"],r["name"],r["date"],r.get("updated"),FIELDS[r["field"]]["label"],t["label"],t["count"],
-                    r["route"],r["task"],r["scope"],r["timing"],r["ms"],r.get("lower_ms"),now(r),r["baseline"],r["before_ms"],before(r),
-                    r["setup"],r["method"],r["caveat"],r.get("note"),s["type"],s["title"],s["url"],s["evidence"],s["location"],r.get("resource")])
+    w = csv.writer(f, lineterminator="\n")
+    w.writerow(COLUMNS)
+    for record in RECORDS:
+        r = item(record)
+        row = []
+        for col, key in CSV_KEYS.items():
+            value = r
+            for part in (key or col).split("."):
+                value = value.get(part, "")
+            if isinstance(value, str):
+                require(not value.startswith(("=", "+", "-", "@", "\t", "\r")), f"Check CSV cell {r['id']}/{col}")
+            row.append(value)
+        w.writerow(row)
     return "\ufeff" + f.getvalue()
 
 
@@ -251,6 +276,8 @@ def crossing_doc():
 def readme():
     site = f'**[在线检索 ↗]({BOOK["website"]})**　·　' if BOOK["website"] else ""
     n = sum(r["before_ms"] is not None for r in RECORDS)
+    available = sum("resource" in r or r["source"]["type"] == "代码库" for r in RECORDS)
+    browse = f'[其中 {available} 项]({BOOK["website"]}#resource=1)' if BOOK["website"] else f'其中 {available} 项'
     items = ["![One Second · A field guide to near-instant computing](assets/cover.svg)",
         "# 一秒量级",
         site + "[按领域浏览](#fields)　·　[按方法查找](docs/methods.md)　·　[复现实验](docs/lab.md)　·　[八个选题](docs/ideas.md)　·　[数据表](data/projects.csv)",
@@ -289,7 +316,8 @@ def readme():
                 "- **找代价。** 预热、缓存、传感器、计算设备和质量都会改变结论。比如[让助手早开口](docs/fields/speech.md#p-12517)，也可能让用户更晚听到答案。",
                 f'- **查热度。** [这 {len(TOPICS)} 个任务方向](docs/topics.md)附当月论文命中数、匹配规则与编号。这里衡量研究活跃度，不能替代产品用户量。']),
               "## 拿去使用",
-              f'[离线检索页]({REPO}/raw/refs/heads/main/index.html) 是单个 HTML 文件。下载后用浏览器打开，能搜索、筛选和收藏。无需启动服务，收藏仅保存在当前浏览器。' ,
+              f'{browse}可以直接打开代码库、权重或官方项目页。其余条目也都有计时出处。检索页支持组合筛选，点 **↓ CSV** 可以导出当前全部结果，包括尚未展开的项目。收藏仅保存在当前浏览器。',
+              f'需要离线用？在[网页底部]({BOOK["website"] or REPO})选择「下载离线版」，或从[仓库]({REPO}/blob/main/index.html)下载 `index.html`。浏览器打开即可，检索与导出均可离线使用。',
               "[项目 JSON](data/projects.json)　·　[CSV](data/projects.csv)　·　[字段说明](data/README.md)　·　[复算数据](data/lab)　·　[选题提示词](docs/brief.md)　·　[参与整理](CONTRIBUTING.md)",
               "用 Python 3.10+ 在本地核对目录和实验，标准库即可。",
               "~~~sh\npython3 tools/build.py --check\npython3 tools/lab.py\n~~~",
@@ -298,10 +326,8 @@ def readme():
 
 
 def index_page():
-    payload = {"edition": BOOK, "fields": FIELDS, "scopes": SCOPE, "routes": list(ROUTES), "items":[]}
-    for r in RECORDS:
-        t = TOPICS[r["topic"]]
-        payload["items"].append(dict(r, topic_name=t["label"], heat=t["count"], after=now(r), prior=before(r)))
+    payload = {"edition": BOOK, "fields": FIELDS, "scopes": SCOPE, "routes": list(ROUTES),
+               "items": [item(r) for r in RECORDS], "columns": CSV_KEYS}
     web = ROOT / "web"
     def get(name):
         return (web / name).read_text(encoding="utf-8").strip()

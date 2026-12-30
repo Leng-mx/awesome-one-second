@@ -6,7 +6,7 @@
 
 同样是一秒，可以用于轨迹优化、导航决策、推演未来或生成可控的驾驶场景。
 
-**11 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)
+**11 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=planning)
 
 | 工作 | 交付结果 | 口径 | 之前 → 现在 |
 |---|---|---|---:|

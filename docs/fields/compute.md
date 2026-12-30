@@ -6,7 +6,7 @@
 
 先看结果要求。精确求解、筛出不可行输入和尽量找到最优解，应当用不同的尺度评价。
 
-**3 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)
+**3 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=compute)
 
 | 工作 | 交付结果 | 口径 | 之前 → 现在 |
 |---|---|---|---:|

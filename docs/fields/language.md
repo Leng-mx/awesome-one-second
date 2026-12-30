@@ -6,7 +6,7 @@
 
 从整段历史到一个读出结果，时间常花在反复读入信息、整理记忆和生成动作上。
 
-**7 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)
+**7 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=language)
 
 | 工作 | 交付结果 | 口径 | 之前 → 现在 |
 |---|---|---|---:|

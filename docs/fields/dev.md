@@ -6,7 +6,7 @@
 
 一次保存、一次测试、一次工具调用。热点缓存、工作进程和工具外的等待都影响使用感受。
 
-**6 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)
+**6 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=dev)
 
 | 工作 | 交付结果 | 口径 | 之前 → 现在 |
 |---|---|---|---:|

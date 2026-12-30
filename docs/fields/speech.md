@@ -6,7 +6,7 @@
 
 开口早、说完快、转写准是三个目标。首个音频包、完整音频和回答里的结论需要分开看。
 
-**7 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)
+**7 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=speech)
 
 | 工作 | 交付结果 | 口径 | 之前 → 现在 |
 |---|---|---|---:|

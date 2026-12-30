@@ -6,7 +6,7 @@
 
 从高斯拟合、图像合成到手机生图。对比时先对齐分辨率、参考图数量和优化步数。
 
-**8 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)
+**8 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=image)
 
 | 工作 | 交付结果 | 口径 | 之前 → 现在 |
 |---|---|---|---:|

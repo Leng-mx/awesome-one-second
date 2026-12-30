@@ -2,7 +2,7 @@
 
 # 一秒量级
 
-[按领域浏览](#fields)　·　[按方法查找](docs/methods.md)　·　[复现实验](docs/lab.md)　·　[八个选题](docs/ideas.md)　·　[数据表](data/projects.csv)
+**[在线检索 ↗](https://leng-mx.github.io/awesome-one-second/)**　·　[按领域浏览](#fields)　·　[按方法查找](docs/methods.md)　·　[复现实验](docs/lab.md)　·　[八个选题](docs/ideas.md)　·　[数据表](data/projects.csv)
 
 拍完一圈照片，来得及在离开现场前发现漏拍吗？换一支粗一点的笔，灵巧手要从头学会转笔吗？
 
@@ -63,7 +63,9 @@
 
 ## 拿去使用
 
-[离线检索页](https://github.com/Leng-mx/awesome-one-second/raw/refs/heads/main/index.html) 是单个 HTML 文件。下载后用浏览器打开，能搜索、筛选和收藏。无需启动服务，收藏仅保存在当前浏览器。
+[其中 75 项](https://leng-mx.github.io/awesome-one-second/#resource=1)可以直接打开代码库、权重或官方项目页。其余条目也都有计时出处。检索页支持组合筛选，点 **↓ CSV** 可以导出当前全部结果，包括尚未展开的项目。收藏仅保存在当前浏览器。
+
+需要离线用？在[网页底部](https://leng-mx.github.io/awesome-one-second/)选择「下载离线版」，或从[仓库](https://github.com/Leng-mx/awesome-one-second/blob/main/index.html)下载 `index.html`。浏览器打开即可，检索与导出均可离线使用。
 
 [项目 JSON](data/projects.json)　·　[CSV](data/projects.csv)　·　[字段说明](data/README.md)　·　[复算数据](data/lab)　·　[选题提示词](docs/brief.md)　·　[参与整理](CONTRIBUTING.md)
 

@@ -6,7 +6,7 @@
 
 恢复单帧姿态和生成一段连贯动作有不同的输入要求，尤其要看前置条件来自哪里。
 
-**3 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)
+**3 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=motion)
 
 | 工作 | 交付结果 | 口径 | 之前 → 现在 |
 |---|---|---|---:|

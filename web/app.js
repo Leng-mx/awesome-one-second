@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   const $ = id => document.getElementById(id);
-  const {edition, items, fields, scopes, routes} = JSON.parse($('data').textContent);
+  const {edition, items, fields, scopes, routes, columns} = JSON.parse($('data').textContent);
   const repo = edition.repository + '/blob/main/docs/';
   const byId = new Map(items.map(r => [r.id, r]));
   const index = new Map();
@@ -20,7 +20,7 @@
       r.setup, r.method, r.caveat, r.baseline, r.date, r.after, r.prior, r.source.title, r.source.url, r.id === 'weng' ? 'Jiayi Weng WengJiayi Trinkle23897' : '',
       r.resource || '', r.note || '', r.source.type, r.timing, scopes[r.scope]].join('\u0000')));
   }
-  const initial = {q:'',field:'',route:'',scope:'',time:'',sort:'',base:false,saved:false,picks:false,id:''};
+  const initial = {q:'',field:'',route:'',scope:'',time:'',sort:'',base:false,resource:false,saved:false,picks:false,id:''};
   let state = {...initial}, limit = PAGE, timer;
   const el = (tag, cls = '', content = '') => {
     const n = document.createElement(tag);
@@ -71,7 +71,7 @@
       const v = params.get(k);
       if ([...$(k).options].some(o => o.value === v)) state[k] = v;
     }
-    for (const k of ['base','saved','picks']) state[k] = params.get(k) === '1';
+    for (const k of ['base','resource','saved','picks']) state[k] = params.get(k) === '1';
     state.q = params.get('q') || '';
     if (Object.hasOwn(scopes, params.get('scope') || '')) state.scope = params.get('scope');
     const id = params.get('id');
@@ -108,7 +108,7 @@
     for (const k of ['saved','picks']) press($(k),state[k]);
     for (const btn of $('fields').children) press(btn,btn.dataset.value === state.field);
     for (const btn of $('scopes').children) press(btn,btn.dataset.value === state.scope);
-    $('base').checked = state.base;
+    for (const key of ['base','resource']) $(key).checked = state[key];
     if ($('search').value !== state.q) $('search').value = state.q;
     $('saven').textContent = bookmarks.size;
     $('clear').hidden = !Object.keys(initial).some(k => k !== 'id' && !!state[k]);
@@ -120,6 +120,7 @@
       if (state.scope && r.scope !== state.scope) return false;
       if (state.route && r.route !== state.route) return false;
       if (state.base && r.before_ms == null) return false;
+      if (state.resource && !r.resource && r.source.type !== '代码库') return false;
       if (state.saved && !bookmarks.has(r.id)) return false;
       if (state.picks && !pickOrder.has(r.id)) return false;
       if (state.time === 'fast' && r.ms > 1000) return false;
@@ -240,6 +241,8 @@
     $('total').textContent = match.length + ' 项工作' + (state.field ? ' · ' + fields[state.field].label : '');
     $('items').replaceChildren(...match.slice(0,limit).map(rowFor));
     $('empty').hidden = match.length > 0;
+    $('export').hidden = !match.length;
+    $('export').title = '导出全部 ' + match.length + ' 项结果';
     $('empty-title').textContent = state.saved && !bookmarks.size ? '收藏夹还是空的' : '没有符合条件的项目';
     $('empty-note').textContent = state.saved && !bookmarks.size ? '点击项目旁的星号，就能在这里找到它。' : '换一个关键词，或减少筛选条件。';
     const remaining = match.length - limit;
@@ -260,13 +263,35 @@
   $('search').addEventListener('input', e=>change('q',e.target.value));
   for (const k of ['field','route','time','sort']) $(k).addEventListener('change',e=>change(k,e.target.value));
   for (const k of ['saved','picks']) $(k).addEventListener('click',()=>change(k,!state[k]));
-  $('base').addEventListener('change', e=>change('base',e.target.checked));
+  for (const k of ['base','resource']) $(k).addEventListener('change',e=>change(k,e.target.checked));
   for (const k of ['restart','clear']) $(k).addEventListener('click',()=>reset(true));
   $('more').addEventListener('click',()=>{
     const firstNew = limit;
     limit += PAGE;
     render();
     $('items').children[firstNew]?.querySelector('.expand').focus({preventScroll:true});
+  });
+  if (location.protocol === 'file:') $('download').hidden = true;
+  $('export').addEventListener('click', () => {
+    const list = results();
+    if (!list.length) return;
+    const cell = value => {
+      const s = String(value ?? '');
+      return /[",\n\r]/.test(s) ? '"' + s.replaceAll('"','""') + '"' : s;
+    };
+    const keys = Object.entries(columns).map(([key,path]) => (path || key).split('.'));
+    const lines = [Object.keys(columns).join(',')];
+    for (const r of list) {
+      lines.push(keys.map(path => cell(path.reduce((o,k) => o?.[k], r))).join(','));
+    }
+    const url = URL.createObjectURL(new Blob(['\ufeff',lines.join('\n'),'\n'], {type:'text/csv;charset=utf-8'}));
+    const a = el('a');
+    a.href = url;
+    a.download = 'one-second-' + (state.field || 'catalog') + '-' + list.length + '.csv';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url),30000);
   });
   $('back').addEventListener('click',()=>window.scrollTo(0,0));
   $('home').addEventListener('click',e=>{e.preventDefault();reset(false);window.scrollTo(0,0);});

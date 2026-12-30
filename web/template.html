@@ -72,6 +72,7 @@
           <option value="long">超过 3 s</option>
         </select></label>
         <label class="check"><input type="checkbox" id="base">有数字基线</label>
+        <label class="check" title="有额外的项目主页、代码库或权重"><input type="checkbox" id="resource">有项目入口</label>
         <label class="sort"><select id="sort" aria-label="排序">
           <option value="">推荐顺序</option>
           <option value="recent">最新在前</option>
@@ -79,7 +80,7 @@
           <option value="slow">原耗时降序</option>
         </select></label>
       </div>
-      <div class="resultbar"><div><strong id="total" role="status" aria-live="polite"></strong><button id="clear" hidden>重置筛选 ×</button></div>
+      <div class="resultbar"><div><strong id="total" role="status" aria-live="polite"></strong><button id="export" title="下载全部筛选结果" aria-label="下载筛选结果为 CSV">↓ CSV</button><button id="clear" hidden>重置筛选 ×</button></div>
         <span>基线 <i>→</i> 当前用时</span>
       </div>
       <div id="items"></div>
@@ -96,7 +97,7 @@
   <div><a href="[[REPO]]/blob/main/docs/origins.md" target="_blank" rel="noopener">起点专题</a>
   <a href="[[REPO]]/blob/main/docs/lab.md" target="_blank" rel="noopener">复现实验</a>
   <a href="[[REPO]]/blob/main/docs/ideas.md" target="_blank" rel="noopener">实验草案</a>
-  <a href="[[REPO]]/blob/main/data/projects.csv" target="_blank" rel="noopener">CSV 数据</a>
+  <a href="./index.html" id="download" download="one-second-2026-12.html">下载离线版 ↓</a>
   <a href="[[REPO]]/blob/main/docs/topics.md" target="_blank" rel="noopener">活跃度口径</a>
   <a href="[[REPO]]/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">补充工作</a>
   <button id="back">回到顶部 ↑</button></div>

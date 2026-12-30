@@ -6,7 +6,7 @@
 
 从扫描数据重建、分割或融合影像。单次实验的误差指标不能直接证明实际场景可用。
 
-**7 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)
+**7 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=imaging)
 
 | 工作 | 交付结果 | 口径 | 之前 → 现在 |
 |---|---|---|---:|

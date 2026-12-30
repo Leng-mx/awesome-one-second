@@ -6,7 +6,7 @@
 
 从一条光谱到一场风暴，代理模型能把哪些等待留在训练阶段，又需要重新收集哪些数据？
 
-**9 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)
+**9 项**　·　[计时口径](../method.md#clock)　·　[按加速方法选读](../methods.md)　·　[在线筛选本领域 ↗](https://leng-mx.github.io/awesome-one-second/#field=science)
 
 | 工作 | 交付结果 | 口径 | 之前 → 现在 |
 |---|---|---|---:|
