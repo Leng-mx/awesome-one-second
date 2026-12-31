@@ -132,6 +132,7 @@ def table(rows, prefix="docs/"):
 
 def readme():
     added, batch = next(iter(by_intake().items()))
+    duration = load("film")["duration"]
     groups = defaultdict(list)
     for key, field in FIELDS.items():
         groups[field["group"]].append(f'[{field["label"]}](#{section(key)})')
@@ -140,7 +141,7 @@ def readme():
         '<img align="right" width="64" height="64" src="assets/mark.svg" alt="">',
         f'# {BOOK["name"]}',
         "A curated list of papers and projects that cut latency to milliseconds or a few seconds.",
-        f'**[Explore the list]({SITE})** · [Watch the film · 54s]({SITE}#film=1) · '
+        f'**[Explore the list]({SITE})** · [Watch the film · {duration}s]({SITE}#film=1) · '
         f'[Latency map]({SITE}#view=map) · [Compare 3D]({SITE}#compare=45186,29510,spansfm)',
         '[Latest additions](docs/recent.md) · [Subsecond tasks](docs/crossing.md) · '
         '[CSV](data/projects.csv) · [Contribute](CONTRIBUTING.md)',
@@ -279,14 +280,17 @@ def item(r):
                 added=r.get("added", SNAPSHOT), resource_label=resource_label(r["resource"]) if "resource" in r else None)
 
 
-def export_csv():
+def export_csv(records=None, columns=COLUMNS):
+    if records is None:
+        records = RECORDS
     f = io.StringIO(newline="")
     w = csv.writer(f, lineterminator="\n")
-    w.writerow(COLUMNS)
-    for record in RECORDS:
+    w.writerow(columns)
+    for record in records:
         r = item(record)
         row = []
-        for col, key in CSV_KEYS.items():
+        for col in columns:
+            key = CSV_KEYS[col]
             value = r
             for part in (key or col).split("."):
                 value = value.get(part, "")
@@ -301,51 +305,110 @@ def film_cases(film):
     """The published film is a dated selection. Later fields can join the live list."""
     cutoff = day(film["edition"])
     require(cutoff <= day(BOOK["through"]), "Film date is after the catalog date")
+    require(0 < film["outro"] < film["reflection"] < film["question"] < film["duration"],
+            "Invalid closing sequence")
     by_id = {r["id"]: r for r in RECORDS}
     rows, seen, start = [], set(), 0
     for cue in film["chapters"]:
         require(start < cue["at"] < film["outro"] < film["duration"], "Invalid film times")
         start = cue["at"]
         r = by_id.get(cue["id"])
-        require(r and day(r["date"]) <= cutoff, "Unknown film project")
+        require(r and day(r.get("added", SNAPSHOT)) <= cutoff, "Unknown film project")
         require(r["field"] not in seen, "Duplicate film chapter")
-        require(r["before_ms"] and r["timing"] == "Reported", "Missing film comparison")
+        require(is_film_pair(r), "Missing film comparison")
         seen.add(r["field"])
         rows.append((start, r))
     require(rows, "Missing film chapters")
     return rows
 
 
+def is_film_pair(r):
+    return (r["before_ms"] is not None and r["timing"] == "Reported"
+            and r.get("baseline_timing", "Reported") == "Reported")
+
+
+def film_sample(film):
+    """Keep later additions out of the film, even if the paper predates the cut."""
+    catalog = [r for r in RECORDS if r.get("added", SNAPSHOT) <= film["edition"]]
+    order = [r["field"] for _, r in film_cases(film)]
+    require(set(order) == {r["field"] for r in catalog}, "Missing field in the film")
+    pairs = [r for r in catalog if is_film_pair(r)]
+    counts = dict(catalog=len(catalog), paired=len(pairs),
+                  before=sum(r["before_ms"] <= 1000 for r in pairs),
+                  after=sum(r["ms"] <= 1000 for r in pairs))
+    require(counts == film["sample"], "Film totals disagree with the dated catalog")
+    # Order exactly as the dots on screen, top to bottom and then left to right.
+    return sorted(pairs, key=lambda r: (order.index(r["field"]), r["before_ms"] > 1000,
+                                        r["ms"] > 1000, r["ms"]))
+
+
+def film_csv():
+    columns = "id field name scope task baseline before_ms ms setup caveat source evidence".split()
+    return export_csv(film_sample(load("film")), columns)
+
+
 def film_doc():
     film = load("film")
     rows = film_cases(film)
+    sample = film_sample(film)
+    stats = film["sample"]
     lines = [
         "[Awesome One Second](../README.md#fields) / [Timing guide](method.md#clock)", "",
         "# What fits in one second?", "",
         f'[Watch the film]({SITE}#film=1) · {film["duration"]} seconds · {pretty(film["edition"])}', "",
         f"[![Watch the project film](../assets/film-cover.jpg)]({SITE}#film=1)", "",
-        f"Each of the {len(rows)} chapters follows one project. The orange line marks one second "
-        "on a logarithmic scale. The comparisons use the authors’ workloads and hardware. "
-        "The drawings illustrate the tasks.", "",
-        "Timecodes open the player at a chapter. Project names link to the setup and trade-offs. "
-        "Result times link to the original measurements.", "",
-        "| Start | Field | Project | Scope | Baseline → Result |", "|:---|:---|:---|:---|---:|",
+        f'[All {len(rows)} fields]({SITE}#film=overview) · [Time to try again]({SITE}#film=reflection) · '
+        f'[Closing question]({SITE}#film=question) · [Download the comparisons](../data/film-comparisons.csv)', "",
+        "## From 13 minutes to less than a second", "",
+        "With camera poses supplied, the original 3D Gaussian Splatting method takes 820 seconds to fit a scene. "
+        "InstantGS takes 600 milliseconds on its fast preset. These are means over nine scenes. "
+        "The [benchmark](fields/space.md#p-29510) also reports a small drop in image quality. "
+        "The cottage is a point-cloud illustration.", "",
+        f"## {len(rows)} fields, one example each", "",
+        "An open circle marks the baseline. A blue dot moves to the new time. The orange line marks one second "
+        "on a logarithmic scale. Select a timestamp to see the comparison, a project for its setup and trade-offs, "
+        "or a result for the original measurement.", "",
+        "| Cue | Field | Project | Scope | Baseline → Result |", "|:---|:---|:---|:---|---:|",
     ]
     for seconds, r in rows:
         stamp = f"{int(seconds)//60}:{seconds%60:06.3f}"
         lines.append(f'| [{stamp}]({SITE}#film={r["id"]}) | {FIELDS[r["field"]]["label"]} | '
                      f'[{r["name"]}]({ref(r)}) | {SCOPES[r["scope"]]} | {clock_md(r)} |')
-    lines += ["", "## Downloads", "",
+    lines += [
+        "", '<a id="paired"></a>', "", "## How many fit in a second?", "",
+        f'The [overview]({SITE}#film=overview) includes **{stats["paired"]} of {stats["catalog"]} projects** '
+        "with directly reported times for both methods. Each dot represents one project. "
+        "The same dots stay in place as the comparison moves from baseline to result.", "",
+        f'**{stats["before"]} → {stats["after"]}** timings at or below one second across {len(rows)} fields. '
+        "This selection includes full tasks, individual steps, pipeline stages and first outputs. "
+        "The catalog seeks speedups, so these counts describe the selected work. "
+        "Hardware, inputs and quality can differ across comparisons.", "",
+        "| Field | Paired projects | Baseline ≤ 1 s | Result ≤ 1 s |",
+        "|:---|---:|---:|---:|",
+    ]
+    for _, row in rows:
+        field = row["field"]
+        group = [x for x in sample if x["field"] == field]
+        lines.append(f'| [{FIELDS[field]["label"]}](fields/{field}.md) | {len(group)} | '
+                     f'{sum(x["before_ms"] <= 1000 for x in group)} | {sum(x["ms"] <= 1000 for x in group)} |')
+    lines += [
+              f'| **Total** | **{len(sample)}** | **{stats["before"]}** | **{stats["after"]}** |', "",
+              "The [comparison data](../data/film-comparisons.csv) follows the order of the dots, row by row. "
+              "The count excludes approximations, ranges, budgets, estimates, amortized costs and missing baselines.", "",
+              "## What would you try next?", "",
+              "Thirteen minutes and forty seconds is enough time to walk away. Six tenths of a second leaves "
+              "the idea fresh enough to change a setting and try again.", "",
+              "## Downloads", "",
               f"[Landscape MP4]({SITE}assets/one-second.mp4) · "
               f"[Portrait MP4]({SITE}assets/one-second-vertical.mp4) · "
               "[English captions](../assets/one-second.en.vtt)", "",
-              "Original instrumental score created with Sound. Visuals and captions use the December 2026 edition. "
-              "The closing count includes full tasks, steps, first outputs, stages and amortized timings."]
+              "Original instrumental score created with Sound and re-edited for this cut."]
     return "\n".join(lines) + "\n"
 
 
 def index_page():
     film = load("film")
+    runtime = f'{film["duration"] // 60}:{film["duration"] % 60:02d}'
     added, batch = next(iter(by_intake().items()))
     payload = {"film": film, "edition": BOOK, "fields": FIELDS, "scopes": SCOPES, "routes": list(ROUTES),
                "items": [item(r) for r in RECORDS], "columns": CSV_KEYS}
@@ -359,7 +422,7 @@ def index_page():
     styles = get("style.css")+"\n"+get("studio.css")
     parts={"STYLES":styles, "CODE":code, "DATA":blob, "SITE":SITE, "FILM_DATE":pretty(film["edition"]),
            "REPO":REPO,"COUNT":str(len(RECORDS)), "FIELD_COUNT":str(len(FIELDS)),
-           "LATEST_DATE":pretty(added), "LATEST_COUNT":str(len(batch)),
+           "LATEST_DATE":pretty(added), "LATEST_COUNT":str(len(batch)), "RUNTIME":runtime,
            "AS_OF":pretty(BOOK["through"]), "SNAPSHOT":pretty(SNAPSHOT), "CROSSING":str(len(crossing()))}
     result = get("template.html")
     for key,value in parts.items():
@@ -393,7 +456,7 @@ def main():
     print(f"{len(RECORDS)} projects · {len(FIELDS)} categories · {len(TOPICS)} topics · {matched} matching papers")
     outputs = {"README.md":readme(),"docs/crossing.md":crossing_doc(),
                "docs/film.md":film_doc(),"docs/recent.md":recent_doc(),"docs/methods.md":methods_doc(),"docs/topics.md":topics_doc(),
-               "data/projects.csv":export_csv(),"index.html":index_page(),
+               "data/projects.csv":export_csv(), "data/film-comparisons.csv":film_csv(), "index.html":index_page(),
                "assets/mark.svg":art.logo(), "assets/cover.svg":art.cover(RECORDS,FIELDS),"assets/span.svg":art.sceneplot(),
                "assets/pen.svg":art.penplot()}
     outputs.update({f"docs/fields/{k}.md":field_doc(k,d) for k,d in FIELDS.items()})

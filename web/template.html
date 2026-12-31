@@ -48,7 +48,7 @@
       <h1 id="title">What fits in <em>one second?</em></h1>
       <p>Explore [[COUNT]] papers and projects that cut waiting time to milliseconds or a few seconds.</p>
       <div class="quick">
-        <button class="primary" id="watch"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 1.5 15 8 3 14.5Z"/></svg>Watch film <small>0:54</small></button>
+        <button class="primary" id="watch"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 1.5 15 8 3 14.5Z"/></svg>Watch film <small>[[RUNTIME]]</small></button>
         <button id="show-map" class="outline"><svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true"><circle cx="3" cy="12" r="2"/><circle cx="8" cy="5" r="2"/><circle cx="11" cy="15" r="2.5"/><circle cx="16" cy="8" r="2.5"/></svg>Latency map</button>
         <button id="show-demo" class="plain">Compare 3D <span>↗</span></button>
       </div>
@@ -190,7 +190,7 @@
 <dialog id="cinema" aria-labelledby="film-heading">
   <header class="dialog-head">
     <h2 id="film-heading">One <em>Second</em></h2>
-    <span>[[FILM_DATE]] · 00:54</span>
+    <span>[[FILM_DATE]] · [[RUNTIME]]</span>
     <button class="close" aria-label="Close film" autofocus>×</button>
   </header>
   <video controls playsinline preload="none" id="movie" aria-label="Awesome One Second, a tour of the collection"></video>
@@ -198,6 +198,7 @@
   <div class="film-bar">
     <select id="chapter" aria-label="Jump to a chapter"></select>
     <button id="see-record">Open project ↗</button>
+    <a id="film-table" download="Film-comparisons.csv" hidden>Comparisons CSV ↓</a>
     <a id="film-source" target="_blank" rel="noopener noreferrer">Source ↗</a>
     <button id="copy-scene">Copy link</button>
     <a id="film-download" download="One-Second.mp4">MP4 ↓</a>

@@ -149,7 +149,7 @@ dialog::backdrop{background:#020713a8;backdrop-filter:blur(7px)}
 #movie{display:block;width:100%;aspect-ratio:16/9;background:#06090d}
 .film-bar{padding:16px 22px;background:#10131a;font-size:13px;color:#c4cee3;flex-wrap:wrap}
 #chapter{border:1px solid #46536f;background:#181d27;color:#f5f5f5;border-radius:6px;min-height:36px;max-width:100%;padding:0 9px;margin-right:auto;text-overflow:ellipsis}
-#see-record{color:#a5c3ff}
+#see-record,#film-table{color:#a5c3ff}
 #film-note{font-size:13px;padding:14px}
 @media(min-width:1200px){
   .mast h1{font-size:clamp(76px,6.3vw,89px)}
@@ -299,13 +299,19 @@ dialog::backdrop{background:#020713a8;backdrop-filter:blur(7px)}
 #sequence button:hover:after{background:#fff;height:7px}
 #cinema:not(.portrait){width:min(1120px,calc((92dvh - 180px)*16/9))}
 #cinema.portrait{width:min(95vw,max(311px,calc((94dvh - 176px)*9/16)));max-height:96dvh}
-#cinema.portrait .dialog-head{padding:9px 14px;gap:10px}
-#cinema.portrait .dialog-head span{font-size:11px}
-#cinema.portrait .dialog-head h2{font-size:21px}
-#cinema.portrait #movie{aspect-ratio:9/16;max-height:calc(96dvh - 184px);object-fit:contain}
-#cinema.portrait .film-bar{padding:4px 13px 13px;font-size:12px;gap:12px}
+#cinema.portrait .dialog-head{padding:6px 12px;gap:7px}
+#cinema.portrait .dialog-head span{font-size:10px}
+#cinema.portrait .dialog-head h2{font-size:20px;white-space:nowrap}
+/* Leave space for the native controls below the portrait film's footnotes. */
+#cinema.portrait #movie:not(:fullscreen){
+  --picture:min(calc(96dvh - 230px),calc(95vw * 16/9));
+  width:min(100%,calc(var(--picture)*9/16));
+  height:calc(var(--picture) + 52px);
+  margin-inline:auto;aspect-ratio:auto;object-fit:contain;object-position:top
+}
+#cinema.portrait .film-bar{padding:4px 13px 10px;font-size:12px;gap:9px}
 #cinema.portrait #chapter{width:100%}
-#cinema.portrait #see-record{width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+#cinema.portrait :is(#see-record,#film-table){width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
 @media(max-width:660px){
   #paired,#paired tbody,#paired tr,#paired td,#paired th{display:block}
   #paired{width:100%;min-width:0}

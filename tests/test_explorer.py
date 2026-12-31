@@ -2,6 +2,8 @@
 from copy import deepcopy
 from html.parser import HTMLParser
 from pathlib import Path
+import csv
+import io
 import re
 import sys
 import unittest
@@ -80,17 +82,40 @@ class ExplorerTests(unittest.TestCase):
             self.assertIn(row["name"], captions)
             self.assertIn(f'#film={row["id"]}', guide)
             self.assertIn(row["source"]["evidence"], guide)
-        self.assertEqual(len(fields), 18)
-        self.assertEqual(len(re.findall(r"(?m)^00:[^\n]+ --> ", captions)), 24)
-        self.assertIn(" --> 00:00:54.000", captions)
+        self.assertEqual(len(fields), 19)
+        self.assertEqual(len(re.findall(r"(?m)^00:[^\n]+ --> ", captions)), 33)
+        self.assertIn(" --> 00:01:18.000", captions)
+        for key, link in (("outro", "overview"), ("reflection", "reflection"), ("question", "question")):
+            seconds = film[key]
+            self.assertIn(f"00:{int(seconds)//60:02d}:{seconds%60:06.3f} -->", captions)
+            self.assertIn(f"#film={link}", guide)
         for variant in ("", "-vertical"):
             path = ROOT / "assets" / f"one-second{variant}.mp4"
             with path.open("rb") as f:
                 self.assertEqual(f.read(8)[4:], b"ftyp")
             self.assertTrue((path.parent / f"film-cover{variant}.jpg").exists())
 
+    def test_film_overview_matches_export(self):
+        film = catalog.load("film")
+        rows = list(csv.DictReader(io.StringIO(build.film_csv().lstrip("\ufeff"))))
+        self.assertEqual(len(rows), 124)
+        self.assertEqual(len({r["id"] for r in rows}), len(rows))
+        self.assertEqual(list(dict.fromkeys(r["field"] for r in rows)),
+                         [build.FIELDS[r["field"]]["label"] for _, r in build.film_cases(film)])
+        self.assertTrue(all(float(r["before_ms"]) > float(r["ms"]) for r in rows))
+        self.assertEqual(sum(float(r["before_ms"]) <= 1000 for r in rows), 36)
+        self.assertEqual(sum(float(r["ms"]) <= 1000 for r in rows), 109)
+        self.assertEqual({r["scope"] for r in rows}, {"Task", "Step", "Stage", "First output"})
+        film["sample"]["after"] += 1
+        with self.assertRaisesRegex(ValueError, "Film totals"):
+            build.film_sample(film)
+
     def test_invalid_cue_order_and_repeated_fields(self):
         film = catalog.load("film")
+        invalid = deepcopy(film)
+        invalid["question"] = invalid["reflection"]
+        with self.assertRaisesRegex(ValueError, "closing sequence"):
+            build.film_cases(invalid)
         for key in ("at", "id"):
             with self.subTest(key=key):
                 invalid = deepcopy(film)

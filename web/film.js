@@ -4,8 +4,19 @@ function filmPlayer({$, byId, film, edition, openProject, saveURL}) {
   const dialog=$('cinema'), video=$('movie'), select=$('chapter');
   const online=location.protocol!=='file:';
   const assets=(online?'./':edition.website)+'assets/';
-  const chapters=film.chapters.map(({at,id})=>({at,id,label:byId.get(id).field_name}));
-  const choices=[{at:0,label:'Opening'},...chapters,{at:film.outro,label:'The index'}];
+  const asset=name=>assets+name+'?v='+film.edition;
+  const chapters=film.chapters.map(({at,id})=>({at,id,project:id,label:byId.get(id).field_name}));
+  // Shared links pause on a readable frame. Playback starts on the cut.
+  const choices=[
+    {at:0,label:'Opening',project:chapters[0].id},
+    ...chapters,
+    {at:film.outro,id:'overview',label:'All '+chapters.length+' fields',preview:.95},
+    {at:film.reflection,id:'reflection',label:'Time to try again',project:chapters[0].id,preview:.95},
+    {at:film.question,id:'question',label:'Closing question',preview:5.6}
+  ];
+  const projectAt=i=>byId.get(choices[i].project);
+  $('film-table').href=(online?'./':edition.website)+'data/film-comparisons.csv';
+  $('film-table').textContent=film.sample.paired+' comparisons · CSV ↓';
   let current=-1, mark='', videoFrame=0, copied;
   const segments=choices.map((chapter,i)=>{
     const start=Math.floor(chapter.at);
@@ -22,17 +33,22 @@ function filmPlayer({$, byId, film, edition, openProject, saveURL}) {
   function update(i) {
     if (i===current) return;
     current=i;
-    const row=byId.get(choices[i].id);
+    const row=projectAt(i);
     select.value=String(i);
     segments.forEach((b,k)=>{
       b.setAttribute('aria-current',k===i?'step':'false');
       b.classList.toggle('past',k<i);
     });
     $('see-record').hidden=!row;
-    $('film-source').hidden=!row;
+    $('film-table').hidden=!!row;
+    const source=$('film-source');
     if (row) {
       $('see-record').textContent=row.name+' ↗';
-      $('film-source').href=row.source.evidence;
+      source.textContent='Source ↗';
+      source.href=row.source.evidence;
+    } else {
+      source.textContent='Data ↗';
+      source.href=edition.repository+'/blob/main/docs/film.md#paired';
     }
   }
   function sync(time=video.currentTime) {
@@ -48,17 +64,19 @@ function filmPlayer({$, byId, film, edition, openProject, saveURL}) {
   function seek(i,play) {
     update(i);
     mark=choices[i].id||'';
-    video.currentTime=choices[i].at+(i ? .024 : 0);
+    const preview=!play && choices[i].preview;
+    video.currentTime=choices[i].at+(preview || (i ? .024 : 0));
     if (play) video.play().catch(()=>{});
     saveURL();
   }
   function show(start,id) {
+    if (!start) video.pause();
     const tall=matchMedia('(orientation: portrait) and (max-width: 900px)').matches;
     const suffix=tall?'-vertical':'';
     dialog.classList.toggle('portrait',tall);
-    const src=assets+'one-second'+suffix+'.mp4';
+    const src=asset('one-second'+suffix+'.mp4');
     if (video.getAttribute('src')!==src) {
-      video.poster=assets+'film-cover'+suffix+'.jpg';
+      video.poster=asset('film-cover'+suffix+'.jpg');
       video.src=src;
       video.preload='metadata';
       $('film-download').href=src;
@@ -66,7 +84,7 @@ function filmPlayer({$, byId, film, edition, openProject, saveURL}) {
       if (online && !video.querySelector('track')) {
         const captions=document.createElement('track');
         captions.kind='captions';captions.label='English';captions.srclang='en';
-        captions.src=assets+'one-second.en.vtt';
+        captions.src=asset('one-second.en.vtt');
         video.append(captions);
       }
     }
@@ -98,8 +116,8 @@ function filmPlayer({$, byId, film, edition, openProject, saveURL}) {
   dialog.addEventListener('click',e=>{if(e.target===dialog) close();});
   dialog.addEventListener('close',()=>{stop();saveURL();});
   $('see-record').addEventListener('click',()=>{
-    const id=choices[current]?.id;
-    if (id) {close();openProject(id);}
+    const row=projectAt(current);
+    if (row) {close();openProject(row.id);}
   });
   $('copy-scene').addEventListener('click',async()=>{
     const url=edition.website+'#film='+(choices[current]?.id || '1');
