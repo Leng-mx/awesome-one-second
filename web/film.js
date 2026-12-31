@@ -4,7 +4,7 @@ function filmPlayer({$, byId, film, edition, openProject, saveURL}) {
   const dialog=$('cinema'), video=$('movie'), select=$('chapter');
   const online=location.protocol!=='file:';
   const assets=(online?'./':edition.website)+'assets/';
-  const asset=name=>assets+name+'?v='+film.edition+'-'+film.duration;
+  const asset=name=>assets+name+'?v='+film.versions[name];
   // Play the lead-in from the menu. Shared links pause just after the result lands.
   const chapters=film.chapters.map(({start,at,id})=>({
     start,still:at+.024,id,project:id,label:byId.get(id).field_name
@@ -60,7 +60,7 @@ function filmPlayer({$, byId, film, edition, openProject, saveURL}) {
   }
   function frames(_,metadata) {
     if (!dialog.open) return;
-    sync(metadata.mediaTime);
+    if (!video.seeking) sync(metadata.mediaTime);
     videoFrame=video.requestVideoFrameCallback(frames);
   }
   function seek(i,play) {
@@ -87,6 +87,7 @@ function filmPlayer({$, byId, film, edition, openProject, saveURL}) {
         captions.kind='captions';captions.label='English';captions.srclang='en';
         captions.src=asset('one-second.en.vtt');
         video.append(captions);
+        if (captions.track.mode==='disabled') captions.track.mode='hidden';
       }
     }
     if (!dialog.open) dialog.showModal();
@@ -138,8 +139,9 @@ function filmPlayer({$, byId, film, edition, openProject, saveURL}) {
     $('film-note').textContent='The film needs a connection. The catalog, chart and comparisons work offline.';
     $('film-note').hidden=false;
   });
-  video.addEventListener('timeupdate',()=>sync());
-  video.addEventListener('seeked',()=>sync());
+  // currentTime can lead the displayed frame under load. Use only one clock during playback.
+  if (!video.requestVideoFrameCallback) video.addEventListener('timeupdate',()=>sync());
+  video.addEventListener('seeked',()=>{if (video.paused || !video.requestVideoFrameCallback) sync();});
   return {
     restore(params){if (params.has('film')) show(false,params.get('film'));else close();},
     save(params){if (dialog.open) params.set('film',mark||'1');}

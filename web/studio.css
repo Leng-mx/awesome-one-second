@@ -105,6 +105,7 @@ html:has(dialog[open]){overflow:hidden}
 dialog{background:var(--paper);color:var(--ink);border:none;padding:0;max-height:92dvh;max-width:95vw;overscroll-behavior:contain;border-radius:16px;margin:auto;box-shadow:0 13px 98px #02082755}
 dialog[open]{animation:appear .25s ease-out}
 dialog::backdrop{background:#020713a8;backdrop-filter:blur(7px)}
+#cinema::backdrop{background:#020713e0;backdrop-filter:none}
 .dialog-head{position:sticky;top:0;z-index:1;justify-content:space-between;background:var(--paper);border-bottom:1px solid var(--rule);padding:18px 26px;gap:20px}
 .dialog-head h2{margin-right:auto;font:500 30px/1.12 var(--serif);letter-spacing:-1.1px}
 .dialog-head .close{width:35px;height:35px;border-radius:50%;flex:none;border:1px solid var(--edge);font:24px/1 var(--sans);display:grid;place-items:center}

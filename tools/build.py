@@ -5,6 +5,7 @@ import argparse
 from collections import defaultdict
 import csv
 from datetime import timedelta
+from hashlib import sha256
 from html import escape
 import io
 import json
@@ -408,6 +409,11 @@ def film_doc():
 
 def index_page():
     film = load("film")
+    # Edits can share the same date and runtime. Only refresh the assets that changed.
+    media = ("one-second.mp4", "one-second-vertical.mp4", "one-second.en.vtt",
+             "film-cover.jpg", "film-cover-vertical.jpg")
+    film["versions"] = {name: sha256((ROOT / "assets" / name).read_bytes()).hexdigest()[:12]
+                        for name in media}
     runtime = f'{film["duration"] // 60}:{film["duration"] % 60:02d}'
     added, batch = next(iter(by_intake().items()))
     payload = {"film": film, "edition": BOOK, "fields": FIELDS, "scopes": SCOPES, "routes": list(ROUTES),
