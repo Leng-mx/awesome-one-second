@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 import csv
+from datetime import timedelta
 from html import escape
 import io
 import json
@@ -16,6 +17,9 @@ import art
 from catalog import ROOT, ROUTES, SCOPES, DATASETS, day, load, require, verify
 
 BOOK, FIELDS, TOPICS, RECORDS = map(load, DATASETS)
+# Preserve the order of the groups when a new field joins an existing one.
+GROUPS = list(dict.fromkeys(field["group"] for field in FIELDS.values()))
+FIELDS = dict(sorted(FIELDS.items(), key=lambda pair: GROUPS.index(pair[1]["group"])))
 REPO = BOOK["repository"]
 SITE = BOOK["website"]
 SNAPSHOT = BOOK["snapshot_through"]
@@ -24,6 +28,14 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 def project_count(n):
     return f"{n} project" if n == 1 else f"{n} projects"
+
+
+def by_intake():
+    grouped = defaultdict(list)
+    for r in RECORDS:
+        grouped[r.get("added", SNAPSHOT)].append(r)
+    return {k: sorted(grouped[k], key=lambda r: r["date"], reverse=True)
+            for k in sorted(grouped, reverse=True)}
 
 
 def pretty(iso):
@@ -119,6 +131,7 @@ def table(rows, prefix="docs/"):
 
 
 def readme():
+    added, batch = next(iter(by_intake().items()))
     groups = defaultdict(list)
     for key, field in FIELDS.items():
         groups[field["group"]].append(f'[{field["label"]}](#{section(key)})')
@@ -131,7 +144,8 @@ def readme():
         f'[Latency map]({SITE}#view=map) · [Compare 3D]({SITE}#compare=45186,29510,spansfm)',
         '[Latest additions](docs/recent.md) · [Subsecond tasks](docs/crossing.md) · '
         '[CSV](data/projects.csv) · [Contribute](CONTRIBUTING.md)',
-        f'**{len(RECORDS)}** projects · **{len(FIELDS)}** categories · {BOOK["through"]}',
+        f'**{len(RECORDS)}** projects · **{len(FIELDS)}** categories · '
+        f'[{len(batch)} added on {pretty(added)}]({SITE}#batch={added})',
         '<a id="fields"></a>', "## Contents", "\n".join(contents),
         "Project names link to setup details. Results link to original measurements. [Timing guide](docs/method.md#clock)",
     ]
@@ -207,13 +221,11 @@ def crossing_doc():
 
 def recent_doc():
     parts = ["[Awesome One Second](../README.md#fields)", "# Latest additions",
-             f'[Sort by publication date]({SITE}#sort=recent) · [Suggest a project](../CONTRIBUTING.md)']
-    batches = defaultdict(list)
-    for r in RECORDS:
-        batches[r.get("added", SNAPSHOT)].append(r)
-    for added in sorted(batches, reverse=True):
-        batch = sorted(batches[added], key=lambda r: r["date"], reverse=True)
+             f'[Explore the latest additions]({SITE}#batch=latest) · [Sort by publication date]({SITE}#sort=recent) · [Suggest a project](../CONTRIBUTING.md)']
+    for added, batch in by_intake().items():
+        start = day(added) - timedelta(days=29)
         parts += [f"## {pretty(added)} · {project_count(len(batch))}"]
+        parts += [f'Release window {start} to {added} UTC · [Explore these projects]({SITE}#batch={added})']
         lines = ["| Published | Project | Category | Baseline → Result | Scope |", "|:---|:---|:---|---:|:---|"]
         for r in batch:
             lines.append(f'| {r["date"]} | [{r["name"]}]({ref(r)}) | {FIELDS[r["field"]]["label"]} | {clock_md(r)} | {r["scope"]} |')
@@ -334,6 +346,7 @@ def film_doc():
 
 def index_page():
     film = load("film")
+    added, batch = next(iter(by_intake().items()))
     payload = {"film": film, "edition": BOOK, "fields": FIELDS, "scopes": SCOPES, "routes": list(ROUTES),
                "items": [item(r) for r in RECORDS], "columns": CSV_KEYS}
     web = ROOT / "web"
@@ -346,6 +359,7 @@ def index_page():
     styles = get("style.css")+"\n"+get("studio.css")
     parts={"STYLES":styles, "CODE":code, "DATA":blob, "SITE":SITE, "FILM_DATE":pretty(film["edition"]),
            "REPO":REPO,"COUNT":str(len(RECORDS)), "FIELD_COUNT":str(len(FIELDS)),
+           "LATEST_DATE":pretty(added), "LATEST_COUNT":str(len(batch)),
            "AS_OF":pretty(BOOK["through"]), "SNAPSHOT":pretty(SNAPSHOT), "CROSSING":str(len(crossing()))}
     result = get("template.html")
     for key,value in parts.items():

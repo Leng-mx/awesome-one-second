@@ -6,9 +6,26 @@
 
 Model serving, distributed workloads, agent sandboxes and databases.
 
-**8 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=systems) · [Timing definitions](../method.md#clock)
+**9 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=systems) · [Timing definitions](../method.md#clock)
 
-[Moodist](#p-45769) · [RSInfer](#p-05815) · [AgentENV](#p-35218) · [ESP (O₃)](#p-27524) · [Anydev-Auto](#p-10445) · [Yucca](#p-14394) · [Picobox](#p-16603) · [MirrorDesk (Eidolon)](#p-21689)
+[AgentSession](#p-48137) · [Moodist](#p-45769) · [RSInfer](#p-05815) · [AgentENV](#p-35218) · [ESP (O₃)](#p-27524) · [Anydev-Auto](#p-10445) · [Yucca](#p-14394) · [Picobox](#p-16603) · [MirrorDesk (Eidolon)](#p-21689)
+
+<a id="p-48137"></a>
+
+## AgentSession
+
+[AgentSession: A Session Protocol for Low-Overhead LLM Agent Serving](https://arxiv.org/abs/2612.48137v1) · 2026-12-30
+
+| Metric | Benchmark |
+|:---|:---|
+| First output | Get the first token of a follow-up turn with 38k tokens of history |
+| Time | 390 ms → [**253.2 ms**](https://arxiv.org/html/2612.48137v1#S6.SS1) |
+| Baseline | Resend the full conversation directly |
+| Setup | Qwen4-35B-A3B in BF16 on one A100 80 GB. Median over two rounds of two turns, with loopback networking. |
+| Method | Send just the new message and splice it into the token history already held by the serving engine. |
+| Trade-offs | A cold start with 38,410 tokens takes 2.812 s. This measurement covers the wait for the first token of a warm turn. |
+
+[Paper](https://arxiv.org/abs/2612.48137v1) · [Section 6.1, variants A and C](https://arxiv.org/html/2612.48137v1#S6.SS1) · [LLM serving](../topics.md#t-serving) · [↑ Index](#overview)
 
 <a id="p-45769"></a>
 

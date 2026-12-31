@@ -6,9 +6,26 @@
 
 Synthesis, style transfer, colorization and image fitting.
 
-**8 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=image) · [Timing definitions](../method.md#clock)
+**9 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=image) · [Timing definitions](../method.md#clock)
 
-[FoldGI](#p-22691) · [DreamLite2](#p-12225) · [RnV](#p-12476) · [One-Step Inversion](#p-17929) · [PixelPrism](#p-27478) · [ColorMF](#p-46793) · [ML-2DGS](#p-05695) · [GaussLM](#p-03592)
+[Crumple](#p-47361) · [FoldGI](#p-22691) · [DreamLite2](#p-12225) · [RnV](#p-12476) · [One-Step Inversion](#p-17929) · [PixelPrism](#p-27478) · [ColorMF](#p-46793) · [ML-2DGS](#p-05695) · [GaussLM](#p-03592)
+
+<a id="p-47361"></a>
+
+## Crumple
+
+[Photorealism Is Overrated: Cheap 2.5D Synthesis Matches Path-Traced Rendering for SKU Recognition from Thumbnails](https://arxiv.org/abs/2612.47361v1) · 2026-12-29
+
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Render 14 matched training views from a product thumbnail |
+| Time | 16 s → [**3.6 s**](https://arxiv.org/html/2612.47361v1#S5.SS2.SSS0.Px1.p1.1) |
+| Baseline | Path tracing the same sheets |
+| Setup | Blender rasterization and path tracing with identical crumpled sheets and viewpoints, including startup. The rendering setup uses a Tesla T4. |
+| Method | Deform a textured sheet from the product silhouette and rasterize it under varied lights and rotations. |
+| Trade-offs | This is the whole 14-view set. The path-traced images give the DINOv3 classifier a 0.1 percentage point advantage over five seeds. |
+
+[Paper](https://arxiv.org/abs/2612.47361v1) · [Repo](https://github.com/snap2insight/sku-render-bench) · [Section 5.2, matched renderers](https://arxiv.org/html/2612.47361v1#S5.SS2.SSS0.Px1.p1.1) · [Retail product recognition](../topics.md#t-retail) · [↑ Index](#overview)
 
 <a id="p-22691"></a>
 

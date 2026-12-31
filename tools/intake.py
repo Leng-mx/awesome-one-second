@@ -11,7 +11,7 @@ import subprocess
 import sys
 from urllib.parse import urlencode
 
-from catalog import DATA, DATASETS, ROOT, day, load, require, source_key, verify
+from catalog import DATA, DATASETS, ROOT, check_identities, day, load, project_key, require, verify
 
 
 def plan(as_of, edition):
@@ -32,6 +32,10 @@ def plan(as_of, edition):
     print("Check project releases and technical blogs for other original benchmarks.")
 
 
+def label_key(label):
+    return project_key(label.replace("&", " and "))
+
+
 def classify(value, definitions, kind):
     """Resolve existing keys or add a new category or topic from its inline definition."""
     if isinstance(value, str):
@@ -42,7 +46,7 @@ def classify(value, definitions, kind):
     slug = value.get("key", re.sub(r"[^a-z0-9]+", "-", name.casefold()).strip("-"))
     require(re.fullmatch("[a-z0-9]+(?:-[a-z0-9]+)*", slug), f"Invalid {kind} slug")
     for key, definition in definitions.items():
-        if definition["label"].casefold() == name.casefold():
+        if label_key(definition["label"]) == label_key(name):
             require("key" not in value or key == slug, f"Conflicting {kind} key for {name}")
             return key
     require(slug not in definitions, f"Duplicate {kind} key {slug}")
@@ -51,26 +55,27 @@ def classify(value, definitions, kind):
     return slug
 
 
-def merge(data, additions, as_of):
+def merge(data, additions, as_of, *, skipped=None):
+    """Strict by default. Supply a list to collect and omit known methods."""
     edition, fields, topics, projects = deepcopy(data)
     require(day(edition["through"]) <= as_of, "Review precedes the last accepted batch")
-    require(isinstance(additions, list) and additions, "Expected a nonempty JSON array")
-    sources = {source_key(r["source"]["url"]) for r in projects}
-    ids = {r["id"] for r in projects}
+    require(isinstance(additions, list) and (additions or skipped is not None), "Expected a nonempty JSON array")
+    identities = check_identities(projects)
     accepted = []
     for r in deepcopy(additions):
-        key = source_key(r["source"]["url"])
-        require(key not in sources, f'Duplicate source for {r["id"]}')
-        require(r["id"] not in ids, f'Duplicate ID {r["id"]}')
+        duplicate = identities.register(r)
+        if duplicate:
+            require(skipped is not None, duplicate)
+            skipped.append(duplicate)
+            continue
         require(as_of - timedelta(days=29) <= day(r["date"]) <= as_of,
                 f'{r["id"]} outside the 30-day review window')
         r["field"] = classify(r["field"], fields, "field")
         r["topic"] = classify(r["topic"], topics, "topic")
         r["added"] = as_of.isoformat()
         accepted.append(r)
-        ids.add(r["id"])
-        sources.add(key)
-    edition["through"] = as_of.isoformat()
+    if accepted:
+        edition["through"] = as_of.isoformat()
     return edition, fields, topics, projects + accepted
 
 
@@ -100,19 +105,27 @@ def main():
     parser.add_argument("batch", nargs="?", type=Path, help="JSON array of manually reviewed projects")
     parser.add_argument("--as-of", type=day, help="Review date, defaults to today in UTC")
     parser.add_argument("--apply", action="store_true", help="Write validated projects and rebuild")
+    parser.add_argument("--skip-known", action="store_true", help="Report and omit known methods and repeated results")
     args = parser.parse_args()
     today = datetime.now(timezone.utc).date()
     as_of = args.as_of or today
     data = tuple(map(load, DATASETS))
     if not args.batch:
-        require(not args.apply, "Supply a batch file to import")
+        require(not (args.apply or args.skip_known), "Supply a batch file to import")
         plan(as_of, data[0])
         return
     require(not args.apply or as_of <= today, "Cannot publish a future review")
     additions = json.loads(args.batch.read_text(encoding="utf-8"))
-    merged = merge(data, additions, as_of)
+    skipped = [] if args.skip_known else None
+    merged = merge(data, additions, as_of, skipped=skipped)
     verify(*merged)
-    count = len(additions)
+    if skipped:
+        for reason in skipped:
+            print("Skipped", reason)
+    count = len(merged[3]) - len(data[3])
+    if not count:
+        print("No new projects. Catalog unchanged.")
+        return
     print(f"Validated {count} {'addition' if count == 1 else 'additions'} for {as_of}")
     for key in merged[1].keys() - data[1].keys():
         print("New category", key, merged[1][key]["label"])

@@ -303,5 +303,20 @@
     "label": "World models",
     "pattern": "world (?:models?|modeling|action models?)|action conditioned video|interactive video generation",
     "count": 777
+  },
+  "retail": {
+    "label": "Retail product recognition",
+    "signal": "RPC benchmark for automatic product checkout",
+    "evidence": "https://arxiv.org/abs/1901.07249"
+  },
+  "listing": {
+    "label": "Directory listing",
+    "signal": "lsd passed 16,000 GitHub stars by December 2026",
+    "evidence": "https://github.com/lsd-rs/lsd"
+  },
+  "checkpoints": {
+    "label": "MicroVM snapshots",
+    "signal": "Firecracker passed 38,000 GitHub stars by December 2026",
+    "evidence": "https://github.com/firecracker-microvm/firecracker"
   }
 }

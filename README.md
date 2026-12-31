@@ -8,7 +8,7 @@ A curated list of papers and projects that cut latency to milliseconds or a few 
 
 [Latest additions](docs/recent.md) · [Subsecond tasks](docs/crossing.md) · [CSV](data/projects.csv) · [Contribute](CONTRIBUTING.md)
 
-**144** projects · **18** categories · 2026-12-30
+**156** projects · **19** categories · [12 added on 31 Dec 2026](https://leng-mx.github.io/awesome-one-second/#batch=2026-12-31)
 
 <a id="fields"></a>
 
@@ -17,7 +17,7 @@ A curated list of papers and projects that cut latency to milliseconds or a few 
 - **Vision** · [3D Reconstruction](#cat-space) · [Image Generation & Editing](#cat-image) · [Video & World Models](#cat-video) · [Vision & OCR](#cat-vision)
 - **Robotics** · [Human Motion](#cat-motion) · [Robot Manipulation](#cat-robot) · [Planning & Navigation](#cat-planning)
 - **Language** · [Speech & Audio](#cat-speech) · [Language Models & Agents](#cat-language) · [Search & Retrieval](#cat-retrieval)
-- **Engineering** · [Developer Tools](#cat-dev) · [Systems & Inference](#cat-systems) · [Electronic Design](#cat-eda) · [Networking](#cat-networks)
+- **Engineering** · [Developer Tools](#cat-dev) · [Systems & Inference](#cat-systems) · [Electronic Design](#cat-eda) · [Networking](#cat-networks) · [File Systems & Storage](#cat-storage)
 - **Science** · [Computational Imaging](#cat-imaging) · [Scientific Computing](#cat-science) · [Optimization](#cat-compute) · [Geospatial Analysis](#cat-geo)
 
 Project names link to setup details. Results link to original measurements. [Timing guide](docs/method.md#clock)
@@ -28,6 +28,8 @@ Project names link to setup details. Results link to original measurements. [Tim
 
 | Project | Task | Baseline → Result | Links |
 |:---|:---|---:|:---|
+| [NeRF plane reader](docs/fields/space.md#p-49149) | Locate an object in a trained Tri-MipRF scene | 449.7 ms → [**11.5 ms**](https://arxiv.org/html/2612.49149v1#A1.T3) | [Paper](https://arxiv.org/abs/2612.49149v1) |
+| [Afterfield](docs/fields/space.md#p-afterfield) | Display the first Gaussian map after starting an iPhone scan `First output` | [**170 ms**](https://github.com/Sixxxb/Afterfield/blob/256cd9938e43d39c3a8e4ed17c18b9ab03bae096/README.md#L85-L95) | [Repo](https://github.com/Sixxxb/Afterfield) |
 | [FlashSfM](docs/fields/space.md#p-45186) | Train a 3D Gaussian scene from photos (warm start) | 349 s → [**950 ms**](https://arxiv.org/html/2612.45186v1#S4.T4) | [Paper](https://arxiv.org/abs/2612.45186v1) · [Repo](https://github.com/harryzhangzhx/FlashSfM) |
 | [InstantGS](docs/fields/space.md#p-29510) | Fit 3D Gaussians to posed images | 820 s → [**600 ms**](https://arxiv.org/html/2612.29510v1#S4.T1) | [Paper](https://arxiv.org/abs/2612.29510v1) · [Repo](https://github.com/jonggul2/InstantGS) |
 | [SpanSfM](docs/fields/space.md#p-spansfm) | Recover poses and a point cloud from calibrated photos | [**1.847 s**](https://github.com/Leng-mx/SpanSfM/blob/8ededd9a184532a3354485581c2ccac3c1fc51c8/benchmarks/results/README.md#latency) | [Repo](https://github.com/Leng-mx/SpanSfM) |
@@ -55,6 +57,7 @@ Project names link to setup details. Results link to original measurements. [Tim
 
 | Project | Task | Baseline → Result | Links |
 |:---|:---|---:|:---|
+| [Crumple](docs/fields/image.md#p-47361) | Render 14 matched training views from a product thumbnail | 16 s → [**3.6 s**](https://arxiv.org/html/2612.47361v1#S5.SS2.SSS0.Px1.p1.1) | [Paper](https://arxiv.org/abs/2612.47361v1) · [Repo](https://github.com/snap2insight/sku-render-bench) |
 | [FoldGI](docs/fields/image.md#p-22691) | Fit 2D Gaussians to an image | 2.6 s → [**220 ms**](https://arxiv.org/html/2612.22691v1#S4.T2) | [Paper](https://arxiv.org/abs/2612.22691v1) |
 | [DreamLite2](docs/fields/image.md#p-12225) | Generate a 1024 × 1024 image on an iPhone | [**1.926 s**](https://arxiv.org/html/2612.12225v1#S5.T6) | [Paper](https://arxiv.org/abs/2612.12225v1) · [Project](https://echrao.github.io/DreamLite2/) |
 | [RnV](docs/fields/image.md#p-12476) | Transfer makeup between portraits | 5.92 s → [**630 ms**](https://arxiv.org/html/2612.12476v1#S4.T3) | [Paper](https://arxiv.org/abs/2612.12476v1) · [Project](https://csbowei.github.io/RnV) |
@@ -148,6 +151,7 @@ Project names link to setup details. Results link to original measurements. [Tim
 
 | Project | Task | Baseline → Result | Links |
 |:---|:---|---:|:---|
+| [ST-Planner](docs/fields/planning.md#p-48026) | Replan a ground vehicle’s path among moving obstacles `Step` | 15.74 ms → [**6.78 ms**](https://arxiv.org/html/2612.48026v1#S5.T2) | [Paper](https://arxiv.org/abs/2612.48026v1) |
 | [Frozen Eyes](docs/fields/planning.md#p-06637) | Plan a Push-T move between two images | 131.8 s → [**632 ms**](https://arxiv.org/html/2612.06637v1#S7.T9) | [Paper](https://arxiv.org/abs/2612.06637v1) |
 | [R-HDLO](docs/fields/planning.md#p-11634) | Replan a flexible hose route `Step` | 302.6 s → [**≈ 1.07 s**](https://arxiv.org/html/2612.11634v1#S5.SS3.p3.1) | [Paper](https://arxiv.org/abs/2612.11634v1) · [Project](https://routing-hose.github.io/) |
 | [DexReach](docs/fields/planning.md#p-17331) | Plan a collision-free reach into a box | 14.55 s → [**600 ms**](https://arxiv.org/html/2612.17331v1#S6.T6) | [Paper](https://arxiv.org/abs/2612.17331v1) |
@@ -170,6 +174,8 @@ Project names link to setup details. Results link to original measurements. [Tim
 
 | Project | Task | Baseline → Result | Links |
 |:---|:---|---:|:---|
+| [Warp STT](docs/fields/speech.md#p-warp-stt) | Return the first transcript token from a WebAssembly recognizer `First output` | 216 ms → [**13.3 ms**](https://github.com/chuanqisun/warp-stt/blob/c146aa55453c7d89af10c7c3fedb2a894d9d4373/README.md#L130-L159) | [Repo](https://github.com/chuanqisun/warp-stt) |
+| [Warp TTS](docs/fields/speech.md#p-warp-tts) | Emit the first audio chunk of a short English phrase `First output` | 43.41 ms → [**0.64 ms**](https://github.com/chuanqisun/warp-tts/blob/bd12d893f28ecc2d83911bc73525027ec2b8c43c/README.md#L121-L133) | [Repo](https://github.com/chuanqisun/warp-tts) |
 | [PACT-TTS](docs/fields/speech.md#p-43749) | Synthesize a complete long-form English passage | 6.83 s → [**630 ms**](https://arxiv.org/html/2612.43749v1#S4.T1) | [Paper](https://arxiv.org/abs/2612.43749v1) |
 | [Sophon-Realtime v2](docs/fields/speech.md#p-12517) | Start speaking after the user finishes `First output` | 5.58 s → [**1.22 s**](https://arxiv.org/html/2612.12517v1#S8.T6) | [Paper](https://arxiv.org/abs/2612.12517v1) · [Repo](https://github.com/adventists-ai/sophon-realtime) |
 | [Spero-1](docs/fields/speech.md#p-08475) | Deliver the first packet of synthesized English `First output` | 2.044 s → [**318 ms**](https://arxiv.org/html/2612.08475v1#S10.T12) | [Paper](https://arxiv.org/abs/2612.08475v1) · [Repo](https://github.com/0daycloud/spero-1) |
@@ -237,6 +243,7 @@ Project names link to setup details. Results link to original measurements. [Tim
 
 | Project | Task | Baseline → Result | Links |
 |:---|:---|---:|:---|
+| [AgentSession](docs/fields/systems.md#p-48137) | Get the first token of a follow-up turn with 38k tokens of history `First output` | 390 ms → [**253.2 ms**](https://arxiv.org/html/2612.48137v1#S6.SS1) | [Paper](https://arxiv.org/abs/2612.48137v1) |
 | [Moodist](docs/fields/systems.md#p-45769) | Reshard 671B model weights across racks | 16.08 s → [**496 ms**](https://arxiv.org/html/2612.45769v1#S4.T3) | [Paper](https://arxiv.org/abs/2612.45769v1) · [Repo](https://github.com/facebookresearch/moodist) |
 | [RSInfer](docs/fields/systems.md#p-05815) | Deploy an inference scheduler code change | 70.89 s → [**1.53 s**](https://arxiv.org/html/2612.05815v1#A5.T6) | [Paper](https://arxiv.org/abs/2612.05815v1) · [Repo](https://github.com/open-agent-infra/RSInfer) |
 | [AgentENV](docs/fields/systems.md#p-35218) | Start an executable sandbox for a coding agent | 3.22 s → [**590 ms**](https://arxiv.org/html/2612.35218v1#S8.SS2.SSS0.Px4.p1.1) | [Paper](https://arxiv.org/abs/2612.35218v1) |
@@ -272,12 +279,25 @@ Project names link to setup details. Results link to original measurements. [Tim
 
 [↑ Contents](#fields)
 
+<a id="cat-storage"></a>
+
+## File Systems & Storage
+
+| Project | Task | Baseline → Result | Links |
+|:---|:---|---:|:---|
+| [blsd](docs/fields/storage.md#p-blsd) | List 100,000 files in long format and pipe the output | 5.35453 s → [**746.56 ms**](https://github.com/stolinski/blsd/blob/74ac3e258143ca48e1bbe8d625f668f3d75c143d/BENCHMARKS.md#L21-L35) | [Repo](https://github.com/stolinski/blsd) |
+| [TachyonVM](docs/fields/storage.md#p-tachyonvm) | Write a full snapshot of a paused Linux microVM | 339.353 ms → [**20.844 ms**](https://github.com/ashleyrudland/TachyonVM/blob/1bf9df69ce3115e86217916b4a3a0d01c780cd21/results/linux/http-release.md#L5-L16) | [Repo](https://github.com/ashleyrudland/TachyonVM) |
+
+[↑ Contents](#fields)
+
 <a id="cat-imaging"></a>
 
 ## Computational Imaging
 
 | Project | Task | Baseline → Result | Links |
 |:---|:---|---:|:---|
+| [MarisSim](docs/fields/imaging.md#p-48631) | Simulate a single-band forward-looking sonar ping `Step` | [**6.45 ms**](https://arxiv.org/html/2612.48631v1#S4.T3) | [Paper](https://arxiv.org/abs/2612.48631v1) · [Repo](https://github.com/wusuosi/MarisSim) |
+| [COWLS U-Net](docs/fields/imaging.md#p-48100) | Separate lens, source and field light in a four-band JWST image `Stage` | [**8.5 ms**](https://arxiv.org/html/2612.48100v1#S5) | [Paper](https://arxiv.org/abs/2612.48100v1) |
 | [SegLite-CT](docs/fields/imaging.md#p-32524) | Segment 117 structures in a whole-body CT | 13.5 s → [**550 ms**](https://arxiv.org/html/2612.32524v1#S3.T2) | [Paper](https://arxiv.org/abs/2612.32524v1) · [Repo](https://github.com/uw-rad-mitrp/seglite-ct) |
 | [GenGR](docs/fields/imaging.md#p-22206) | Build a continuous cardiac MRI from sparse slices | 17 s → [**270 ms**](https://arxiv.org/html/2612.22206v1#S4.T1) | [Paper](https://arxiv.org/abs/2612.22206v1) |
 | [S-GRS](docs/fields/imaging.md#p-12525) | Rebin 90 fan-beam CT views to 180 parallel views `Stage` | 637 s → [**69 ms**](https://arxiv.org/html/2612.12525v1#S4.T11) | [Paper](https://arxiv.org/abs/2612.12525v1) |
@@ -294,6 +314,7 @@ Project names link to setup details. Results link to original measurements. [Tim
 
 | Project | Task | Baseline → Result | Links |
 |:---|:---|---:|:---|
+| [STATE](docs/fields/science.md#p-48897) | Estimate tsunami arrival times at 14 sites in the Banda Arc | 148.36 s → [**580 ms**](https://arxiv.org/html/2612.48897v1#S4.T2) | [Paper](https://arxiv.org/abs/2612.48897v1) |
 | [AmoRET](docs/fields/science.md#p-06445) | Infer a hot Jupiter’s atmosphere from a spectrum | ≈ 30 min → [**50 ms**](https://arxiv.org/html/2612.06445v1#S3.SS3.SSS3.p3.1) | [Paper](https://arxiv.org/abs/2612.06445v1) |
 | [Physics Dogma](docs/fields/science.md#p-23728) | Simulate a grasp and drop with five impacts | 190.82 s → [**2.915 s**](https://arxiv.org/html/2612.23728v1#Sx1.SS7.SSS0.Px2.p1.1) | [Paper](https://arxiv.org/abs/2612.23728v1) |
 | [NG-RC](docs/fields/science.md#p-07658) | Retrain a day-ahead electricity price forecaster | 86.33 s → [**720 ms**](https://arxiv.org/html/2612.07658v1#Sx2.T2) | [Paper](https://arxiv.org/abs/2612.07658v1) |

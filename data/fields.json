@@ -88,5 +88,10 @@
     "label": "Geospatial Analysis",
     "group": "Science",
     "description": "Spatial queries, trajectory indexing and location monitoring"
+  },
+  "storage": {
+    "label": "File Systems & Storage",
+    "group": "Engineering",
+    "description": "Directory operations, file I/O and checkpoint storage"
   }
 }

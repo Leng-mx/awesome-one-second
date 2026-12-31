@@ -2,9 +2,30 @@
 
 # Latest additions
 
-[Sort by publication date](https://leng-mx.github.io/awesome-one-second/#sort=recent) · [Suggest a project](../CONTRIBUTING.md)
+[Explore the latest additions](https://leng-mx.github.io/awesome-one-second/#batch=latest) · [Sort by publication date](https://leng-mx.github.io/awesome-one-second/#sort=recent) · [Suggest a project](../CONTRIBUTING.md)
+
+## 31 Dec 2026 · 12 projects
+
+Release window 2026-12-02 to 2026-12-31 UTC · [Explore these projects](https://leng-mx.github.io/awesome-one-second/#batch=2026-12-31)
+
+| Published | Project | Category | Baseline → Result | Scope |
+|:---|:---|:---|---:|:---|
+| 2026-12-31 | [Warp STT](fields/speech.md#p-warp-stt) | Speech & Audio | 216 ms → [**13.3 ms**](https://github.com/chuanqisun/warp-stt/blob/c146aa55453c7d89af10c7c3fedb2a894d9d4373/README.md#L130-L159) | First output |
+| 2026-12-30 | [STATE](fields/science.md#p-48897) | Scientific Computing | 148.36 s → [**580 ms**](https://arxiv.org/html/2612.48897v1#S4.T2) | Task |
+| 2026-12-30 | [NeRF plane reader](fields/space.md#p-49149) | 3D Reconstruction | 449.7 ms → [**11.5 ms**](https://arxiv.org/html/2612.49149v1#A1.T3) | Task |
+| 2026-12-30 | [AgentSession](fields/systems.md#p-48137) | Systems & Inference | 390 ms → [**253.2 ms**](https://arxiv.org/html/2612.48137v1#S6.SS1) | First output |
+| 2026-12-30 | [ST-Planner](fields/planning.md#p-48026) | Planning & Navigation | 15.74 ms → [**6.78 ms**](https://arxiv.org/html/2612.48026v1#S5.T2) | Step |
+| 2026-12-30 | [MarisSim](fields/imaging.md#p-48631) | Computational Imaging | [**6.45 ms**](https://arxiv.org/html/2612.48631v1#S4.T3) | Step |
+| 2026-12-30 | [COWLS U-Net](fields/imaging.md#p-48100) | Computational Imaging | [**8.5 ms**](https://arxiv.org/html/2612.48100v1#S5) | Stage |
+| 2026-12-29 | [Warp TTS](fields/speech.md#p-warp-tts) | Speech & Audio | 43.41 ms → [**0.64 ms**](https://github.com/chuanqisun/warp-tts/blob/bd12d893f28ecc2d83911bc73525027ec2b8c43c/README.md#L121-L133) | First output |
+| 2026-12-29 | [Crumple](fields/image.md#p-47361) | Image Generation & Editing | 16 s → [**3.6 s**](https://arxiv.org/html/2612.47361v1#S5.SS2.SSS0.Px1.p1.1) | Task |
+| 2026-12-28 | [blsd](fields/storage.md#p-blsd) | File Systems & Storage | 5.35453 s → [**746.56 ms**](https://github.com/stolinski/blsd/blob/74ac3e258143ca48e1bbe8d625f668f3d75c143d/BENCHMARKS.md#L21-L35) | Task |
+| 2026-12-28 | [TachyonVM](fields/storage.md#p-tachyonvm) | File Systems & Storage | 339.353 ms → [**20.844 ms**](https://github.com/ashleyrudland/TachyonVM/blob/1bf9df69ce3115e86217916b4a3a0d01c780cd21/results/linux/http-release.md#L5-L16) | Task |
+| 2026-12-08 | [Afterfield](fields/space.md#p-afterfield) | 3D Reconstruction | [**170 ms**](https://github.com/Sixxxb/Afterfield/blob/256cd9938e43d39c3a8e4ed17c18b9ab03bae096/README.md#L85-L95) | First output |
 
 ## 30 Dec 2026 · 144 projects
+
+Release window 2026-12-01 to 2026-12-30 UTC · [Explore these projects](https://leng-mx.github.io/awesome-one-second/#batch=2026-12-30)
 
 | Published | Project | Category | Baseline → Result | Scope |
 |:---|:---|:---|---:|:---|

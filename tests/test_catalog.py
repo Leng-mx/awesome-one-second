@@ -97,6 +97,55 @@ class IntakeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate source"):
             self.check([row])
 
+    def test_skip_known_and_replay_are_idempotent(self):
+        old = deepcopy(self.original[3][0])
+        old["field"] = {"label": "Unused category"}
+        new = self.candidate()
+        variant = deepcopy(new)
+        variant.update(id="variant", name="TEST-record", field="missing")
+        variant["source"]["url"] += "-variant"
+        skipped = []
+        merged = intake.merge(self.original, [old, new, new, variant], self.review, skipped=skipped)
+        catalog.verify(*merged)
+        self.assertEqual(len(merged[3]), len(self.original[3]) + 1)
+        self.assertEqual([x.split()[1] for x in skipped], ["source", "source", "name"])
+        self.assertNotIn("unused-category", merged[1])
+        for rows in ([old, new], []):
+            with self.subTest(rows=len(rows)):
+                later = self.review + timedelta(days=35)
+                self.assertEqual(intake.merge(merged, rows, later, skipped=[]), merged)
+
+    def test_skip_known_still_rejects_collisions_and_expired_new_projects(self):
+        new = self.candidate()
+        new["id"] = self.original[3][0]["id"]
+        with self.assertRaisesRegex(ValueError, "Conflicting source"):
+            intake.merge(self.original, [new], self.review, skipped=[])
+        with self.assertRaisesRegex(ValueError, "window"):
+            intake.merge(self.original, [self.candidate()], self.review + timedelta(days=30), skipped=[])
+
+    def test_repository_and_paper_match_in_both_orders(self):
+        paper = self.candidate()
+        paper["resource"] = "https://github.com/Example/Test-Code/tree/main"
+        code = deepcopy(paper)
+        del code["resource"]
+        code.update(id="test-code", name="Test code")
+        code["source"] = dict(code["source"], type="Repository", url="https://github.com/example/test-code",
+                              evidence="https://github.com/example/test-code/blob/" + "a"*40 + "/README.md#L2")
+        for pair in ([paper, code], [code, paper]):
+            skipped = []
+            merged = intake.merge(self.original, pair, self.review, skipped=skipped)
+            catalog.verify(*merged)
+            self.assertEqual(merged[3][-1]["id"], pair[0]["id"])
+            self.assertEqual(len(skipped), 1)
+            self.assertIn("Duplicate repository", skipped[0])
+
+    def test_category_spelling_variants_do_not_split_a_field(self):
+        row = self.candidate()
+        row["field"] = {"label": "Speech and Audio"}
+        _, fields, _, projects = self.check([row])
+        self.assertEqual(fields, self.original[1])
+        self.assertEqual(projects[-1]["field"], "speech")
+
     def test_missing_evidence_and_impossible_times(self):
         for changes in ({"ms": 0}, {"ms": float("nan")}, {"before_ms": 0.1},
                         {"timing": "Range"}, {"scope": "Amortized"}, {"field": "undefined-category"}):
@@ -112,6 +161,32 @@ class IntakeTests(unittest.TestCase):
 
 
 class ExportTests(unittest.TestCase):
+    def test_review_dates_are_distinct_from_publication_dates(self):
+        groups = build.by_intake()
+        self.assertEqual(list(groups), sorted(groups, reverse=True))
+        latest = next(iter(groups))
+        self.assertEqual(latest, build.BOOK["through"])
+        self.assertIn(f"#batch={latest}", build.readme())
+        self.assertIn(f"{len(groups[latest])} new · {build.pretty(latest)}", build.index_page())
+        recent = build.recent_doc()
+        ids = []
+        for added, rows in groups.items():
+            start = catalog.day(added) - timedelta(days=29)
+            self.assertIn(f"Release window {start} to {added} UTC", recent)
+            self.assertIn(f"#batch={added}", recent)
+            for row in rows:
+                self.assertEqual(row.get("added", build.SNAPSHOT), added)
+                self.assertTrue(start.isoformat() <= row["date"] <= added)
+                ids.append(row["id"])
+        self.assertCountEqual(ids, [r["id"] for r in build.RECORDS])
+
+    def test_readme_sections_follow_the_directory(self):
+        page = build.readme()
+        toc = re.findall(r"\]\(#cat-([a-z0-9-]+)\)", page)
+        sections = re.findall(r'<a id="cat-([a-z0-9-]+)">', page)
+        self.assertEqual(toc, sections)
+        self.assertCountEqual(toc, list(build.FIELDS))
+
     def test_every_project_in_readme_exactly_once(self):
         text = build.readme()
         rows = re.findall(r"\]\(docs/fields/[a-z0-9-]+\.md#p-([a-z0-9-]+)\)", text)

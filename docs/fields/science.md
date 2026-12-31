@@ -6,9 +6,26 @@
 
 Physical simulation, inverse problems and forecasting.
 
-**9 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=science) · [Timing definitions](../method.md#clock)
+**10 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=science) · [Timing definitions](../method.md#clock)
 
-[AmoRET](#p-06445) · [Physics Dogma](#p-23728) · [NG-RC](#p-07658) · [Survey-Anchored World Model](#p-33459) · [DABS](#p-22657) · [Hurricane Flood Emulator](#p-23256) · [RF Field Surrogate](#p-14447) · [cuDSS × Chrono](#p-13770) · [Fit2Mix](#p-04974)
+[STATE](#p-48897) · [AmoRET](#p-06445) · [Physics Dogma](#p-23728) · [NG-RC](#p-07658) · [Survey-Anchored World Model](#p-33459) · [DABS](#p-22657) · [Hurricane Flood Emulator](#p-23256) · [RF Field Surrogate](#p-14447) · [cuDSS × Chrono](#p-13770) · [Fit2Mix](#p-04974)
+
+<a id="p-48897"></a>
+
+## STATE
+
+[Swift Tsunami Arrival Time Estimation (STATE)](https://arxiv.org/abs/2612.48897v1) · 2026-12-30
+
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Estimate tsunami arrival times at 14 sites in the Banda Arc |
+| Time | 148.36 s → [**580 ms**](https://arxiv.org/html/2612.48897v1#S4.T2) |
+| Baseline | GeoClaw, 24 cores |
+| Setup | Mean wall time for one scenario. STATE ran on an entry-level laptop and GeoClaw on a supercomputer. |
+| Method | Find a least-time path over a grid of ocean depths and integrate travel time along a smoothed curve. |
+| Trade-offs | The path model omits the full wave dynamics. In a separate South Java test, mean absolute arrival-time error was 9.6 minutes. |
+
+[Paper](https://arxiv.org/abs/2612.48897v1) · [Table 2, wall time and §4.4](https://arxiv.org/html/2612.48897v1#S4.T2) · [Numerical and physical simulation](../topics.md#t-sim) · [↑ Index](#overview)
 
 <a id="p-06445"></a>
 

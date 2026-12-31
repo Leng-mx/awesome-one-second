@@ -10,7 +10,7 @@ Counts measure mentions in titles or abstracts. Topics overlap. A separate evide
 |:---|---:|:---|
 | <a id="t-agents"></a>Agent systems | 2,017 | [FABLoc](fields/language.md#p-17924) · [AgentENV](fields/systems.md#p-35218) · [Yucca](fields/systems.md#p-14394) · [Picobox](fields/systems.md#p-16603) |
 | <a id="t-world"></a>World models | 777 | [TeleServe](fields/video.md#p-08979) · [Relay Forcing](fields/video.md#p-43772) · [LinearEWM](fields/video.md#p-10559) · [EdgeWAM](fields/robot.md#p-08581) · [Spec-WAM](fields/robot.md#p-29141) · [CoRe-WAM](fields/robot.md#p-36925) · [WM4VLA](fields/robot.md#p-17132) · [FAR](fields/robot.md#p-07966) · [Frozen Eyes](fields/planning.md#p-06637) · [LeShell](fields/planning.md#p-27309) |
-| <a id="t-sim"></a>Numerical and physical simulation | 769 | [Physics Dogma](fields/science.md#p-23728) · [Survey-Anchored World Model](fields/science.md#p-33459) · [DABS](fields/science.md#p-22657) · [RF Field Surrogate](fields/science.md#p-14447) · [cuDSS × Chrono](fields/science.md#p-13770) |
+| <a id="t-sim"></a>Numerical and physical simulation | 769 | [Physics Dogma](fields/science.md#p-23728) · [Survey-Anchored World Model](fields/science.md#p-33459) · [DABS](fields/science.md#p-22657) · [RF Field Surrogate](fields/science.md#p-14447) · [cuDSS × Chrono](fields/science.md#p-13770) · [STATE](fields/science.md#p-48897) · [MarisSim](fields/imaging.md#p-48631) |
 | <a id="t-rua"></a>Robot agents and manipulation | 711 | [Lento 1.0](fields/robot.md#p-18627) · [PyRUA-Coder 1.0](fields/robot.md#p-17172) · [ReFlex](fields/robot.md#p-42731) · [FlashRobo](fields/robot.md#p-36461) · [PodeRUA-2B](fields/robot.md#p-45377) · [Fast-RUA](fields/robot.md#p-06021) |
 | <a id="t-coding"></a>Code generation and repair | 615 | [fastsh](fields/dev.md#p-fastsh) · [Remask to Repair](fields/dev.md#p-26721) |
 | <a id="t-context"></a>Long-context inference | 581 | [ESPA](fields/language.md#p-29160) |
@@ -18,18 +18,18 @@ Counts measure mentions in titles or abstracts. Topics overlap. A separate evide
 | <a id="t-lora"></a>Fine-tuning and in-context learning | 463 | [ICL vs FT](fields/language.md#p-03778) |
 | <a id="t-videogen"></a>Video generation | 420 | [AXEL](fields/video.md#p-41284) · [LynnReal Omni-Flash](fields/video.md#p-11071) · [StreamRender-H3](fields/video.md#p-39090) |
 | <a id="t-compile"></a>Compilers and build systems | 319 | [gpucc](fields/dev.md#p-gpucc) · [Gouri](fields/dev.md#p-gouri) |
-| <a id="t-3d"></a>3D reconstruction and scene understanding | 315 | [CADRoom3D](fields/space.md#p-06233) · [SDFer](fields/space.md#p-07916) · [Rigid 3D Alignment](fields/space.md#p-08181) · [RelScan](fields/retrieval.md#p-22760) |
-| <a id="t-serving"></a>LLM serving | 314 | [RSInfer](fields/systems.md#p-05815) |
+| <a id="t-3d"></a>3D reconstruction and scene understanding | 315 | [CADRoom3D](fields/space.md#p-06233) · [SDFer](fields/space.md#p-07916) · [Rigid 3D Alignment](fields/space.md#p-08181) · [RelScan](fields/retrieval.md#p-22760) · [NeRF plane reader](fields/space.md#p-49149) |
+| <a id="t-serving"></a>LLM serving | 314 | [RSInfer](fields/systems.md#p-05815) · [AgentSession](fields/systems.md#p-48137) |
 | <a id="t-t2i"></a>Text-to-image generation | 292 | [DreamLite2](fields/image.md#p-12225) · [PixelPrism](fields/image.md#p-27478) |
 | <a id="t-drive"></a>Autonomous driving and simulation | 254 | [RAPID](fields/planning.md#p-12293) · [SpecRender](fields/planning.md#p-13933) · [RT-Glance](fields/planning.md#p-35707) |
-| <a id="t-gs"></a>Gaussian splatting and rendering | 250 | [InstantGS](fields/space.md#p-29510) · [4K4World](fields/space.md#p-01299) · [SurfInst-GS](fields/space.md#p-45777) · [SampleSplat](fields/space.md#p-34595) · [SplatWorlds](fields/space.md#p-40948) · [FoldGI](fields/image.md#p-22691) · [ML-2DGS](fields/image.md#p-05695) · [GaussLM](fields/image.md#p-03592) |
-| <a id="t-traj"></a>Trajectory and motion planning | 247 | [R-HDLO](fields/planning.md#p-11634) · [AMoMo](fields/planning.md#p-29449) · [FLINT](fields/planning.md#p-00757) |
+| <a id="t-gs"></a>Gaussian splatting and rendering | 250 | [InstantGS](fields/space.md#p-29510) · [4K4World](fields/space.md#p-01299) · [SurfInst-GS](fields/space.md#p-45777) · [SampleSplat](fields/space.md#p-34595) · [SplatWorlds](fields/space.md#p-40948) · [FoldGI](fields/image.md#p-22691) · [ML-2DGS](fields/image.md#p-05695) · [GaussLM](fields/image.md#p-03592) · [Afterfield](fields/space.md#p-afterfield) |
+| <a id="t-traj"></a>Trajectory and motion planning | 247 | [R-HDLO](fields/planning.md#p-11634) · [AMoMo](fields/planning.md#p-29449) · [FLINT](fields/planning.md#p-00757) · [ST-Planner](fields/planning.md#p-48026) |
 | <a id="t-rag"></a>Retrieval and multi-hop QA | 243 | [SFR](fields/retrieval.md#p-02064) · [MAGNET](fields/retrieval.md#p-16618) · [MusicMind](fields/retrieval.md#p-16518) · [HighwayRAG](fields/retrieval.md#p-36907) |
 | <a id="t-mri"></a>Magnetic resonance imaging | 221 | [GenGR](fields/imaging.md#p-22206) · [KPSplat](fields/imaging.md#p-26326) |
 | <a id="t-ot"></a>Optimal transport | 217 | [deblais](fields/compute.md#p-10976) |
 | <a id="t-seg"></a>Image segmentation | 197 | [Crop-window Assigner](fields/vision.md#p-06804) |
 | <a id="t-lidar"></a>LiDAR and scene completion | 181 | [LiTE](fields/space.md#p-32394) |
-| <a id="t-asr"></a>Speech recognition | 176 | [cohere-metal](fields/speech.md#p-cohere-metal) |
+| <a id="t-asr"></a>Speech recognition | 176 | [cohere-metal](fields/speech.md#p-cohere-metal) · [Warp STT](fields/speech.md#p-warp-stt) |
 | <a id="t-pose"></a>Camera and object pose estimation | 175 | [CamTrace](fields/space.md#p-22282) |
 | <a id="t-videoqa"></a>Video understanding and QA | 166 | [FasterOmni](fields/vision.md#p-46762) · [EfficientStream](fields/vision.md#p-17232) |
 | <a id="t-motion"></a>Human motion generation | 163 | [RoomActor](fields/motion.md#p-08348) · [PocketTAKE](fields/motion.md#p-20783) |
@@ -47,12 +47,12 @@ Counts measure mentions in titles or abstracts. Topics overlap. A separate evide
 | <a id="t-grid"></a>Power grids and optimal power flow | 119 | [ReCALL](fields/compute.md#p-08659) |
 | <a id="t-ground"></a>Visual and spatial grounding | 116 | [GenesisPi](fields/vision.md#p-05871) |
 | <a id="t-ct"></a>CT imaging and segmentation | 113 | [SegLite-CT](fields/imaging.md#p-32524) · [S-GRS](fields/imaging.md#p-12525) · [ADAPT](fields/imaging.md#p-08723) |
-| <a id="t-inverse"></a>Computational imaging and inverse problems | 113 | [Lensless Live](fields/imaging.md#p-38406) |
+| <a id="t-inverse"></a>Computational imaging and inverse problems | 113 | [Lensless Live](fields/imaging.md#p-38406) · [COWLS U-Net](fields/imaging.md#p-48100) |
 | <a id="t-editing"></a>Image editing and colorization | 111 | [RnV](fields/image.md#p-12476) · [One-Step Inversion](fields/image.md#p-17929) · [ColorMF](fields/image.md#p-46793) |
 | <a id="t-search"></a>Search and planning | 106 | [Vec-DESPOT](fields/planning.md#p-19910) · [FrugalCube](fields/compute.md#p-07292) |
 | <a id="t-gui"></a>GUI agents and interaction | 103 | [IntentSum](fields/language.md#p-13160) · [BlinkAgent](fields/language.md#p-26032) · [MirrorDesk (Eidolon)](fields/systems.md#p-21689) |
 | <a id="t-nav"></a>Visual navigation | 100 | [TRACE-J](fields/planning.md#p-08977) · [Fast-CogNav](fields/planning.md#p-38771) · [GemNav On-Board](fields/planning.md#p-12066) |
-| <a id="t-tts"></a>Speech synthesis | 97 | [PACT-TTS](fields/speech.md#p-43749) · [Spero-1](fields/speech.md#p-08475) · [VoXtream3](fields/speech.md#p-07804) · [Project Alicization](fields/speech.md#p-28911) · [Hojo-TTS-Light V2](fields/speech.md#p-20795) |
+| <a id="t-tts"></a>Speech synthesis | 97 | [PACT-TTS](fields/speech.md#p-43749) · [Spero-1](fields/speech.md#p-08475) · [VoXtream3](fields/speech.md#p-07804) · [Project Alicization](fields/speech.md#p-28911) · [Hojo-TTS-Light V2](fields/speech.md#p-20795) · [Warp TTS](fields/speech.md#p-warp-tts) |
 | <a id="t-electronics"></a>Electronic design automation and circuits | 95 | [Multiport PCB Extraction](fields/eda.md#p-32981) · [svlang-sdk](fields/eda.md#p-03431) · [SPX](fields/eda.md#p-29878) |
 | <a id="t-ocr"></a>Text and equation recognition | 91 | [KU²OCR](fields/vision.md#p-39435) · [screen2tex](fields/vision.md#p-32425) |
 | <a id="t-flood"></a>Flood and hydrology simulation | 87 | [Hurricane Flood Emulator](fields/science.md#p-23256) |
@@ -69,3 +69,6 @@ Counts measure mentions in titles or abstracts. Topics overlap. A separate evide
 | <a id="t-videoedit"></a>Video editing | 41 | [Loxi-Edit](fields/video.md#p-12697) |
 | <a id="t-body"></a>Human pose and mesh recovery | 33 | [FastScoreHMR](fields/motion.md#p-12390) |
 | <a id="t-animation"></a>Character animation | 29 | [SABER](fields/video.md#p-44427) |
+| <a id="t-retail"></a>Retail product recognition | [RPC benchmark for automatic product checkout](https://arxiv.org/abs/1901.07249) | [Crumple](fields/image.md#p-47361) |
+| <a id="t-listing"></a>Directory listing | [lsd passed 16,000 GitHub stars by December 2026](https://github.com/lsd-rs/lsd) | [blsd](fields/storage.md#p-blsd) |
+| <a id="t-checkpoints"></a>MicroVM snapshots | [Firecracker passed 38,000 GitHub stars by December 2026](https://github.com/firecracker-microvm/firecracker) | [TachyonVM](fields/storage.md#p-tachyonvm) |

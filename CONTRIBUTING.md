@@ -26,6 +26,8 @@ python3 tools/lab.py
 python3 -m unittest discover -s tests
 ~~~
 
+For an overlapping search window, add `--skip-known` to both intake commands. The importer prints each match and keeps the first record. It matches paper versions, repository aliases, implementation links and normalized method names. A conflicting source for the same ID or an out-of-window new release still stops the import. An empty or fully duplicated batch leaves all files and review dates unchanged.
+
 ### New category
 
 Example of the `field` value for a new domain. The importer can derive the key from the label. An explicit key keeps URLs stable. A previously unseen group gets its own navigation row.

@@ -4,6 +4,7 @@
   const {edition, items, fields, scopes, routes, columns, film} = JSON.parse($('data').textContent);
   const repo = edition.repository + '/blob/main/docs/';
   const byId = new Map(items.map(r => [r.id, r]));
+  const intakeDates = [...new Set(items.map(r => r.added))].sort().reverse();
   const index = new Map();
   const pickOrder = new Map(edition.picks.map((id, i) => [id, i]));
   const PAGE = 30;
@@ -20,7 +21,7 @@
       r.setup, r.method, r.caveat, r.baseline, r.date, r.after, r.prior, r.source.title, r.source.url, r.id === 'weng' ? 'Jiayi Weng WengJiayi Trinkle23897' : '',
       r.resource || '', r.note || '', r.source.type, r.timing, scopes[r.scope]].join('\u0000')));
   }
-  const initial = {q:'',field:'',route:'',scope:'',time:'',sort:'',base:false,resource:false,saved:false,picks:false,id:'',view:'',budget:'',area:''};
+  const initial = {q:'',batch:'',field:'',route:'',scope:'',time:'',sort:'',base:false,resource:false,saved:false,picks:false,id:'',view:'',budget:'',area:''};
   let state = {...initial}, limit = PAGE, timer;
   const el = (tag, cls = '', content = '') => {
     const n = document.createElement(tag);
@@ -85,6 +86,9 @@
   function loadURL() {
     const params = new URLSearchParams(location.hash.slice(1));
     state = {...initial};
+    const batch = params.get('batch');
+    if (batch === 'latest') state.batch = intakeDates[0];
+    else if (intakeDates.includes(batch)) state.batch = batch;
     for (const k of ['field','route','sort','time']) {
       const v = params.get(k);
       if ([...$(k).options].some(o => o.value === v)) state[k] = v;
@@ -147,7 +151,30 @@
     if (jump) $('catalog').scrollIntoView();
   }
   const press = (btn,v) => btn.setAttribute('aria-pressed',String(v));
+  let activeBatch;
+  function syncBatch() {
+    if (activeBatch === state.batch) return;
+    activeBatch = state.batch;
+    $('batchbar').hidden = !activeBatch;
+    $('batch').value = activeBatch;
+    const rows = activeBatch ? items.filter(r=>r.added===activeBatch) : items;
+    const counts = new Map();
+    for (const r of rows) counts.set(r.field, (counts.get(r.field) || 0) + 1);
+    $('field-count').textContent = counts.size;
+    for (const btn of $('fields').children) {
+      const key = btn.dataset.value;
+      const n = key ? counts.get(key) || 0 : rows.length;
+      btn.querySelector('.field-num').textContent = n;
+      btn.hidden = !n;
+    }
+    for (const option of $('field').options) {
+      option.disabled = !!option.value && !counts.has(option.value);
+    }
+    $('pickn').textContent = rows.filter(r=>pickOrder.has(r.id)).length;
+  }
   function sync() {
+    syncBatch();
+    $('picks').disabled = !state.picks && $('pickn').textContent === '0';
     for (const key of ['field','route','sort','time']) {
       $(key).value = state[key];
       $(key).classList.toggle('has',!!state[key]);
@@ -171,6 +198,7 @@
     const area=ignoreArea?null:chart.parse(state.area);
     const keywords = state.q.trim().split(/\s+/).map(clean).filter(Boolean);
     return items.filter(r => {
+      if (state.batch && r.added !== state.batch) return false;
       if (!chart.inBox(r,area)) return false;
       if (!ignoreLimit && state.budget && r.ms>Number(state.budget)) return false;
       if (state.field && r.field !== state.field) return false;
@@ -221,7 +249,7 @@
     const box = el('div','detail');
     box.id = 'details-' + r.id;
     const line = el('div', 'meta');
-    const date = r.date + (r.updated ? ' · updated ' + r.updated : '');
+    const date = 'Published ' + r.date + (r.updated ? ' · updated ' + r.updated : '') + ' · added ' + r.added;
     line.append(el('span','',date),el('span','',fields[r.field].label),el('span','',r.route),
       link(r.topic_name + (r.heat == null ? '' : ' · ' + r.heat.toLocaleString('en') + ' papers in snapshot'), repo + 'topics.md#t-' + r.topic));
     const dl = el('dl');
@@ -347,7 +375,13 @@
   for (const [key,name] of Object.entries(scopes)) makeFilter('scopes','scope',name,key);
   option('route','','All methods');
   for (const route of routes) option('route',route,route);
-  $('pickn').textContent = edition.picks.length;
+  const labelDate = new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
+  for (const date of intakeDates) option('batch', date, labelDate.format(new Date(date)));
+  $('batch').addEventListener('change', e=>change('batch',e.target.value));
+  $('all-dates').addEventListener('click',()=>{
+    change('batch','');
+    $('search').focus({preventScroll:true});
+  });
   $('search').addEventListener('input', e=>change('q',e.target.value));
   for (const k of ['field','route','time','sort']) $(k).addEventListener('change',e=>change(k,e.target.value));
   for (const k of ['saved','picks']) $(k).addEventListener('click',()=>change(k,!state[k]));

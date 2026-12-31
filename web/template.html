@@ -29,7 +29,7 @@
 <header class="shell header">
   <a class="logo" href="#" id="home"><i></i>One <em>Second</em></a>
   <nav aria-label="Main navigation">
-    <a href="[[REPO]]/blob/main/docs/recent.md" target="_blank" rel="noopener">Latest additions</a>
+    <a href="#batch=latest">Latest additions</a>
     <a href="[[REPO]]/blob/main/docs/lab.md" target="_blank" rel="noopener">Reproduction</a>
     <a href="[[REPO]]/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute</a>
     <a class="out" href="[[REPO]]" target="_blank" rel="noopener">GitHub <span>↗</span></a>
@@ -44,7 +44,7 @@
 <main>
   <section class="shell mast" aria-labelledby="title">
     <div class="mast-text">
-      <div class="issue"><b>PROJECT INDEX</b><span>UPDATED [[AS_OF]]</span></div>
+      <div class="issue"><b>PROJECT INDEX</b><a href="#batch=latest">[[LATEST_COUNT]] new · [[LATEST_DATE]] ↘</a></div>
       <h1 id="title">What fits in <em>one second?</em></h1>
       <p>Explore [[COUNT]] papers and projects that cut waiting time to milliseconds or a few seconds.</p>
       <div class="quick">
@@ -74,11 +74,17 @@
   </div>
   <div class="shell grid" id="catalog">
     <aside>
-      <div class="nav-label">Categories <span>[[FIELD_COUNT]]</span></div>
+      <div class="nav-label">Categories <span id="field-count">[[FIELD_COUNT]]</span></div>
       <div id="fields" aria-label="Filter by category" role="group"></div>
       <p class="note">Stars are saved in this browser.<br>Use ⇄ to compare up to three projects.<br><kbd>/</kbd> Search &nbsp; <kbd>Esc</kbd> Close details</p>
     </aside>
     <section class="catalogue" aria-label="Benchmark explorer">
+      <div class="batchbar" id="batchbar" hidden>
+        <label for="batch">Added on</label>
+        <select id="batch" aria-label="Filter by date added"></select>
+        <a href="[[REPO]]/blob/main/docs/recent.md" target="_blank" rel="noopener">History ↗</a>
+        <button id="all-dates" aria-label="Clear date filter">×</button>
+      </div>
       <div class="topbar">
         <label class="search">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">

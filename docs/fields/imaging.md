@@ -6,9 +6,43 @@
 
 Medical imaging, reconstruction and remote sensing.
 
-**7 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=imaging) · [Timing definitions](../method.md#clock)
+**9 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=imaging) · [Timing definitions](../method.md#clock)
 
-[SegLite-CT](#p-32524) · [GenGR](#p-22206) · [S-GRS](#p-12525) · [DRF](#p-43352) · [Lensless Live](#p-38406) · [ADAPT](#p-08723) · [KPSplat](#p-26326)
+[MarisSim](#p-48631) · [COWLS U-Net](#p-48100) · [SegLite-CT](#p-32524) · [GenGR](#p-22206) · [S-GRS](#p-12525) · [DRF](#p-43352) · [Lensless Live](#p-38406) · [ADAPT](#p-08723) · [KPSplat](#p-26326)
+
+<a id="p-48631"></a>
+
+## MarisSim
+
+[MarisSim: A Physics-Based Simulator for Coherent Forward-Looking Sonar Imaging](https://arxiv.org/abs/2612.48631v1) · 2026-12-30
+
+| Metric | Benchmark |
+|:---|:---|
+| One step | Simulate a single-band forward-looking sonar ping |
+| Time | [**6.45 ms**](https://arxiv.org/html/2612.48631v1#S4.T3) |
+| Baseline | Other simulators use different ray counts |
+| Setup | RTX 3090, 256 beams and 32 rays per beam. Median wall time across 30 calls after five warmups, including Python dispatch and readback. |
+| Method | Trace acoustic paths with OptiX and combine their phases on the GPU to form the sonar image. |
+| Trade-offs | The 95th percentile is 9.59 ms. The full tank replay traces 524,288 rays per ping and takes 300.4 ms. |
+
+[Paper](https://arxiv.org/abs/2612.48631v1) · [Repo](https://github.com/wusuosi/MarisSim) · [Table 3, single-band wall time](https://arxiv.org/html/2612.48631v1#S4.T3) · [Numerical and physical simulation](../topics.md#t-sim) · [↑ Index](#overview)
+
+<a id="p-48100"></a>
+
+## COWLS U-Net
+
+[Decomposition of COWLS strong gravitational lenses into lens, source, and field light with a U-Net](https://arxiv.org/abs/2612.48100v1) · 2026-12-30
+
+| Metric | Benchmark |
+|:---|:---|
+| Stage | Separate lens, source and field light in a four-band JWST image |
+| Time | [**8.5 ms**](https://arxiv.org/html/2612.48100v1#S5) |
+| Baseline | Full gravitational lens modelling solves a larger problem |
+| Setup | Reported inference per lens system on one GPU using four NIRCam bands. The timing statement does not specify the GPU model. |
+| Method | Predict three light components and lens parameters in a shared U-Net trained on simulated observations. |
+| Trade-offs | This is a first pass for selecting systems for detailed modelling. Faint sources and close neighbours can bias the estimates. |
+
+[Paper](https://arxiv.org/abs/2612.48100v1) · [Section 5, inference time per system](https://arxiv.org/html/2612.48100v1#S5) · [Computational imaging and inverse problems](../topics.md#t-inverse) · [↑ Index](#overview)
 
 <a id="p-32524"></a>
 

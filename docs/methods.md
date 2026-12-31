@@ -8,7 +8,7 @@
 
 ## Caching and precomputation
 
-[19 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Caching%20and%20precomputation)
+[20 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Caching%20and%20precomputation)
 
 | Project | Technique | Scope | Result |
 |:---|:---|:---|---:|
@@ -31,12 +31,13 @@
 | [MirrorDesk (Eidolon)](fields/systems.md#p-21689) | Fork the desktop inside the sandbox kernel, share memory pages and bound garbage collection. | Task | 51.8 ms |
 | [SPX](fields/eda.md#p-29878) | Precompute a shared set of poles for a power grid and reuse the operator across current traces. | Stage | 339 ms |
 | [Glancer](fields/robot.md#p-24607) | Cache overlapping video context and answer completion and failure questions with one model pass. | Step | 29 ms |
+| [AgentSession](fields/systems.md#p-48137) | Send just the new message and splice it into the token history already held by the serving engine. | First output | 253.2 ms |
 
 <a id="m2"></a>
 
 ## Search and pruning
 
-[28 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Search%20and%20pruning)
+[31 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Search%20and%20pruning)
 
 | Project | Technique | Scope | Result |
 |:---|:---|:---|---:|
@@ -68,12 +69,15 @@
 | [RT-Glance](fields/planning.md#p-35707) | Use the previous driving plan to select views, refresh tokens and decide when to run reasoning. | Step | 81 ms |
 | [GeoPrometheus](fields/geo.md#p-44949) | Index the latest visible positions so a selective query reads about 40 records out of 40,000. | Task | 9 ms |
 | [LeShell](fields/planning.md#p-27309) | Learn progress from frozen state embeddings and use it to rank a small beam of action proposals. | Step | 7 ms |
+| [STATE](fields/science.md#p-48897) | Find a least-time path over a grid of ocean depths and integrate travel time along a smoothed curve. | Task | 580 ms |
+| [ST-Planner](fields/planning.md#p-48026) | Look up space-time distances to obstacles and adapt the search step to the available clearance. | Step | 6.78 ms |
+| [blsd](fields/storage.md#p-blsd) | Read only the metadata needed for the selected columns, sort compact indices and stream formatted entries. | Task | 746.56 ms |
 
 <a id="m3"></a>
 
 ## Compact representations
 
-[16 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Compact%20representations)
+[18 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Compact%20representations)
 
 | Project | Technique | Scope | Result |
 |:---|:---|:---|---:|
@@ -93,6 +97,8 @@
 | [Multiport PCB Extraction](fields/eda.md#p-32981) | One excitation per port and a reduced basis shared across the frequency sweep avoid resolving the full system for each input. | Task | 537 ms |
 | [svlang-sdk](fields/eda.md#p-03431) | The Arrow C Data Interface exposes typed entity columns to PyArrow without serializing and parsing a 6.16 MiB JSON payload. | Stage | 0.899 ms |
 | [Constella Zero](fields/retrieval.md#p-32363) | Replace the query encoder with a lookup table while keeping the passage index frozen. | Task | 1.113 ms |
+| [Crumple](fields/image.md#p-47361) | Deform a textured sheet from the product silhouette and rasterize it under varied lights and rotations. | Task | 3.6 s |
+| [TachyonVM](fields/storage.md#p-tachyonvm) | Identify zero pages and regular memory patterns and store them in a compact checkpoint format. | Task | 20.844 ms |
 
 <a id="m4"></a>
 
@@ -130,7 +136,7 @@
 
 ## Direct prediction
 
-[26 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Direct%20prediction)
+[28 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Direct%20prediction)
 
 | Project | Technique | Scope | Result |
 |:---|:---|:---|---:|
@@ -160,12 +166,14 @@
 | [RF Field Surrogate](fields/science.md#p-14447) | A conditional 3D U-Net learns from simulated coil parameters and spatial coordinates to predict fields for new configurations. | Task | 3.17 s |
 | [Fit2Mix](fields/science.md#p-04974) | After fitting local seasonality and residuals, a readout with 2,430 shared parameters combines predictions by reliability. | Task | 66.8 ms |
 | [L3Voice](fields/speech.md#p-14970) | Fit a ridge regression directly to a middle layer of the language model. | Stage | 2.42 s |
+| [NeRF plane reader](fields/space.md#p-49149) | Read the three feature planes with separate ResNet-50 encoders and regress a 3D box directly. | Task | 11.5 ms |
+| [COWLS U-Net](fields/imaging.md#p-48100) | Predict three light components and lens parameters in a shared U-Net trained on simulated observations. | Stage | 8.5 ms |
 
 <a id="m6"></a>
 
 ## Kernels and parallelism
 
-[19 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Kernels%20and%20parallelism)
+[22 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Kernels%20and%20parallelism)
 
 | Project | Technique | Scope | Result |
 |:---|:---|:---|---:|
@@ -188,12 +196,15 @@
 | [cuDSS × Chrono](fields/science.md#p-13770) | GPU analysis, factorization and back substitution solve a sparse system of dimension 485,817. Later steps can reuse the structural analysis. | Stage | 972.9 ms |
 | [deblais](fields/compute.md#p-10976) | A network simplex solver generates improving edges on demand and avoids storing every pairwise cost. | Task | 662 ms |
 | [YiMu v1](fields/video.md#p-45409) | Use FP8 projections and communication, BF16 attention and parallel frame decoding. | First output | 900 ms |
+| [Warp STT](fields/speech.md#p-warp-stt) | Run speech recognition across four WebAssembly threads with relaxed SIMD. | First output | 13.3 ms |
+| [MarisSim](fields/imaging.md#p-48631) | Trace acoustic paths with OptiX and combine their phases on the GPU to form the sonar image. | Step | 6.45 ms |
+| [Warp TTS](fields/speech.md#p-warp-tts) | Unroll the synthesis kernels with relaxed SIMD and emit audio in small chunks. | First output | 0.64 ms |
 
 <a id="m7"></a>
 
 ## Scheduling and pipelining
 
-[13 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Scheduling%20and%20pipelining)
+[14 projects in explorer](https://leng-mx.github.io/awesome-one-second/#route=Scheduling%20and%20pipelining)
 
 | Project | Technique | Scope | Result |
 |:---|:---|:---|---:|
@@ -210,3 +221,4 @@
 | [B-LEgato](fields/networks.md#p-13668) | Synchronized stations announce neighboring channels. The receiver evaluates candidates early and changes channels at a slot boundary. | Task | 10 ms |
 | [Yucca](fields/systems.md#p-14394) | A shared memory pool exposes pages to remote children on demand with copy-on-write semantics, reducing snapshot transfers. | Task | 40–90 ms |
 | [Listen, Then Resynthesize](fields/speech.md#p-05293) | Recognize the enrolled speaker in short chunks and condition a streaming speech codec on that transcript and its features. | First output | 208 ms |
+| [Afterfield](fields/space.md#p-afterfield) | Seed Gaussians from LiDAR keyframes and schedule training on the GPU between display updates. | First output | 170 ms |

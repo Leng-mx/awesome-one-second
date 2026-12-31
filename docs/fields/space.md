@@ -6,9 +6,43 @@
 
 Camera pose, Gaussian splatting, mapping and 3D geometry.
 
-**18 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=space) · [Timing definitions](../method.md#clock)
+**20 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=space) · [Timing definitions](../method.md#clock)
 
-[FlashSfM](#p-45186) · [InstantGS](#p-29510) · [SpanSfM](#p-spansfm) · [4K4World](#p-01299) · [DMap](#p-35478) · [FLiTo](#p-29504) · [SurfInst-GS](#p-45777) · [TokenBrush](#p-13194) · [SampleSplat](#p-34595) · [CADRoom3D](#p-06233) · [SplatWorlds](#p-40948) · [PhysMap](#p-01495) · [CamTrace](#p-22282) · [ZIPP](#p-33552) · [SDFer](#p-07916) · [LiTE](#p-32394) · [FM-RAG Fusion](#p-11304) · [Rigid 3D Alignment](#p-08181)
+[NeRF plane reader](#p-49149) · [Afterfield](#p-afterfield) · [FlashSfM](#p-45186) · [InstantGS](#p-29510) · [SpanSfM](#p-spansfm) · [4K4World](#p-01299) · [DMap](#p-35478) · [FLiTo](#p-29504) · [SurfInst-GS](#p-45777) · [TokenBrush](#p-13194) · [SampleSplat](#p-34595) · [CADRoom3D](#p-06233) · [SplatWorlds](#p-40948) · [PhysMap](#p-01495) · [CamTrace](#p-22282) · [ZIPP](#p-33552) · [SDFer](#p-07916) · [LiTE](#p-32394) · [FM-RAG Fusion](#p-11304) · [Rigid 3D Alignment](#p-08181)
+
+<a id="p-49149"></a>
+
+## NeRF plane reader
+
+[Weight-Space 3D Object Localization on Real-World NeRFs](https://arxiv.org/abs/2612.49149v1) · 2026-12-30
+
+| Metric | Benchmark |
+|:---|:---|
+| Full task | Locate an object in a trained Tri-MipRF scene |
+| Time | 449.7 ms → [**11.5 ms**](https://arxiv.org/html/2612.49149v1#A1.T3) |
+| Baseline | Render four views and run MediaPipe |
+| Setup | Median of 128 timing scenes at batch one with warm file caches. RTX 4500 Ada for rendering and the reader, CPU for MediaPipe. |
+| Method | Read the three feature planes with separate ResNet-50 encoders and regress a 3D box directly. |
+| Trade-offs | Scene fitting happens first. Across 1,288 scenes, mean 3D IoU drops from 0.351 to 0.301. Success at 0.25 IoU rises from 53.2% to 58.5%. |
+
+[Paper](https://arxiv.org/abs/2612.49149v1) · [Table 3, four views and separate ResNet-50](https://arxiv.org/html/2612.49149v1#A1.T3) · [3D reconstruction and scene understanding](../topics.md#t-3d) · [↑ Index](#overview)
+
+<a id="p-afterfield"></a>
+
+## Afterfield
+
+[Sixxxb/Afterfield](https://github.com/Sixxxb/Afterfield) · 2026-12-08 · updated 2026-12-09
+
+| Metric | Benchmark |
+|:---|:---|
+| First output | Display the first Gaussian map after starting an iPhone scan |
+| Time | [**170 ms**](https://github.com/Sixxxb/Afterfield/blob/256cd9938e43d39c3a8e4ed17c18b9ab03bae096/README.md#L85-L95) |
+| Baseline | Offline reconstruction after capture |
+| Setup | Time from tapping Start scan to the first map on an iPhone 17 Pro. The example desk scan spans 58 seconds. |
+| Method | Seed Gaussians from LiDAR keyframes and schedule training on the GPU between display updates. |
+| Trade-offs | The map keeps changing as the phone moves. The source gives no matched latency for an offline reconstruction. |
+
+[Repo](https://github.com/Sixxxb/Afterfield) · [Speed table, first map on screen](https://github.com/Sixxxb/Afterfield/blob/256cd9938e43d39c3a8e4ed17c18b9ab03bae096/README.md#L85-L95) · [Gaussian splatting and rendering](../topics.md#t-gs) · [↑ Index](#overview)
 
 <a id="p-45186"></a>
 

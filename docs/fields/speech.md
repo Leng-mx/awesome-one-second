@@ -6,9 +6,43 @@
 
 Speech recognition, synthesis and voice assistants.
 
-**10 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=speech) · [Timing definitions](../method.md#clock)
+**12 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=speech) · [Timing definitions](../method.md#clock)
 
-[PACT-TTS](#p-43749) · [Sophon-Realtime v2](#p-12517) · [Spero-1](#p-08475) · [VoXtream3](#p-07804) · [Project Alicization](#p-28911) · [Hojo-TTS-Light V2](#p-20795) · [cohere-metal](#p-cohere-metal) · [Listen, Then Resynthesize](#p-05293) · [StreamFlowTSE](#p-42954) · [L3Voice](#p-14970)
+[Warp STT](#p-warp-stt) · [Warp TTS](#p-warp-tts) · [PACT-TTS](#p-43749) · [Sophon-Realtime v2](#p-12517) · [Spero-1](#p-08475) · [VoXtream3](#p-07804) · [Project Alicization](#p-28911) · [Hojo-TTS-Light V2](#p-20795) · [cohere-metal](#p-cohere-metal) · [Listen, Then Resynthesize](#p-05293) · [StreamFlowTSE](#p-42954) · [L3Voice](#p-14970)
+
+<a id="p-warp-stt"></a>
+
+## Warp STT
+
+[chuanqisun/warp-stt](https://github.com/chuanqisun/warp-stt) · 2026-12-31
+
+| Metric | Benchmark |
+|:---|:---|
+| First output | Return the first transcript token from a WebAssembly recognizer |
+| Time | 216 ms → [**13.3 ms**](https://github.com/chuanqisun/warp-stt/blob/c146aa55453c7d89af10c7c3fedb2a894d9d4373/README.md#L130-L159) |
+| Baseline | cactus.wasm, one thread |
+| Setup | Node 26.7.0 on a Ryzen AI 9 HX PRO 370. Median time to first token with the same Whistle weights and five-beam search. |
+| Method | Run speech recognition across four WebAssembly threads with relaxed SIMD. |
+| Trade-offs | The single-thread build takes 36.3 ms. On the seven-domain test, word error rises from 18.83% to 18.96%. |
+
+[Repo](https://github.com/chuanqisun/warp-stt) · [Benchmark table, median TTFT](https://github.com/chuanqisun/warp-stt/blob/c146aa55453c7d89af10c7c3fedb2a894d9d4373/README.md#L130-L159) · [Speech recognition](../topics.md#t-asr) · [↑ Index](#overview)
+
+<a id="p-warp-tts"></a>
+
+## Warp TTS
+
+[chuanqisun/warp-tts](https://github.com/chuanqisun/warp-tts) · 2026-12-29 · updated 2026-12-31
+
+| Metric | Benchmark |
+|:---|:---|
+| First output | Emit the first audio chunk of a short English phrase |
+| Time | 43.41 ms → [**0.64 ms**](https://github.com/chuanqisun/warp-tts/blob/bd12d893f28ecc2d83911bc73525027ec2b8c43c/README.md#L121-L133) |
+| Baseline | kanti-tts 1.0.0, scalar WebAssembly |
+| Setup | Median time to first audio, single-threaded Node 26.7.0 on a Ryzen AI 9 HX PRO 370. Both engines synthesize at 24 kHz. |
+| Method | Unroll the synthesis kernels with relaxed SIMD and emit audio in small chunks. |
+| Trade-offs | This excludes playback and the rest of the sentence. The authors report matching output checksums for 50 sentences. |
+
+[Repo](https://github.com/chuanqisun/warp-tts) · [Benchmark table, median TTFA](https://github.com/chuanqisun/warp-tts/blob/bd12d893f28ecc2d83911bc73525027ec2b8c43c/README.md#L121-L133) · [Speech synthesis](../topics.md#t-tts) · [↑ Index](#overview)
 
 <a id="p-43749"></a>
 

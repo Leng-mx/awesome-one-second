@@ -2,7 +2,7 @@
 
 # Subsecond tasks
 
-**41 complete tasks** with a baseline above one second and a reported result at or below one second. Inputs, devices and preprocessing can differ. Each project links to the exact conditions.
+**43 complete tasks** with a baseline above one second and a reported result at or below one second. Inputs, devices and preprocessing can differ. Each project links to the exact conditions.
 
 [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#scope=Task&time=cross) · [Timing definitions](method.md#clock)
 
@@ -103,6 +103,12 @@
 |:---|:---|---:|:---|
 | [ICC-AIRMap-CA](fields/networks.md#p-02118) | Calibrate a radio map from 128 measurements | 1.1975 s → [**56.6 ms**](https://arxiv.org/html/2612.02118v1#S5.T2) | [Paper](https://arxiv.org/abs/2612.02118v1) |
 
+## File Systems & Storage
+
+| Project | Task | Baseline → Result | Links |
+|:---|:---|---:|:---|
+| [blsd](fields/storage.md#p-blsd) | List 100,000 files in long format and pipe the output | 5.35453 s → [**746.56 ms**](https://github.com/stolinski/blsd/blob/74ac3e258143ca48e1bbe8d625f668f3d75c143d/BENCHMARKS.md#L21-L35) | [Repo](https://github.com/stolinski/blsd) |
+
 ## Computational Imaging
 
 | Project | Task | Baseline → Result | Links |
@@ -115,6 +121,7 @@
 
 | Project | Task | Baseline → Result | Links |
 |:---|:---|---:|:---|
+| [STATE](fields/science.md#p-48897) | Estimate tsunami arrival times at 14 sites in the Banda Arc | 148.36 s → [**580 ms**](https://arxiv.org/html/2612.48897v1#S4.T2) | [Paper](https://arxiv.org/abs/2612.48897v1) |
 | [AmoRET](fields/science.md#p-06445) | Infer a hot Jupiter’s atmosphere from a spectrum | ≈ 30 min → [**50 ms**](https://arxiv.org/html/2612.06445v1#S3.SS3.SSS3.p3.1) | [Paper](https://arxiv.org/abs/2612.06445v1) |
 | [NG-RC](fields/science.md#p-07658) | Retrain a day-ahead electricity price forecaster | 86.33 s → [**720 ms**](https://arxiv.org/html/2612.07658v1#Sx2.T2) | [Paper](https://arxiv.org/abs/2612.07658v1) |
 | [DABS](fields/science.md#p-22657) | Simulate 88 quarters of the French economy | 39.84 s → [**228 ms**](https://arxiv.org/html/2612.22657v1#S5.T4) | [Paper](https://arxiv.org/abs/2612.22657v1) |

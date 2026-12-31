@@ -6,9 +6,26 @@
 
 Motion planning, navigation and driving simulation.
 
-**13 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=planning) · [Timing definitions](../method.md#clock)
+**14 projects** · [Filter in explorer](https://leng-mx.github.io/awesome-one-second/#field=planning) · [Timing definitions](../method.md#clock)
 
-[Frozen Eyes](#p-06637) · [R-HDLO](#p-11634) · [DexReach](#p-17331) · [RAPID](#p-12293) · [TRACE-J](#p-08977) · [AMoMo](#p-29449) · [Vec-DESPOT](#p-19910) · [FLINT](#p-00757) · [Fast-CogNav](#p-38771) · [GemNav On-Board](#p-12066) · [SpecRender](#p-13933) · [RT-Glance](#p-35707) · [LeShell](#p-27309)
+[ST-Planner](#p-48026) · [Frozen Eyes](#p-06637) · [R-HDLO](#p-11634) · [DexReach](#p-17331) · [RAPID](#p-12293) · [TRACE-J](#p-08977) · [AMoMo](#p-29449) · [Vec-DESPOT](#p-19910) · [FLINT](#p-00757) · [Fast-CogNav](#p-38771) · [GemNav On-Board](#p-12066) · [SpecRender](#p-13933) · [RT-Glance](#p-35707) · [LeShell](#p-27309)
+
+<a id="p-48026"></a>
+
+## ST-Planner
+
+[ST-Planner: A Reliable and Efficient Spatiotemporal Local Planner for Unmanned Ground Vehicles in Dynamic Environments](https://arxiv.org/abs/2612.48026v1) · 2026-12-30
+
+| Metric | Benchmark |
+|:---|:---|
+| One step | Replan a ground vehicle’s path among moving obstacles |
+| Time | 15.74 ms → [**6.78 ms**](https://arxiv.org/html/2612.48026v1#S5.T2) |
+| Baseline | Dftpav∗ |
+| Setup | Mean planning time in the hard unstructured mixed-motion simulation on an Intel Core i7-12700. The vehicle replans at 20 Hz. |
+| Method | Look up space-time distances to obstacles and adapt the search step to the available clearance. |
+| Trade-offs | The distance field updates asynchronously. Planning time at the 95th percentile is 21.43 ms. The planner succeeds in 75% of these trials. |
+
+[Paper](https://arxiv.org/abs/2612.48026v1) · [Table II, unstructured mixed motion, hard](https://arxiv.org/html/2612.48026v1#S5.T2) · [Trajectory and motion planning](../topics.md#t-traj) · [↑ Index](#overview)
 
 <a id="p-06637"></a>
 

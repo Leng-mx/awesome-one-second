@@ -84,22 +84,47 @@ def project_key(name):
     return "".join(c for c in normalized if c.isalnum() or c in "+#")
 
 
+class Identities:
+    """Use the same identity rules for a batch preview and the complete catalog."""
+    def __init__(self):
+        self.ids = {}
+        self.sources = {}
+        self.names = {}
+        self.implementations = {}
+
+    def register(self, row):
+        """Return a duplicate diagnostic or remember a new method."""
+        uid = row["id"]
+        key = source_key(row["source"]["url"])
+        name = project_key(row["name"])
+        require(name, f"Empty project name for {uid}")
+        require(uid not in self.ids or self.ids[uid] == key, f"Conflicting source for ID {uid}")
+        if key in self.sources:
+            return f"Duplicate source for {uid} and {self.sources[key]}"
+        if name in self.names:
+            return f"Duplicate name for {uid} and {self.names[name]}"
+        # A paper and its standalone repository are one entry, in either order.
+        # Distinct papers can share an implementation.
+        if key in self.implementations:
+            return f"Duplicate repository for {uid} and {self.implementations[key]}"
+        if row.get("resource"):
+            resource = source_key(row["resource"])
+            if resource.startswith("https://github.com/"):
+                if resource in self.sources:
+                    return f"Duplicate repository for {uid} and {self.sources[resource]}"
+                self.implementations.setdefault(resource, uid)
+        self.ids[uid] = key
+        self.sources[key] = uid
+        self.names[name] = uid
+        return None
+
+
 def check_identities(projects):
-    sources, names = {}, {}
-    for r in projects:
-        key = source_key(r["source"]["url"])
-        name = project_key(r["name"])
-        require(key not in sources, f'Duplicate source for {r["id"]} and {sources.get(key)}')
-        require(name and name not in names, f'Duplicate name for {r["id"]} and {names.get(name)}')
-        sources[key] = r["id"]
-        names[name] = r["id"]
-    # A standalone GitHub project may already be the implementation of a listed paper.
-    # Two distinct papers can still share a codebase.
-    for r in projects:
-        if r.get("resource"):
-            key = source_key(r["resource"])
-            if key.startswith("https://github.com/") and key in sources:
-                require(sources[key] == r["id"], f'Duplicate repository for {r["id"]} and {sources[key]}')
+    index = Identities()
+    for row in projects:
+        duplicate = index.register(row)
+        require(duplicate is None, duplicate)
+    return index
 
 
 def verify(edition, fields, topics, projects):
