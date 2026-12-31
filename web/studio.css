@@ -312,6 +312,18 @@ dialog::backdrop{background:#020713a8;backdrop-filter:blur(7px)}
 #cinema.portrait .film-bar{padding:4px 13px 10px;font-size:12px;gap:9px}
 #cinema.portrait #chapter{width:100%}
 #cinema.portrait :is(#see-record,#film-table){width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+/* Reserve a caption area below the chart when the viewer enables subtitles. */
+@media(min-height:531px){
+  #cinema.captions:not(.portrait){width:min(1120px,calc((92dvh - 176px)*16/11.5))}
+  #cinema.captions:not(.portrait) #movie:not(:fullscreen){aspect-ratio:16/11.5;object-fit:contain;object-position:top}
+  #cinema.captions:not(.portrait) .film-bar{gap:10px}
+  #cinema.captions #movie:not(:fullscreen)::cue{font-size:clamp(13px,2.45dvh,24px)}
+  #cinema.captions.portrait #movie:not(:fullscreen){
+    --picture:min(calc(96dvh - 302px),calc(95vw * 16/9));
+    height:calc(var(--picture) + 124px)
+  }
+  #cinema.captions.portrait #movie:not(:fullscreen)::cue{font-size:clamp(12px,1.7dvh,15px)}
+}
 @media(max-width:660px){
   #paired,#paired tbody,#paired tr,#paired td,#paired th{display:block}
   #paired{width:100%;min-width:0}

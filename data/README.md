@@ -23,7 +23,7 @@
 
 ## Film chapters
 
-[film.json](film.json) maps the [film](../docs/film.md) to project IDs in the December 2026 edition. Each `at` value marks the moment the dot reaches its result, in **seconds** from the start. Chapter links use `#film=PROJECT_ID`. The final three sections start at `outro`, `reflection` and `question`. Their links use `#film=overview`, `#film=reflection` and `#film=question`.
+[film.json](film.json) maps the [film](../docs/film.md) to project IDs in the December 2026 edition. Times are in **seconds** from the start of the film. The chapter menu plays from `start` so the viewer can follow the dot. A `#film=PROJECT_ID` link pauses on the result at `at`. The final three sections start at `outro`, `reflection` and `question`. Their links use `#film=overview`, `#film=reflection` and `#film=question`.
 
 [film-comparisons.csv](film-comparisons.csv) contains one row per dot in the overview, ordered from top to bottom and left to right. Both times must be directly reported. `sample` records the catalog size, the number of eligible pairs and the counts at or below 1,000 ms for each method. Later additions to the catalog leave this edition unchanged.
 

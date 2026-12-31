@@ -4,7 +4,7 @@
 
 A curated list of papers and projects that cut latency to milliseconds or a few seconds.
 
-**[Explore the list](https://leng-mx.github.io/awesome-one-second/)** · [Watch the film · 78s](https://leng-mx.github.io/awesome-one-second/#film=1) · [Latency map](https://leng-mx.github.io/awesome-one-second/#view=map) · [Compare 3D](https://leng-mx.github.io/awesome-one-second/#compare=45186,29510,spansfm)
+**[Explore the list](https://leng-mx.github.io/awesome-one-second/)** · [Watch the film · 50s](https://leng-mx.github.io/awesome-one-second/#film=1) · [Latency map](https://leng-mx.github.io/awesome-one-second/#view=map) · [Compare 3D](https://leng-mx.github.io/awesome-one-second/#compare=45186,29510,spansfm)
 
 [Latest additions](docs/recent.md) · [Subsecond tasks](docs/crossing.md) · [CSV](data/projects.csv) · [Contribute](CONTRIBUTING.md)
 

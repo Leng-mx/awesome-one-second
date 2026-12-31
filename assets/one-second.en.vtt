@@ -1,130 +1,119 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.493
-[A pulse builds. A point cloud forms a house.]
-Fit a 3D scene with known camera poses.
+00:00:00.000 --> 00:00:02.000
+[Bass hit, then three ticks.]
+Fit a 3D scene in 820 s with 3DGS.
 
-00:00:02.493 --> 00:00:05.798
-Original 3DGS · 820 s
-Mean over nine scenes on an RTX 5090.
+00:00:02.000 --> 00:00:04.000
+InstantGS took 600 ms.
+Both use known camera poses.
 
-00:00:05.798 --> 00:00:08.297
-InstantGS · 600 ms on the fast preset.
-Both timings exclude camera pose estimation.
+00:00:04.000 --> 00:00:06.500
+19 fields. One second.
+[The beat picks up.]
 
-00:00:08.297 --> 00:00:10.798
-Hollow dots mark the baseline.
-Blue dots show the new time.
-
-00:00:10.798 --> 00:00:12.298
+00:00:06.500 --> 00:00:08.000
 InstantGS
 820 s → 600 ms
 
-00:00:12.298 --> 00:00:13.798
+00:00:08.000 --> 00:00:09.500
 FoldGI
 2.6 s → 220 ms
 
-00:00:13.798 --> 00:00:15.298
+00:00:09.500 --> 00:00:11.000
 AXEL
 2.01 s → 720 ms
 
-00:00:15.298 --> 00:00:18.798
+00:00:11.000 --> 00:00:12.667
 screen2tex
 4.311 s → 458 ms
 
-00:00:18.798 --> 00:00:20.298
+00:00:12.667 --> 00:00:14.000
 RoomActor
 2.2 s → 120 ms
 
-00:00:20.298 --> 00:00:21.798
+00:00:14.000 --> 00:00:15.333
 Spec-WAM · one step
 5.0095 s → 146.68 ms
 
-00:00:21.798 --> 00:00:25.798
+00:00:15.333 --> 00:00:17.667
 FLINT
 3.15 s → 41 ms
 
-00:00:25.798 --> 00:00:27.298
+00:00:17.667 --> 00:00:18.833
 PACT-TTS
 6.83 s → 630 ms
 
-00:00:27.298 --> 00:00:28.870
+00:00:18.833 --> 00:00:20.000
 Unwrite
 1.42 s → 370 ms
 
-00:00:28.870 --> 00:00:32.518
+00:00:20.000 --> 00:00:23.000
 SFR
 2.7066 s → 41.9 ms
 
-00:00:32.518 --> 00:00:33.732
+00:00:23.000 --> 00:00:24.000
 Gouri
 3.32 s → 540 ms
 
-00:00:33.732 --> 00:00:34.950
+00:00:24.000 --> 00:00:25.000
 Picobox
 1.065 s → 3.4 ms
 
-00:00:34.950 --> 00:00:36.165
+00:00:25.000 --> 00:00:26.000
 Multiport PCB Extraction
 35.985 s → 537 ms
 
-00:00:36.165 --> 00:00:37.382
+00:00:26.000 --> 00:00:27.000
 Aqua
 168.398 ms → 1.695 ms
 
-00:00:37.382 --> 00:00:40.725
+00:00:27.000 --> 00:00:28.333
 blsd
 5.35453 s → 746.56 ms
 
-00:00:40.725 --> 00:00:41.992
+00:00:28.333 --> 00:00:29.000
 DRF
 25.49 s → 71 ms
 
-00:00:41.992 --> 00:00:43.008
+00:00:29.000 --> 00:00:29.667
 NG-RC
 86.33 s → 720 ms
 
-00:00:43.008 --> 00:00:44.022
+00:00:29.667 --> 00:00:30.333
 FrugalCube
 15.9 s → 890 ms
 
-00:00:44.022 --> 00:00:46.385
+00:00:30.333 --> 00:00:32.000
 GeoPrometheus
 627 ms → 9 ms
 
-00:00:46.385 --> 00:00:49.082
-36 of 124 baselines took a second or less.
-Each dot represents one project.
+00:00:32.000 --> 00:00:33.667
+36 of 124 took a second or less.
+One dot per project.
 
-00:00:49.082 --> 00:00:51.780
-[The beat accelerates.]
-Each new blue dot crosses the one-second mark.
+00:00:33.667 --> 00:00:37.500
+[The drums accelerate.]
+Blue marks times of 1 s or less.
 
-00:00:51.780 --> 00:00:54.478
-With the faster methods, 109 of 124
-now take a second or less.
+00:00:37.500 --> 00:00:40.000
+109 of 124 now take 1 s or less.
+Includes steps and first responses.
 
-00:00:54.478 --> 00:00:58.282
-124 of 156 projects report both times.
-Some measure just one step or a first response.
+00:00:40.000 --> 00:00:41.683
+[A brief silence, then a chord.]
+13 min 40 s. Time to step away.
 
-00:00:58.282 --> 00:01:02.172
-[The music eases.]
-13 min 40 s. Time to make coffee.
+00:00:41.683 --> 00:00:43.683
+0.6 s. Time to try again.
 
-00:01:02.172 --> 00:01:05.160
-0.6 s. The idea is still fresh.
+00:00:43.683 --> 00:00:45.350
+19 fields. All getting faster.
 
-00:01:05.160 --> 00:01:08.172
-Change a setting. Try again.
+00:00:45.350 --> 00:00:48.000
+What would you try
+if it took one second?
 
-00:01:08.172 --> 00:01:12.172
-Faster results across 19 fields.
-
-00:01:12.172 --> 00:01:15.132
-If you had the result in one second,
-what would you try next?
-
-00:01:15.132 --> 00:01:18.000
-[Music fades.]
+00:00:48.000 --> 00:00:50.000
+[Final chord fades.]
 github.com/Leng-mx/awesome-one-second

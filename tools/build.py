@@ -308,16 +308,16 @@ def film_cases(film):
     require(0 < film["outro"] < film["reflection"] < film["question"] < film["duration"],
             "Invalid closing sequence")
     by_id = {r["id"]: r for r in RECORDS}
-    rows, seen, start = [], set(), 0
+    rows, seen, previous = [], set(), 0
     for cue in film["chapters"]:
-        require(start < cue["at"] < film["outro"] < film["duration"], "Invalid film times")
-        start = cue["at"]
+        require(previous < cue["start"] < cue["at"] < film["outro"], "Invalid film times")
+        previous = cue["at"]
         r = by_id.get(cue["id"])
         require(r and day(r.get("added", SNAPSHOT)) <= cutoff, "Unknown film project")
         require(r["field"] not in seen, "Duplicate film chapter")
         require(is_film_pair(r), "Missing film comparison")
         seen.add(r["field"])
-        rows.append((start, r))
+        rows.append((cue["at"], r))
     require(rows, "Missing film chapters")
     return rows
 
@@ -366,8 +366,8 @@ def film_doc():
         "The cottage is a point-cloud illustration.", "",
         f"## {len(rows)} fields, one example each", "",
         "An open circle marks the baseline. A blue dot moves to the new time. The orange line marks one second "
-        "on a logarithmic scale. Select a timestamp to see the comparison, a project for its setup and trade-offs, "
-        "or a result for the original measurement.", "",
+        "on a logarithmic scale. Select a timestamp to pause on a result. Choose a chapter in the player "
+        "to see the full movement. Each project links to its setup and trade-offs, each result to the original measurement.", "",
         "| Cue | Field | Project | Scope | Baseline → Result |", "|:---|:---|:---|:---|---:|",
     ]
     for seconds, r in rows:
@@ -395,14 +395,14 @@ def film_doc():
               f'| **Total** | **{len(sample)}** | **{stats["before"]}** | **{stats["after"]}** |', "",
               "The [comparison data](../data/film-comparisons.csv) follows the order of the dots, row by row. "
               "The count excludes approximations, ranges, budgets, estimates, amortized costs and missing baselines.", "",
-              "## What would you try next?", "",
-              "Thirteen minutes and forty seconds is enough time to walk away. Six tenths of a second leaves "
-              "the idea fresh enough to change a setting and try again.", "",
+              "## What would you try if it took one second?", "",
+              "At 13 minutes and 40 seconds, you have time to step away. At 0.6 seconds, you can adjust a setting "
+              "and try again while the idea is still fresh.", "",
               "## Downloads", "",
               f"[Landscape MP4]({SITE}assets/one-second.mp4) · "
               f"[Portrait MP4]({SITE}assets/one-second-vertical.mp4) · "
               "[English captions](../assets/one-second.en.vtt)", "",
-              "Original instrumental score created with Sound and re-edited for this cut."]
+              "Original instrumental score and sound effects created with Sound."]
     return "\n".join(lines) + "\n"
 
 

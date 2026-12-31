@@ -83,8 +83,9 @@ class ExplorerTests(unittest.TestCase):
             self.assertIn(f'#film={row["id"]}', guide)
             self.assertIn(row["source"]["evidence"], guide)
         self.assertEqual(len(fields), 19)
-        self.assertEqual(len(re.findall(r"(?m)^00:[^\n]+ --> ", captions)), 33)
-        self.assertIn(" --> 00:01:18.000", captions)
+        self.assertEqual(len(re.findall(r"(?m)^00:[^\n]+ --> ", captions)), 30)
+        self.assertIn(" --> 00:00:50.000", captions)
+        self.assertEqual(film["duration"], 50)
         for key, link in (("outro", "overview"), ("reflection", "reflection"), ("question", "question")):
             seconds = film[key]
             self.assertIn(f"00:{int(seconds)//60:02d}:{seconds%60:06.3f} -->", captions)
@@ -112,6 +113,10 @@ class ExplorerTests(unittest.TestCase):
 
     def test_invalid_cue_order_and_repeated_fields(self):
         film = catalog.load("film")
+        invalid = deepcopy(film)
+        invalid["chapters"][1]["start"] = film["chapters"][0]["at"]
+        with self.assertRaisesRegex(ValueError, "Invalid film times"):
+            build.film_cases(invalid)
         invalid = deepcopy(film)
         invalid["question"] = invalid["reflection"]
         with self.assertRaisesRegex(ValueError, "closing sequence"):

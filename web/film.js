@@ -4,28 +4,30 @@ function filmPlayer({$, byId, film, edition, openProject, saveURL}) {
   const dialog=$('cinema'), video=$('movie'), select=$('chapter');
   const online=location.protocol!=='file:';
   const assets=(online?'./':edition.website)+'assets/';
-  const asset=name=>assets+name+'?v='+film.edition;
-  const chapters=film.chapters.map(({at,id})=>({at,id,project:id,label:byId.get(id).field_name}));
-  // Shared links pause on a readable frame. Playback starts on the cut.
+  const asset=name=>assets+name+'?v='+film.edition+'-'+film.duration;
+  // Play the lead-in from the menu. Shared links pause just after the result lands.
+  const chapters=film.chapters.map(({start,at,id})=>({
+    start,still:at+.024,id,project:id,label:byId.get(id).field_name
+  }));
   const choices=[
-    {at:0,label:'Opening',project:chapters[0].id},
+    {start:0,still:0,label:'Opening',project:chapters[0].id},
     ...chapters,
-    {at:film.outro,id:'overview',label:'All '+chapters.length+' fields',preview:.95},
-    {at:film.reflection,id:'reflection',label:'Time to try again',project:chapters[0].id,preview:.95},
-    {at:film.question,id:'question',label:'Closing question',preview:5.6}
+    {start:film.outro,still:film.outro+.95,id:'overview',label:'All '+chapters.length+' fields'},
+    {start:film.reflection,still:film.reflection+.95,id:'reflection',label:'Time to try again',project:chapters[0].id},
+    {start:film.question,still:film.duration-3.75,id:'question',label:'Closing question'}
   ];
   const projectAt=i=>byId.get(choices[i].project);
   $('film-table').href=(online?'./':edition.website)+'data/film-comparisons.csv';
   $('film-table').textContent=film.sample.paired+' comparisons · CSV ↓';
   let current=-1, mark='', videoFrame=0, copied;
   const segments=choices.map((chapter,i)=>{
-    const start=Math.floor(chapter.at);
+    const start=Math.floor(chapter.start);
     const time=Math.floor(start/60)+':'+String(start%60).padStart(2,'0');
     select.add(new Option(time+'  '+chapter.label,String(i)));
     const button=document.createElement('button');
     button.title=time+'  '+chapter.label;
     button.setAttribute('aria-label','Jump to '+button.title);
-    button.style.flexGrow=String((choices[i+1]?.at || film.duration)-chapter.at);
+    button.style.flexGrow=String((choices[i+1]?.start || film.duration)-chapter.start);
     button.addEventListener('click',()=>seek(i,true));
     $('sequence').append(button);
     return button;
@@ -53,7 +55,7 @@ function filmPlayer({$, byId, film, edition, openProject, saveURL}) {
   }
   function sync(time=video.currentTime) {
     let i=0;
-    while (i<choices.length-1 && choices[i+1].at<=time+.008) i++;
+    while (i<choices.length-1 && choices[i+1].start<=time+.008) i++;
     update(i);
   }
   function frames(_,metadata) {
@@ -64,8 +66,7 @@ function filmPlayer({$, byId, film, edition, openProject, saveURL}) {
   function seek(i,play) {
     update(i);
     mark=choices[i].id||'';
-    const preview=!play && choices[i].preview;
-    video.currentTime=choices[i].at+(preview || (i ? .024 : 0));
+    video.currentTime=play ? choices[i].start : choices[i].still;
     if (play) video.play().catch(()=>{});
     saveURL();
   }
@@ -129,6 +130,10 @@ function filmPlayer({$, byId, film, edition, openProject, saveURL}) {
     } catch { window.prompt('Film link',url); }
   });
   select.addEventListener('change',()=>seek(+select.value,true));
+  video.textTracks.addEventListener('change',()=>{
+    const visible=Array.from(video.textTracks).some(track=>track.mode==='showing');
+    dialog.classList.toggle('captions',visible);
+  });
   video.addEventListener('error',()=>{
     $('film-note').textContent='The film needs a connection. The catalog, chart and comparisons work offline.';
     $('film-note').hidden=false;
